@@ -1,14 +1,18 @@
 [1] So kenh can theo gio (BT1)
     A1 [4, 6, 7, 6, 5, 5, 5, 5, 5, 5, 6, 7, 7, 6, 5, 4] = 88 kenh-gio; A2 [3, 5, 6, 5, 4, 4, 4, 4, 4, 4, 5, 6, 6, 5, 4, 3] = 72 kenh-gio
 
+[1b] Hai muc so quay o gio 18-19 (lambda = 225 xe/gio, E[S] = 1.568 phut)
+    c=6: rho=0.980 | cong thuc Wq=12.17 phut, P(Wq>5)=64.1% | mo phong Wq=2.04 phut, P(Wq>5)=7.0%, bo di=2.6%
+    c=7: rho=0.840 | cong thuc Wq=0.80 phut, P(Wq>5)=1.6% | mo phong Wq=0.79 phut, P(Wq>5)=1.4%, bo di=0.5%
+
 [2] Ghep ca (ca 8 tieng co 30 phut nghi tinh luong; toi da 4 ca 4 tieng)
     A0: toi uu 104 gio (12 ca 8h + 2 ca 4h); hai ca co dinh 112 gio; kenh co mat [6, 6, 7, 6, 6, 6, 6, 6, 6, 6, 6, 6, 7, 6, 6, 6]
-    A1: toi uu 96 gio (10 ca 8h + 4 ca 4h); hai ca co dinh 120 gio; kenh co mat [4, 6, 7, 6, 5, 5, 5, 6, 6, 5, 6, 7, 7, 6, 5, 4]
-    A2: toi uu 80 gio (8 ca 8h + 4 ca 4h); hai ca co dinh 104 gio; kenh co mat [3, 5, 6, 6, 4, 4, 4, 4, 6, 4, 5, 6, 6, 5, 4, 4]
+    A1: toi uu 96 gio (10 ca 8h + 4 ca 4h); hai ca co dinh 120 gio; kenh co mat [4, 6, 7, 6, 5, 5, 5, 6, 7, 5, 6, 7, 7, 6, 5, 4]
+    A2: toi uu 80 gio (8 ca 8h + 4 ca 4h); hai ca co dinh 104 gio; kenh co mat [3, 5, 6, 6, 4, 4, 4, 5, 6, 4, 5, 6, 6, 5, 4, 3]
 
 [2b] Lich A1 tinh lai theo phan bo gio cua tung cua hang (Google Maps; 20 ngay, cung seed)
     Trạm Xăng Dầu Mỹ Đình: lambda [105, 133, 140, 138, 135, 136, 135, 126, 121, 129, 152, 189, 214, 219, 218, 206]
-      c* [4, 5, 5, 5, 5, 5, 5, 5, 4, 5, 5, 6, 7, 7, 7, 7] = 87 kenh-gio -> ghep ca 96 gio (10 ca 8h + 4 ca 4h; ca ngan ['07-11', '16-20', '18-22', '18-22'])
+      c* [4, 5, 5, 5, 5, 5, 5, 5, 4, 5, 5, 6, 7, 7, 7, 7] = 87 kenh-gio -> ghep ca 96 gio (10 ca 8h + 4 ca 4h; ca ngan ['08-12', '16-20', '18-22', '18-22'])
       lich rieng: P>5 0.36% bo di 0.04% gio te nhat 16-17 P>5 2.6%
       dung lich ca cua cua hang minh hoa: P>5 8.42% bo di 2.92% gio te nhat 21-22 P>5 89.4%
     Trạm Xăng Dầu ATS Mipecorp: lambda [90, 137, 159, 158, 145, 128, 118, 112, 118, 138, 177, 225, 242, 221, 182, 145]
@@ -18,8 +22,8 @@
 
 [3] So sanh 20 ngay (cung seed)
     A0: gio tra luong 96, Wq 0.641, P>5 1.68%, bo di 0.49% | 17-19: Wq 1.817, P>5 6.18%, bo di 2.26% | phai cho 40.85%, su dung 67.9%
-    A1: gio tra luong 96, Wq 0.435, P>5 0.32%, bo di 0.04% | 17-19: Wq 0.558, P>5 0.50%, bo di 0.17% | phai cho 42.15%, su dung 72.8%
-    A2: gio tra luong 80, Wq 0.369, P>5 0.23%, bo di 0.02% | 17-19: Wq 0.364, P>5 0.08%, bo di 0.07% | phai cho 40.24%, su dung 69.0%
+    A1: gio tra luong 96, Wq 0.432, P>5 0.32%, bo di 0.04% | 17-19: Wq 0.558, P>5 0.50%, bo di 0.17% | phai cho 41.69%, su dung 72.0%
+    A2: gio tra luong 80, Wq 0.399, P>5 0.46%, bo di 0.02% | 17-19: Wq 0.364, P>5 0.08%, bo di 0.07% | phai cho 40.65%, su dung 69.0%
     A0: chi phi 5.568 trieu dong/ngay
     A1: chi phi 5.568 trieu dong/ngay
     A2: chi phi 4.890 trieu dong/ngay
@@ -32,22 +36,22 @@
 [5] Luong xe thay doi (30 ngay/cau hinh, giu nguyen lich)
     x0.8: A0 Wq 0.17, 17-19 P>5 0.64%, bo di 0.13%, ca ngay bo di 0.02%
     x0.8: A1 Wq 0.13, 17-19 P>5 0.01%, bo di 0.01%, ca ngay bo di 0.00%
-    x0.8: A2 Wq 0.13, 17-19 P>5 0.00%, bo di 0.00%, ca ngay bo di 0.00%
+    x0.8: A2 Wq 0.14, 17-19 P>5 0.00%, bo di 0.00%, ca ngay bo di 0.00%
     x1.0: A0 Wq 0.55, 17-19 P>5 3.46%, bo di 1.33%, ca ngay bo di 0.31%
     x1.0: A1 Wq 0.39, 17-19 P>5 0.07%, bo di 0.02%, ca ngay bo di 0.01%
-    x1.0: A2 Wq 0.34, 17-19 P>5 0.03%, bo di 0.00%, ca ngay bo di 0.00%
+    x1.0: A2 Wq 0.36, 17-19 P>5 0.03%, bo di 0.00%, ca ngay bo di 0.00%
     x1.2: A0 Wq 1.32, 17-19 P>5 14.04%, bo di 9.39%, ca ngay bo di 2.88%
-    x1.2: A1 Wq 1.23, 17-19 P>5 1.53%, bo di 1.90%, ca ngay bo di 0.93%
-    x1.2: A2 Wq 0.99, 17-19 P>5 0.32%, bo di 0.71%, ca ngay bo di 0.48%
+    x1.2: A1 Wq 1.22, 17-19 P>5 1.53%, bo di 1.90%, ca ngay bo di 0.93%
+    x1.2: A2 Wq 1.03, 17-19 P>5 0.32%, bo di 0.71%, ca ngay bo di 0.49%
     x1.4: A0 Wq 2.09, 17-19 P>5 34.11%, bo di 24.31%, ca ngay bo di 7.86%
-    x1.4: A1 Wq 2.77, 17-19 P>5 8.96%, bo di 12.46%, ca ngay bo di 6.17%
-    x1.4: A2 Wq 2.33, 17-19 P>5 3.35%, bo di 7.33%, ca ngay bo di 4.24%
+    x1.4: A1 Wq 2.74, 17-19 P>5 9.07%, bo di 12.46%, ca ngay bo di 6.16%
+    x1.4: A2 Wq 2.38, 17-19 P>5 3.35%, bo di 7.33%, ca ngay bo di 4.34%
 
 [6] Su co: thieu 1 nguoi ca chieu 14:00-22:00 (30 ngay)
     A0: du nguoi 17-19 P>5 4.32%, bo di 1.85% | thieu 1 nguoi P>5 36.81%, bo di 10.79%
     A1: du nguoi 17-19 P>5 0.26%, bo di 0.20% | thieu 1 nguoi P>5 5.11%, bo di 1.89%
     A2: du nguoi 17-19 P>5 0.02%, bo di 0.09% | thieu 1 nguoi P>5 2.88%, bo di 1.19%
-    A2 neu tra truoc chi giam 10% S: ca ngay P>5 1.54%, bo di 0.20% | 17-19 P>5 0.80%, bo di 0.54%
+    A2 neu tra truoc chi giam 10% S: ca ngay P>5 1.92%, bo di 0.21% | 17-19 P>5 0.80%, bo di 0.54%
 
 [7] Do nhay theo E[S] that (30 ngay)
     x0.8: 17-19 P>5 A0 0.00% A1 0.00% A2 0.00% | lap lai: A1 80 gio (0 gio khong dat), A2 68 gio (0)

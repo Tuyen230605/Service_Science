@@ -43,7 +43,7 @@ máy. Đầu ra `ext_*` là kết quả phiên bản trước, chưa sinh lại 
 
 ## Chạy và biên dịch
 
-Từ thư mục gốc repo (mã dùng import dạng gói `FinalProject.analysis.*`; cần numpy, matplotlib):
+Từ thư mục gốc repo (mã dùng import dạng gói `FinalProject.analysis.*`; cần numpy, matplotlib; `r3_analysis.py` cần thêm scipy cho bước ghép ca):
 
 ```bash
 python3 -m unittest FinalProject.analysis.test_simulate -v

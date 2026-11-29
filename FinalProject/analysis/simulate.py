@@ -7,7 +7,8 @@ Muc dich trong bao cao:
       ky luat FCFS, ket qua mo phong phai trung voi Erlang C trong sai so mo phong;
   (3) DANH GIA cac tinh huong ma cong thuc M/M/s KHONG mo ta duoc: thoi gian
       phuc vu bien thien khac phan phoi mu (CV != 1), thoi gian phuc vu khac
-      nhau theo loai xe (lop 1 = o to, lop 2 = xe may) va (tuy chon) ky luat
+      nhau theo loai xe (lop 1 = o to, lop 2 = xe may), thoi gian o tru tach
+      thanh hai pha bom va thanh toan (service_phases) va (tuy chon) ky luat
       uu tien khong chen ngang.
 
 Moi thoi gian ben trong module tinh bang PHUT, moc 0 = thoi diem mo cua so
@@ -54,6 +55,10 @@ class SimConfig:
     seed: int = 20260117
     service_by_class: dict | None = None  # E[S] rieng theo lop (phut); None = dung chung
     balk_queue: int | None = None   # khach bo di neu so xe dang cho >= nguong nay
+    service_phases: dict | None = None  # {lop: [E[S] pha 1, E[S] pha 2, ...]} (phut).
+    # Khi dat: thoi gian o tru = TONG cac pha, moi pha lay mau rieng voi cung CV.
+    # Dung de kiem tra gia dinh dang phan phoi khi tach khau bom va khau thanh toan;
+    # mac dinh None = lay mau mot lan cho ca thoi gian o tru (ket qua chinh cua bao cao).
 
 
 def _service_sample(rng: np.random.Generator, mean: float, cv: float) -> float:
@@ -101,9 +106,13 @@ def run_day(cfg: SimConfig, rng: np.random.Generator, day: int,
     """
     reqs = _generate_arrivals(rng, cfg, day, start_rid)
     for r in reqs:
-        mean = (cfg.service_by_class.get(r.priority, cfg.mean_service_min)
-                if cfg.service_by_class else cfg.mean_service_min)
-        r.service = _service_sample(rng, mean, cfg.cv_service)
+        if cfg.service_phases and r.priority in cfg.service_phases:
+            r.service = sum(_service_sample(rng, m, cfg.cv_service)
+                            for m in cfg.service_phases[r.priority])
+        else:
+            mean = (cfg.service_by_class.get(r.priority, cfg.mean_service_min)
+                    if cfg.service_by_class else cfg.mean_service_min)
+            r.service = _service_sample(rng, mean, cfg.cv_service)
 
     busy: list[float] = []              # heap cac thoi diem hoan tat
     waiting: list[tuple] = []           # heap theo (uu tien, thoi diem den)

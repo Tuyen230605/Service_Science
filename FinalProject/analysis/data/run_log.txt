@@ -19,6 +19,10 @@ NHAN DU LIEU: Du lieu mo phong, quy mo hieu chinh tu so lieu cong bo
     lambda= 225 c=7  rho=0.840  Wq_ct=0.801  Wq_mp=0.742  lech=-7.4%
     lambda= 212 c=5  rho=1.108  Wq_ct=inf  Wq_mp=nan  lech=nan%
 
+[2c] Kiem tra gia dinh dang phan phoi: mot pha hay tach bom + thanh toan
+    Một pha (kết quả chính)    E[S]=1.568 CV=0.86 | Wq ca ngay=0.64 | gio 17-19: Wq=1.82, P(Wq>5)=6.18%, bo di=2.26%
+    Hai pha: bơm + thanh toán  E[S]=1.561 CV=0.72 | Wq ca ngay=0.51 | gio 17-19: Wq=1.45, P(Wq>5)=3.38%, bo di=1.32%
+
 [2b] Kiem tra hoi tu (CV = 1; ngay 16 gio x 200 ngay; mach dai 3000 gio, bo 100 gio dau)
     lambda=225 c=6 rho=0.980 Wq_ct=12.17 | Wq theo gio: 2.01 3.85 4.99 5.68 6.28 7.02 7.77 7.94 7.92 8.34 8.60 8.42 8.58 8.70 8.79 9.09
         mach dai: 10.76 12.93 13.26  (TB 12.32)

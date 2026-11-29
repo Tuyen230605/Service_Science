@@ -301,6 +301,28 @@ def write_sens_other(path, other):
 
 
 # -------------------------------------------------------------------- MAIN ---
+def channel_levels(hour=12, levels=(6, 7), days=DAYS_SENS, seed=ra.SEED):
+    """Thu HAI MUC so quay o gio dong nhat (18-19): c = 6 nhu hien nay va c = 7.
+
+    Moi muc tinh bang ca hai cong cu: cong thuc M/M/c cho rieng gio do, va mo
+    phong ca ngay voi lich AS-IS chi doi so kenh cua gio do.
+    """
+    lam = ra.HOURLY_LAMBDA[hour]
+    mu = 60.0 / ra.MEAN_SERVICE_ASIS
+    rows = []
+    for c in levels:
+        m = q.metrics(lam, mu, c, ra.TARGET_T)
+        servers = list(ra.SERVERS_ASIS)
+        servers[hour] = c
+        reqs, _ = run(ra.sim_config(servers, ra.SERVICE_ASIS, days=days, seed=seed))
+        hr = summarize([r for r in reqs if hour * 60 <= r.t_arrival < (hour + 1) * 60],
+                       ra.TARGET_T)
+        rows.append({"c": c, "lambda": lam, "rho": m["rho"], "Wq": m["Wq"],
+                     "P_gt": m["P_gt_target"], "Wq_sim": hr["Wq_mean"],
+                     "P_sim": hr["P_wait_gt_target"], "balk_sim": hr["balk_rate"]})
+    return rows
+
+
 def main():
     log = []
 
@@ -313,6 +335,20 @@ def main():
     req2, _ = requirement(ra.MEAN_SERVICE_TOBE)
     say("[1] So kenh can theo gio (BT1)")
     say(f"    A1 {req1} = {sum(req1)} kenh-gio; A2 {req2} = {sum(req2)} kenh-gio")
+
+    ch = channel_levels()
+    say("\n[1b] Hai muc so quay o gio 18-19 (lambda = %d xe/gio, E[S] = %.3f phut)" % (
+        ch[0]["lambda"], ra.MEAN_SERVICE_ASIS))
+    for r in ch:
+        say(f"    c={r['c']}: rho={r['rho']:.3f} | cong thuc Wq={r['Wq']:.2f} phut, "
+            f"P(Wq>5)={r['P_gt']*100:.1f}% | mo phong Wq={r['Wq_sim']:.2f} phut, "
+            f"P(Wq>5)={r['P_sim']*100:.1f}%, bo di={r['balk_sim']*100:.1f}%")
+    ra.write_tex_table(os.path.join(ra.TABLES, "r3_channels.tex"),
+                       ["Số quầy mở $c$", "$\\rho$", "$W_q$ công thức (phút)",
+                        "$P(W_q{>}5)$ công thức", "$W_q$ mô phỏng (phút)",
+                        "$P(W_q{>}5)$ mô phỏng", "Tỷ lệ bỏ đi mô phỏng"],
+                       [[r["c"], r["rho"], r["Wq"], r["P_gt"], r["Wq_sim"], r["P_sim"],
+                         r["balk_sim"]] for r in ch], align="c" + "r" * 6)
 
     # --- ghep ca: toi uu va quy tac thu cong (hai ca co dinh 06-14, 14-22, chi ca 8 tieng)
     plans, manual = {}, {}
