@@ -221,7 +221,7 @@ Quyết định mức chịu đựng là số kênh còn lại trong giờ đôn
 \subsection{Khi thời gian phục vụ khác giả định, và giới hạn của mô hình}
 \label{r3:limits}
 \noindent
-Trong ba giả định (G) ở Bảng~\ref{r2:assumptions} --- thời gian phục vụ $E[S]$, độ dao động của nó và ngưỡng bỏ đi --- thì $E[S]$ ảnh hưởng mạnh nhất. Hình~\ref{r3:service-fig} xét hai cách phản ứng khi $E[S]$ thực khác giả định: giữ nguyên lịch, hoặc lập lại lịch theo $E[S]$ thực.
+Trong ba giả định (G) ở Bảng~\ref{r2:assumptions} thì thời gian phục vụ $E[S]$ ảnh hưởng mạnh nhất. Hình~\ref{r3:service-fig} xét hai cách phản ứng khi $E[S]$ thực khác giả định: giữ nguyên lịch, hoặc lập lại lịch.
 % 
 \textbf{Nếu phục vụ chậm hơn giả định 20\%, trả trước là cách duy nhất đạt ngưỡng mà không tốn thêm giờ người} (Hình~\ref{r3:service-fig}). 
 \begin{figure}[htbp]\centering
@@ -230,25 +230,20 @@ Trong ba giả định (G) ở Bảng~\ref{r2:assumptions} --- thời gian phụ
 % \source{\texttt{analysis/r3\_analysis.py}, Claude hỗ trợ viết mã; dữ liệu mô phỏng 30 ngày mỗi mức}
 \end{figure}
 
-Giữ nguyên lịch thì A1 có 5,8\% xe chờ quá 5 phút giờ 17--19, vượt ngưỡng, còn A2 chỉ 2,0\%. Lập lại lịch thì A1 cần 120 giờ, nhiều hơn hiện nay 25\%, mà vẫn có 1 giờ không đạt dù mở đủ 8 vòi. A2 chỉ cần 96 giờ và đạt ở mọi giờ.
-Lý do là giới hạn chuyển từ người sang vòi. Xe đứng ở trụ lâu hơn thì giờ đông cần hơn 8 kênh, mà cửa hàng chỉ có 8 vòi: thêm người cũng không có chỗ bơm, chỉ rút ngắn thời gian ở trụ mới nới được. A2 không cần đúng mức giảm 20\%, giảm 10\% thì hai tỷ lệ giờ 17--19 là 0,8\% và 0,5\%, vẫn dưới ngưỡng. Vậy phải bấm giờ phục vụ (Phụ lục~\ref{r2:app-plan}) trước khi chốt lịch.
+Giữ nguyên lịch thì A1 có 5,8\% xe chờ quá 5 phút giờ 17--19, vượt ngưỡng, còn A2 chỉ 2,0\%; lập lại lịch thì A1 cần 120 giờ mà vẫn hụt một giờ dù mở đủ 8 vòi, còn A2 chỉ cần 96 giờ và đạt ở mọi giờ. Lý do là giới hạn chuyển từ người sang vòi: xe đứng ở trụ lâu hơn thì giờ đông cần hơn 8 kênh, nên thêm người cũng không có chỗ bơm. A2 không cần đúng mức giảm 20\%; giảm 10\% thì hai tỷ lệ giờ 17--19 vẫn chỉ là 0,8\% và 0,5\%. Vậy phải bấm giờ phục vụ (Phụ lục~\ref{r2:app-plan}) trước khi chốt lịch.
 
 
-Hai giả định còn lại không đổi thứ tự các phương án. Với CV từ 0,5 đến 1,2, A1 luôn đạt ngưỡng còn A0 trượt ngưỡng bỏ đi ngay ở mức cơ sở. Ngưỡng bỏ đi chỉ đổi dạng của quá tải: ngưỡng 10 xe thì A0 mất 4,5\% khách giờ 17--19, ngưỡng 30 xe thì A0 có 15,8\% xe chờ quá 5 phút. Nó quyết định khách rời hàng ở độ dài nào, không đổi lượng việc.
-% 
-Mọi số trên đều từ mô hình, chưa đo tại cửa hàng nào. Mô hình coi mọi vòi bơm được mọi loại xe, và lịch ca chỉ xét một ngày, chưa tính ngày nghỉ trong tuần. Ở tải rất cao, mô phỏng lệch xa công thức (Mục~\ref{r2:diagnosis}) nên số giờ 18--19 chỉ là ước lượng.
+Hai giả định còn lại không đổi thứ tự các phương án: với CV từ 0,5 đến 1,2, A1 luôn đạt ngưỡng còn A0 trượt ngưỡng bỏ đi ngay ở mức cơ sở; ngưỡng bỏ đi chỉ đổi dạng của quá tải, ngưỡng 10 xe thì A0 mất 4,5\% khách giờ 17--19, ngưỡng 30 xe thì A0 có 15,8\% xe chờ quá 5 phút. Mọi số trên đều từ mô hình, coi mọi vòi bơm được mọi loại xe, lịch ca chỉ xét một ngày nên chưa tính ngày nghỉ, và ở tải rất cao lệch xa công thức nên số giờ 18--19 chỉ là ước lượng.
 
 \section{Đề xuất áp dụng và kết luận}
 \label{r3:conclusion}
 \subsection{Làm A1 trước, thử A2 khi đã có số đo}
 \noindent
-\textbf{Nhóm đề xuất áp dụng A1 theo lịch ca ở Hình~\ref{r3:shifts-fig} trước, và chỉ thử A2 khi đã có số đo.} Theo quy tắc chọn ở Mục~\ref{r1:scope}, phương án được chọn phải đạt các ngưỡng, có chi phí hợp lý và xếp được thành ca. A1 đạt cả ba với đúng 96 giờ trả lương như hiện nay và không cần thêm công nghệ; điều kiện là tuyển được 4 người làm ca ngắn 4 tiếng. A2 rẻ hơn 0,7 triệu đồng mỗi ngày, nhưng lợi ích đó dựa trên mức giảm 20\% chưa đo được và phụ thuộc số khách chịu dùng ứng dụng.
+\textbf{Nhóm đề xuất làm A1 theo lịch ca ở Hình~\ref{r3:shifts-fig} trước, để dành A2 cho lúc đã có số đo.} A1 đạt cả ba tiêu chí chọn ở Mục~\ref{r1:scope} với đúng 96 giờ trả lương như hiện nay và không cần thêm công nghệ, miễn là tuyển được 4 người làm ca ngắn 4 tiếng; A2 rẻ hơn 0,7 triệu đồng mỗi ngày nhưng dựa trên mức giảm 20\% chưa đo được. Khi chạy A1, cửa hàng cần một người dự phòng gọi được cho ca chiều, giữ nguyên các ca ngắn ở hai đỉnh vì bỏ chúng thì lịch phải lên 120 giờ, và lập lại lịch khi lượt xe giờ đông tăng rõ.
 
-Khi áp dụng A1, cửa hàng cần giữ ba quy tắc vận hành. Thứ nhất, luôn có một người dự phòng có thể gọi đến cho ca chiều. Thứ hai, giữ các ca ngắn ở hai đỉnh, vì bỏ chúng thì A1 cần tới 120 giờ. Thứ ba, lập lại lịch khi lượt xe theo giờ tăng rõ, vì mức tăng 20\% đã làm lịch cũ trượt ngưỡng bỏ đi.
+\textbf{Lịch ở Hình~\ref{r3:shifts-fig} là của cửa hàng minh họa, không dùng chung được.} Giải lại BT1 và BT2 với phân bố giờ của hai trạm ở Phụ lục~\ref{r2:gmaps} cũng cho 96 giờ trả lương nhưng phải thêm ca ngắn buổi chiều tối, riêng trạm Mỹ Đình cần hai ca 18--22. Áp nguyên lịch minh họa cho trạm này thì giờ 21--22 có 89,4\% xe chờ quá 5 phút. Đúng tổng số giờ là chưa đủ, phải đúng giờ của từng nơi.
 
-\textbf{Mỗi cửa hàng phải lập lịch từ dữ liệu của chính mình.} Nhóm lặp lại BT1 và BT2 với phân bố giờ của hai trạm ở Phụ lục~\ref{r2:gmaps}. Lịch riêng của hai trạm đều cần 96 giờ trả lương, bằng cửa hàng minh họa, nhưng có thêm ca ngắn buổi chiều tối; trạm Mỹ Đình có hai ca 18--22. Với lịch riêng, tỷ lệ chờ quá 5 phút cả ngày của hai trạm chưa tới 0,5\% và tỷ lệ bỏ đi không quá 0,1\%. Dùng nguyên lịch của cửa hàng minh họa thì 89,4\% xe ở trạm Mỹ Đình phải chờ quá 5 phút trong giờ 21--22. Lịch tốt cần đúng số người vào đúng giờ của từng nơi, chứ không chỉ đúng tổng số giờ.
-
-\begin{table}[htbp]\centering\small
+\begin{table}[!htbp]\centering\small
 \caption{Kế hoạch kiểm tra giải pháp trước khi áp dụng rộng}\label{r3:pilot}
 \begin{tabularx}{\linewidth}{@{}p{24mm}Y Y@{}}
 \toprule
@@ -262,24 +257,14 @@ Rà soát định kỳ & Theo dõi lượt xe theo giờ từ hóa đơn điện
 \end{tabularx}
 \end{table}
 
-Bốn bước ở Bảng~\ref{r3:pilot} sắp theo rủi ro tăng dần. Bước đo đi trước vì $E[S]$ quyết định số giờ cần (Mục~\ref{r3:limits}); lịch A1 thử tiếp vì không cần đầu tư; A2 đi sau cùng vì cần tiền và cần biết bao nhiêu khách chịu trả trước.
+Bốn bước ở Bảng~\ref{r3:pilot} xếp theo rủi ro tăng dần: đo trước vì $E[S]$ quyết định số giờ cần (Mục~\ref{r3:limits}), rồi thử lịch A1 vì không phải đầu tư gì, cuối cùng mới đến A2 vì vừa tốn tiền vừa phải biết bao nhiêu khách chịu trả trước.
 
 \subsection{Kết luận}
 \noindent
-\textbf{Câu trả lời cho câu hỏi chính ở Mục~\ref{r1:scope} là có, trong phạm vi mô hình.} Với lịch ca có ca ngắn ở giờ đỉnh và 96 giờ trả lương như hiện nay, tỷ lệ xe chờ quá 5 phút giờ 17--19 giảm từ 6,2\% xuống 0,5\% và tỷ lệ bỏ đi từ 2,3\% xuống 0,2\%, cả hai dưới ngưỡng đặt ở Mục~\ref{r1:scope}. Nói cách khác, chỗ hỏng của hiện trạng không nằm ở số người mà ở cách phân bố số người đó theo giờ: cùng một tổng giờ công, đặt đúng chỗ thì hai tỷ lệ giờ cao điểm giảm hơn mười lần.
+\textbf{Thay số nhân viên theo từng giờ là đủ để đạt cả ba ngưỡng đề ra, trong phạm vi mô hình.} Lịch ca A1 giữ đúng 96 giờ trả lương như hiện nay, chỉ đổi chỗ đặt người: giờ 17--19 còn 0,5\% xe chờ quá 5 phút và 0,2\% xe bỏ đi, so với 6,2\% và 2,3\% của cách làm hiện tại. Vấn đề của cửa hàng vì vậy không phải thiếu người, mà là người có mặt sai giờ. Trả trước chưa cần để đạt ngưỡng, ở mức xe hiện nay nó chỉ giúp tiết kiệm 80 giờ thay cho 96, nhưng nên làm ngay sau đó: xe tăng 20\% thì A1 trượt ngưỡng bỏ đi, còn mỗi xe đứng ở trụ lâu hơn giả định 20\% thì A1 phải lên 120 giờ mà vẫn hụt một giờ, vì cửa hàng chỉ có 8 vòi nên thêm người cũng không có chỗ bơm. Qua mọi phép thử, A2 vẫn tốt hơn A1 và A1 vẫn tốt hơn hiện trạng; riêng hiện trạng mong manh nhất, chỉ thiếu một người ca chiều là tỷ lệ chờ quá 5 phút nhảy từ 4,3\% lên 36,8\%.
 
-\textbf{Câu hỏi thứ hai --- có cần cải tiến thanh toán hay không --- có câu trả lời là chưa cần ngay, nhưng cần sớm.} Ở kịch bản cơ sở, A1 đã đủ đạt ngưỡng nên trả trước qua QR hoặc ứng dụng chỉ là phương án tiết kiệm: 80 giờ trả lương thay cho 96, tức khoảng 20 triệu đồng mỗi tháng. Nhưng A2 là phương án duy nhất còn đạt ngưỡng trong hai trường hợp đã thử: khi lượng xe tăng 20\% (A1 trượt ngưỡng bỏ đi với 1,9\%) và khi thời gian phục vụ thực dài hơn giả định 20\% (A1 cần 120 giờ mà vẫn có một giờ không đạt). Hai trường hợp này đều là hướng diễn biến dễ xảy ra, nên trả trước nên được coi là bước hai đã định trước, không phải phương án dự phòng.
-
-\textbf{Thứ tự ba phương án không đổi qua mọi phép thử, nên kết luận không phụ thuộc vào một bộ giả định.} Qua các lần chạy ở Mục~\ref{r3:demand}--\ref{r3:limits} --- lượng xe từ 80\% đến 140\%, thiếu một người ca chiều, CV từ 0,5 đến 1,2, ngưỡng bỏ đi 10 và 30 xe --- A2 luôn tốt hơn A1 và A1 luôn tốt hơn A0. Phép thử sự cố cho thấy điều ngược với trực giác thường gặp: giữ nguyên cách làm hiện tại không phải là lựa chọn an toàn, vì chỉ thiếu một người ca chiều thì tỷ lệ chờ quá 5 phút của A0 nhảy từ 4,3\% lên 36,8\% và tỷ lệ bỏ đi lên 10,8\%, trong khi A1 và A2 chỉ vượt ngưỡng nhẹ.
-
-\textbf{Giới hạn của cửa hàng chuyển từ người sang vòi bơm khi thời gian phục vụ dài ra.} Với $E[S]$ giả định, thêm người là đủ. Khi mỗi xe đứng ở trụ lâu hơn, giờ đông cần hơn 8 kênh trong khi cửa hàng chỉ có 8 vòi, nên thêm người không còn chỗ bơm và chỉ còn cách rút ngắn thời gian tại trụ. Đây là lý do kỹ thuật để xếp A2 sau A1 về thứ tự thực hiện nhưng không bỏ nó: nó nới đúng ràng buộc sẽ bị chạm tới.
-
-\textbf{Cách làm chuyển được sang cửa hàng khác, còn con số thì không.} Lặp lại BT1 và BT2 với phân bố giờ đo từ hai trạm trên Google Maps (Phụ lục~\ref{r2:gmaps}) vẫn cho lịch đạt ngưỡng với 96 giờ trả lương, nhưng hình dạng lịch khác hẳn: hai trạm cần thêm ca ngắn buổi chiều tối, còn dùng nguyên lịch của cửa hàng minh họa thì 89,4\% xe ở trạm Mỹ Đình phải chờ quá 5 phút trong giờ 21--22. Vì vậy phần có thể dùng lại là quy trình bốn bước --- đo lượt xe theo giờ, giải BT1 lấy số kênh cần, ghép thành ca, kiểm tra lại bằng mô phỏng --- chứ không phải bảng lịch cụ thể trong báo cáo này.
-
-\textbf{Mọi số liệu trên đều từ mô hình, nên kết luận cuối cùng là một kết luận có điều kiện.} Lượt xe theo giờ là giả định đã đối chiếu với hai trạm, còn thời gian phục vụ, độ dao động của nó và ngưỡng bỏ đi thì chưa có số đo nào; ở tải rất cao mô phỏng còn lệch xa công thức M/M/c nên các con số của giờ 18--19 chỉ là ước lượng. Việc cần làm trước tiên không phải là chọn giữa A1 và A2 mà là bấm giờ phục vụ theo biểu mẫu ở Phụ lục~\ref{r2:app-plan}, rồi chạy lại đúng các bước ở Bảng~\ref{r3:pilot}. Nếu số đo xác nhận $E[S]$ quanh mức giả định, cửa hàng áp dụng A1 ngay vì không tốn thêm chi phí; nếu phục vụ chậm hơn, trả trước phải làm cùng lúc với lịch ca.
-
-Hai việc nằm ngoài báo cáo này cần làm tiếp. Thứ nhất, lịch ca chỉ xét một ngày làm việc, chưa tính ngày nghỉ trong tuần và phép của nhân viên, nên trước khi ký hợp đồng phải mở rộng BT2 thành lịch tuần với ràng buộc nghỉ. Thứ hai, mô hình coi mọi vòi bơm được mọi loại xe; nếu cửa hàng có vòi riêng cho ô tô thì số kênh hiệu dụng giờ đông thấp hơn tính toán ở đây và lịch phải lập lại theo từng nhóm vòi.
-% \todo{3}{Đối chiếu lịch ca và chi phí với một cửa hàng thật.}
+\textbf{Mọi con số trên đều từ mô phỏng nên phải đo lại trước khi áp dụng.} Lượt xe theo giờ đã đối chiếu với hai trạm trên Google Maps, nhưng thời gian phục vụ, độ dao động của nó và ngưỡng bỏ đi thì chưa có số đo thật. Việc đầu tiên là bấm giờ phục vụ theo biểu mẫu ở Phụ lục~\ref{r2:app-plan}: nếu đúng như giả định, cửa hàng làm A1 trước vì không tốn thêm chi phí; nếu phục vụ chậm hơn, phải làm trả trước cùng lúc với lịch ca (xem cách kiểm tra ở Bảng~\ref{r3:pilot}).
+%  Các bước kiểm tra ghi ở Bảng~\ref{r3:pilot}.
 
 
 \newcommand{\RoleThreeSupplement}{%
