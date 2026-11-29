@@ -8,6 +8,7 @@
 \section{Dữ liệu, giả định và phương pháp phân tích}
 \label{r2:method}
 \subsection{Dữ liệu và giả định}
+\label{r2:data}
 \noindent
 Nhóm chưa có dữ liệu giao dịch của một cửa hàng thật, nên lượt xe đến trong báo cáo là \textbf{dữ liệu mô phỏng}. Tuy vậy, quy mô cửa hàng được ước tính từ số liệu công bố chứ không đặt tùy ý. Hà Nội bán khoảng 110,000~m$^3$ xăng mỗi tháng qua 453 cửa hàng~\cite{sct2026}, tức trung bình khoảng 8,100 lít mỗi cửa hàng mỗi ngày. Chia lượng xăng này theo số lít mỗi lần đổ, một cửa hàng đại diện có khoảng 2,495 lượt xe mỗi ngày.
 Cách tính chi tiết nằm ở Phụ lục~\ref{r2:app-params}. Để kiểm tra cách chia lượt xe theo giờ, nhóm dùng thêm dữ liệu Google Maps của hai cửa hàng tại Hà Nội (Phụ lục~\ref{r2:gmaps}).
@@ -26,10 +27,11 @@ Lượng xăng bán / cửa hàng & 8,094 lít/ngày & E & Sản lượng bán c
 Lượt xe / ngày & 2,495 (xe máy 97,3\%) & E & Đếm hóa đơn điện tử \\
 Lượt xe theo giờ $\lambda_t$ & 112--225 xe/giờ & G & Đã đối chiếu Google Maps; giờ trên hóa đơn \\
 $E[S]$ xe máy / ô tô & 1,5 / 4,0 phút & G & Bấm giờ tại trụ \\
+\quad trong đó pha thanh toán & 0,3 / 0,8 phút (20\%) & G & Mốc $e_i$ ở biểu mẫu Bảng~\ref{r2:form} \\
 Độ dao động của $S$ & CV = 0,8 & G & Bấm giờ tại trụ \\
 Số vòi / nhân viên & 8 vòi; 6 người mỗi giờ & G & Hỏi cửa hàng \\
 Ngưỡng bỏ đi & 20 xe đang chờ & G & Đếm xe bỏ đi \\
-Mức giảm $E[S]$ khi trả trước & 20\% & G & Thử tại cửa hàng \\
+Mức giảm $E[S]$ khi trả trước & bỏ hẳn pha thanh toán & G & Thử tại cửa hàng \\
 Chi phí nhân viên & 58,000 đồng/giờ & E & Bảng lương thật \\
 Lãi gộp bán lẻ & 1,500 đồng/lít & G & Số liệu cửa hàng \\
 Chi phí số hóa & 250,000 đồng/ngày & G & Báo giá \\
@@ -53,6 +55,8 @@ Một quan sát khác là ô tô chiếm ít lượt nhưng giữ trụ lâu. Ô
 2,7\% số lượt, nhưng mỗi xe đứng ở trụ lâu gấp 2,7 lần xe máy, nên chiếm
 khoảng 7\% tổng thời gian bơm. Tỷ lệ này nhỏ, nên mô hình cho hai loại xe dùng
 chung một hàng chờ, với thời gian phục vụ bình quân 1,57 phút.
+
+\textbf{Thời gian xe đứng ở trụ được tách thành hai pha để khoanh vùng khâu thanh toán.} Pha bơm gồm mở nắp, đưa vòi, bơm, đóng nắp; pha thanh toán gồm quét mã hoặc đếm tiền, trả lại tiền và xuất hóa đơn điện tử từng lần bán theo Nghị định 70/2025~\cite{nd70}. Nhóm giả định pha thanh toán chiếm 20\% thời gian ở trụ, tức 0,3 phút với xe máy và 0,8 phút với ô tô. Cách tách này làm rõ phương án A2: trả trước qua ứng dụng không làm bơm nhanh hơn, nó chỉ bỏ pha thanh toán ra khỏi thời gian xe chiếm trụ. Vì vậy mức giảm 20\% của A2 không còn là một tỷ lệ đặt riêng mà bằng đúng độ dài pha thanh toán, và kiểm tra được bằng mốc $e_i$ trong biểu mẫu bấm giờ ở Bảng~\ref{r2:form}: $e_i$ là lúc nhân viên ngắt vòi, nên khoảng $e_i$ đến $d_i$ chính là pha này.
 
 \subsection{Phương pháp phân tích}
 \noindent
@@ -80,6 +84,7 @@ Nhóm quan sát thấy được \textbf{có sự chênh lệch về nhu cầu s�
 Biểu đồ ``giờ đông khách'' của Google Maps cho biết mỗi giờ một địa điểm đông bằng bao nhiêu phần so với giờ đông nhất tuần của chính nó~\cite{gmapshelp}. Nhóm chụp đủ 7 ngày của trạm Mỹ Đình (Lê Quang Đạo) và trạm ATS Mipecorp (Phạm Hùng), đo chiều cao từng cột rồi quy thành lượt xe theo giờ, giữ nguyên tổng 2,495 lượt mỗi ngày~\cite{gmaps2026}; cách đo và giới hạn ở Phụ lục~\ref{r2:app-plan}. Kết quả xác nhận đỉnh chiều nhưng không có đỉnh sáng: giờ 07--09 chỉ 133--159 xe, thấp hơn giả định 187--212 xe. Đỉnh chiều đến muộn và kéo dài hơn, với trạm Mỹ Đình giữ 214--219 xe từ 18 đến 21 giờ và còn 206 xe lúc 21--22 giờ so với 112 xe của giả định, còn trạm ATS Mipecorp đạt 242 xe lúc 18--19 giờ, tức giờ đông nhất ở hầu hết các ngày của cả hai trạm. Riêng 20--21 giờ tối thứ Tư, trạm Mỹ Đình đông gấp 1,5--1,9 lần các ngày khác, nhóm chưa rõ vì sao. Vì chỉ có hai trạm, phần sau vẫn lấy giả định G làm đường cơ sở và dùng phân bố Google Maps để kiểm lại ở Phụ lục~\ref{r2:gmaps}.
 
 \subsection{Độ tin cậy của công thức M/M/c}
+\label{r2:validation-sub}
 \noindent
 Công thức M/M/c và mô phỏng cho cùng kết quả khi tải vừa, nhưng lệch xa khi tải gần đầy. Với $\rho$ từ 0,73 đến 0,84, hai cách tính chênh nhau không quá 7,5\%. Ở $\rho=0{,}98$, công thức cho 12,17 phút còn mô phỏng chỉ 7,61 phút, thấp hơn 37,5\% (Hình~\ref{r2:validation}a). Bộ mô phỏng có 50,144 lượt xe trong 20 ngày và thời gian phục vụ trung bình 1,568 phút, khớp với tham số đã đặt (Bảng~\ref{r2:lambda}).
 % điều đó chỉ cho thấy mã chạy đúng thiết kế, chưa nói gì về thực tế. 
@@ -94,6 +99,14 @@ Công thức M/M/c và mô phỏng cho cùng kết quả khi tải vừa, nhưng
 \textbf{Mô phỏng không sai: công thức giả định hàng chờ đã ổn định, mà một ngày 16 giờ thì không đủ để tới mức đó.} Mỗi ngày mở cửa với sân trống. Ở $\rho=0{,}81$, thời gian chờ đạt mức công thức ngay từ giờ thứ hai. Ở $\rho=0{,}98$, nó tăng từ 2,0 phút ở giờ đầu lên 9,1 phút ở giờ thứ 16 mà vẫn chưa tới (Hình~\ref{r2:validation}b). Chạy liên tục 3,000 giờ thì trung bình ba lần chạy là 12,32 phút, gần đúng 12,17 phút của công thức.
 % 
 Thời điểm ``đỉnh nhu cầu" thật chỉ dài một đến hai giờ, nên hàng chờ còn ít thời gian hơn nữa. Ở tải gần đầy, công thức báo chờ nhiều hơn mô phỏng. Điều đó đồng thời cho thấy rằng, giờ nào công thức bảo đạt hai ngưỡng chờ thì mô phỏng cũng đạt, nên cách chọn số kênh ở Mục~\ref{r3:tobe} không thể thiếu người vì chờ lâu, chỉ có thể thừa một người ở giờ ranh giới. Tỷ lệ bỏ đi không có trong công thức, nên mọi tỷ lệ đều lấy từ mô phỏng.
+
+
+\begin{table}[htbp]\centering\small
+\caption{Kiểm tra giả định dạng phân phối: lấy một mẫu cho cả thời gian ở trụ, hay tách pha bơm và pha thanh toán; cùng lịch 6 người, 20 ngày mô phỏng}\label{r2:phase}
+\resizebox{\linewidth}{!}{\input{tables/tab_phase.tex}}
+\end{table}
+\textbf{Giả định cuối cùng cần kiểm tra là dạng phân phối của thời gian ở trụ, và cách lấy mẫu của nhóm là cách bất lợi hơn.} Kết quả chính lấy một mẫu cho cả thời gian ở trụ với CV = 0,8. Nếu tách hai pha bơm và thanh toán rồi lấy mẫu riêng từng pha, tổng hai pha ít dao động hơn (CV còn 0,72) nên hàng chờ ngắn hơn: giờ 17--19 còn 3,38\% xe chờ quá 5 phút và 1,32\% xe bỏ đi, so với 6,18\% và 2,26\% của cách lấy mẫu một pha (Bảng~\ref{r2:phase}). Hai cách cho cùng $E[S]$ nên chênh lệch này đến từ độ dao động, không phải từ tốc độ phục vụ. Quan trọng hơn, kết luận không đổi: ở cả hai cách, lịch hiện tại vẫn vượt ngưỡng bỏ đi 1\%.
+
 
 \subsection{Điểm nghẽn của lịch hiện tại}
 \noindent

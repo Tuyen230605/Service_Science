@@ -8,7 +8,7 @@
 \section{Ba phương án cải tiến và cách bố trí người}
 \label{r3:tobe}
 \noindent
-Báo cáo so ba phương án. A0 là cách làm hiện nay, 6 người ở mọi giờ. \textbf{A1 giữ nguyên cách phục vụ nhưng đổi số người theo từng giờ. A2 làm thêm việc cho khách trả tiền trước khi bơm, nên xe đứng ở trụ ngắn hơn.} Mức ngắn hơn là giả định (G): giảm 20\%, tức 1,2 phút cho xe máy và 3,2 phút cho ô tô (Bảng~\ref{r2:assumptions}).
+Báo cáo so ba phương án. A0 là cách làm hiện nay, 6 người ở mọi giờ. \textbf{A1 giữ nguyên cách phục vụ nhưng đổi số người theo từng giờ. A2 làm thêm việc cho khách trả tiền trước khi bơm, nên xe đứng ở trụ ngắn hơn.} Mức ngắn hơn là giả định (G): A2 bỏ pha thanh toán ra khỏi thời gian xe chiếm trụ, tức giảm 20\%, còn 1,2 phút cho xe máy và 3,2 phút cho ô tô (Mục~\ref{r2:data}).
 % 
 Với A1 và A2, nhóm triển khai với ba bước: tính số kênh cần ở từng giờ, ghép các giờ đó thành ca của từng người, rồi mô tả quy trình mới.
 
@@ -33,7 +33,14 @@ Mỗi ràng buộc chỉ nói về một giờ, nên lời giải chỉ là số
 
 \textbf{A1 không tốn thêm giờ công, nhưng phải xếp người lệch theo lượt xe.} A1 dùng 7 kênh ở ba giờ đông nhất (08--09, 17--18, 18--19), 6 kênh ở các giờ sát đỉnh và 4--5 kênh ở giờ vắng. Ba giờ đỉnh vì vậy cần thêm một người so với 6 người cố định hiện nay; phần giờ vắng bù lại nhiều hơn thế, nên tổng chỉ 88 kênh-giờ, ít hơn 96 kênh-giờ của AS-IS (Hình~\ref{r3:staffing}). A2 chỉ cần 72 kênh-giờ vì mỗi kênh phục vụ được 47,8 xe mỗi giờ thay vì 38,3 xe.
 
-Việc thêm người vào ``đỉnh nhu cầu'' là hợp lý, vì ba giờ đông chỉ chiếm 26,3\% lượt xe nhưng gây 87,7\% số lần chờ quá 5 phút và 98,8\% số lượt bỏ đi. Hàng chờ phản ứng rất mạnh khi các kênh gần kín việc, rất yếu khi còn dư. Giờ 18--19 với 6 kênh có các kênh bận 98\% thời gian và mỗi xe chờ 12,2 phút; thêm kênh thứ 7 đưa mức bận xuống 84\% và thời gian chờ còn 0,8 phút. Ở giờ vắng, các kênh của AS-IS chỉ bận 54--71\% (Bảng~\ref{r2:hourly}), nên bớt một người gần như không làm hàng dài thêm.
+Việc thêm người vào ``đỉnh nhu cầu'' là hợp lý, vì ba giờ đông chỉ chiếm 26,3\% lượt xe nhưng gây 87,7\% số lần chờ quá 5 phút và 98,8\% số lượt bỏ đi. Hàng chờ phản ứng rất mạnh khi các kênh gần kín việc, rất yếu khi còn dư. Ở giờ vắng, các kênh của AS-IS chỉ bận 54--71\% (Bảng~\ref{r2:hourly}), nên bớt một người gần như không làm hàng dài thêm.
+
+\textbf{Thử hai mức số quầy ở giờ đông nhất cho thấy một người thứ bảy đổi hẳn trạng thái hàng chờ} (Bảng~\ref{r3:channels}). Giờ 18--19 có 225 xe đến. Mở 6 quầy như hiện nay thì các quầy bận 98\% thời gian, mô phỏng cho 7,0\% xe chờ quá 5 phút và 2,6\% xe bỏ đi, cả hai đều vượt ngưỡng. Mở quầy thứ bảy đưa mức bận xuống 84\%, còn 1,4\% chờ quá 5 phút và 0,5\% bỏ đi. Bảng này cũng cho thấy giới hạn của công thức: ở mức 6 quầy, công thức M/M/c báo chờ 12,17 phút còn mô phỏng chỉ 2,04 phút, vì một giờ không đủ để hàng chờ tới trạng thái ổn định (Mục~\ref{r2:validation-sub}); ở mức 7 quầy, hai cách gần như trùng nhau (0,80 và 0,79 phút).
+
+\begin{table}[htbp]\centering\small
+\caption{Hai mức số quầy ở giờ 18--19 ($\lambda=225$ xe/giờ, $E[S]=1{,}57$ phút); mô phỏng 30 ngày với lịch AS-IS, chỉ đổi số quầy của giờ này}\label{r3:channels}
+\resizebox{\linewidth}{!}{\input{tables/r3_channels.tex}}
+\end{table}
 
 \subsection{Xếp số kênh từng giờ thành ca (BT2)}
 \label{r3:shifts}

@@ -57,11 +57,20 @@ HOURLY_LAMBDA = [int(round(VISITS_DAY * w)) for w in HOURLY_SHARE]  # xe/gio
 CLASS_MIX = {1: VISITS_CAR / VISITS_DAY, 2: VISITS_MOTO / VISITS_DAY}
 CLASS_NAME = {1: "Ô tô", 2: "Xe máy"}
 
-# Gia dinh G3: thoi gian phuc vu tai vi tri bom (phut/xe): mo nap, bom, thanh toan,
-# xuat hoa don dien tu tung lan ban (ND 70/2025). Tai lieu: 1-4 phut/xe may.
-SERVICE_ASIS = {1: 4.0, 2: 1.5}
-DIGITAL_GAIN = 0.20                 # TO-BE: tra truoc QR/ung dung giam 20% thoi gian
-SERVICE_TOBE = {k: v * (1 - DIGITAL_GAIN) for k, v in SERVICE_ASIS.items()}
+# Gia dinh G3: thoi gian xe dung o tru (phut/xe), tach lam HAI PHA de khoanh vung
+# khau thanh toan:
+#   pha 1 "bom"       = mo nap, dua voi, bom, dong nap, cho xe roi tru;
+#   pha 2 "thanh toan" = quet ma / dem tien / tra lai tien + xuat hoa don dien tu
+#                        tung lan ban (ND 70/2025).
+# Tai lieu: 1-4 phut/xe may cho ca hai pha. Pha 2 la phan A2 can thiep: khach tra
+# truoc qua ung dung nen khau nay roi khoi thoi gian xe dung o tru.
+SERVICE_ASIS = {1: 4.0, 2: 1.5}         # tong thoi gian o tru, AS-IS
+PAY_SHARE = 0.20                        # G: pha thanh toan chiem 20% thoi gian o tru
+PAY_AT_PUMP = {k: v * PAY_SHARE for k, v in SERVICE_ASIS.items()}     # 0,8 va 0,3 phut
+PUMP_ONLY = {k: v * (1 - PAY_SHARE) for k, v in SERVICE_ASIS.items()}  # 3,2 va 1,2 phut
+SERVICE_TOBE = dict(PUMP_ONLY)          # TO-BE: khach tra truoc -> chi con pha bom
+# Muc giam cua A2 khong phai mot ty le dat rieng: no BANG do dai pha thanh toan.
+DIGITAL_GAIN = PAY_SHARE
 CV_SERVICE = 0.8
 
 
@@ -207,6 +216,32 @@ def per_hour_table(servers, mean_service, lam=None):
         rows.append({"hour": hour_label(h), "lambda": lam[h], "c": servers[h],
                      "rho": m["rho"], "Lq": m["Lq"], "Wq": m["Wq"], "Wq_p90": m["Wq_p90"],
                      "P_gt": m["P_gt_target"], "feasible": feasible(m)})
+    return rows
+
+
+def phase_check(servers=None, days=None, seed=SEED):
+    """Kiem tra gia dinh: thoi gian o tru lay mau MOT LAN hay TACH HAI PHA?
+
+    Ket qua chinh cua bao cao lay mau mot lan cho ca thoi gian o tru (CV = 0,8).
+    Neu tach pha bom va pha thanh toan, moi pha lay mau rieng voi cung CV, thi
+    tong hai pha it dao dong hon -> kiem tra xem ket luan ve hang doi co doi khong.
+    """
+    servers = servers or SERVERS_ASIS
+    days = days or DAYS
+    phases = {k: [PUMP_ONLY[k], PAY_AT_PUMP[k]] for k in SERVICE_ASIS}
+    cases = [("Một pha (kết quả chính)", None), ("Hai pha: bơm + thanh toán", phases)]
+    rows = []
+    for label, ph in cases:
+        cfg = sim_config(servers, SERVICE_ASIS, days=days, seed=seed)
+        cfg.service_phases = ph
+        reqs, _ = run(cfg)
+        served = [r for r in reqs if not r.balked]
+        svc = np.array([r.service for r in served])
+        peak = summarize([r for r in reqs if PEAK[0] * 60 <= r.t_arrival < PEAK[1] * 60], TARGET_T)
+        allday = summarize(reqs, TARGET_T)
+        rows.append({"label": label, "mean": svc.mean(), "cv": svc.std() / svc.mean(),
+                     "Wq": allday["Wq_mean"], "peak_Wq": peak["Wq_mean"],
+                     "peak_P": peak["P_wait_gt_target"], "balk": peak["balk_rate"]})
     return rows
 
 
@@ -635,6 +670,19 @@ def main():
                      "$W_q$ mô phỏng (phút)", "Chênh lệch (\\%)"],
                     [[r["lambda"], r["c"], r["rho"], r["Wq_analytic"], r["Wq_sim"],
                       r["gap_pct"]] for r in val_rows], nd=3, align="c"*6)
+
+    ph = phase_check()
+    say("\n[2c] Kiem tra gia dinh dang phan phoi: mot pha hay tach bom + thanh toan")
+    for r in ph:
+        say(f"    {r['label']:<26} E[S]={r['mean']:.3f} CV={r['cv']:.2f} | "
+            f"Wq ca ngay={r['Wq']:.2f} | gio 17-19: Wq={r['peak_Wq']:.2f}, "
+            f"P(Wq>5)={r['peak_P']*100:.2f}%, bo di={r['balk']*100:.2f}%")
+    write_tex_table(os.path.join(TABLES, "tab_phase.tex"),
+                    ["Cách lấy mẫu thời gian ở trụ", "$E[S]$ (phút)", "CV",
+                     "$W_q$ cả ngày (phút)", "$W_q$ giờ 17--19 (phút)",
+                     "$P(W_q{>}5)$ giờ 17--19", "Tỷ lệ bỏ đi giờ 17--19"],
+                    [[r["label"], r["mean"], r["cv"], r["Wq"], r["peak_Wq"],
+                      r["peak_P"], r["balk"]] for r in ph], align="l" + "r" * 6)
 
     conv = convergence_check()
     say("\n[2b] Kiem tra hoi tu (CV = 1; ngay 16 gio x 200 ngay; mach dai 3000 gio, bo 100 gio dau)")
