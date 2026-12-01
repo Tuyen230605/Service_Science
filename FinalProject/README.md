@@ -41,16 +41,17 @@ phục vụ; nhu cầu định vị tính từ xe máy nhưng lãi mỗi lượt
 máy. Đầu ra `ext_*` là kết quả phiên bản trước, chưa sinh lại với bộ mô phỏng
 đã sửa. Các nguồn chưa mở kiểm chứng cũng phải được kiểm tra trước khi trích.
 
-## Chạy và biên dịch
+## Báo cáo
 
-Từ thư mục gốc repo (mã dùng import dạng gói `FinalProject.analysis.*`; cần numpy, matplotlib; `r3_analysis.py` cần thêm scipy cho bước ghép ca):
+Bản nộp: [Nhom08_…_BaoCao.pdf](<Nhom08_GIẢM HÀNG CHỜ GIỜ CAO ĐIỂM TẠI CỬA HÀNG XĂNG DẦU NỘI THÀNH HÀ NỘI_BaoCao.pdf>).
 
-```bash
-python3 -m unittest FinalProject.analysis.test_simulate -v
-python3 -m FinalProject.analysis.run_analysis
-```
+Hai sơ đồ BPMN bản 300 dpi: [AS-IS](figures/bpmn_asis_300dpi.png) (Hình 2) và [TO-BE](figures/bpmn_tobe_300dpi.png) (Hình 8). Mã TikZ gốc nằm trong `role_1.tex` và `role_3.tex`.
 
-Bảng sinh ra nằm ở `FinalProject/tables/`, hình ở `FinalProject/figures/`.
+## Chạy lại thực nghiệm
+
+Xem [analysis/README.md](analysis/README.md): cài đặt, thứ tự lệnh, đầu ra, tham số và mức lặp lại của kết quả.
+
+## Biên dịch báo cáo
 
 Từ thư mục `FinalProject`:
 
@@ -59,10 +60,11 @@ mkdir -p build
 tectonic --keep-logs --outdir build _main.tex
 ```
 
-Đã sửa sự kiện đổi công suất tại đúng ranh giới giờ; ba kiểm tra hồi quy gồm
-tăng kênh, giảm kênh và xe đến đúng giờ đổi ca. Đã chạy lại phân tích chính và
-đồng bộ số trong báo cáo. Sai lệch kiểm chứng M/M/c ở tải cao vẫn là giới hạn
-cần nêu; sửa sự kiện không có nghĩa toàn bộ mô hình đã được xác nhận.
+PDF ra ở `build/_main.pdf`. Muốn cập nhật bản nộp thì chép file này đè lên file PDF ở trên.
 
-PDF: `build/_main.pdf`. Giữ các TODO về số liệu thực và nguồn học thuật cho
-nhóm hoàn thiện. Chưa có kết quả thử nghiệm tại cửa hàng thật.
+## Giới hạn cần nêu
+
+Đã sửa sự kiện đổi công suất tại đúng ranh giới giờ; ba kiểm tra hồi quy gồm
+tăng kênh, giảm kênh và xe đến đúng giờ đổi ca. Sai lệch kiểm chứng M/M/c ở tải
+cao vẫn là giới hạn cần nêu; sửa sự kiện không có nghĩa toàn bộ mô hình đã được
+xác nhận. Chưa có kết quả thử nghiệm tại cửa hàng thật.
