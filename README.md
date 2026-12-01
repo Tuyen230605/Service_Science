@@ -1,6 +1,40 @@
-# Báo cáo LaTeX
+# Service Science — Nhóm 8 (INT3501)
+
+Đề tài cuối kỳ: **Giảm hàng chờ giờ cao điểm tại cửa hàng xăng dầu nội thành Hà Nội**.
+
+## Báo cáo cuối kỳ
+
+- Bản PDF: [FinalProject/Nhom08_…_BaoCao.pdf](<FinalProject/Nhom08_GIẢM HÀNG CHỜ GIỜ CAO ĐIỂM TẠI CỬA HÀNG XĂNG DẦU NỘI THÀNH HÀ NỘI_BaoCao.pdf>)
+- Mã LaTeX và cách biên dịch: [FinalProject/README.md](FinalProject/README.md)
+- Chạy lại thực nghiệm (mô phỏng, bảng, hình): [FinalProject/analysis/README.md](FinalProject/analysis/README.md)
+
+Bản tóm tắt cách chạy lại, từ thư mục gốc repo:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install numpy scipy matplotlib pillow
+.venv/bin/python -m unittest FinalProject.analysis.test_simulate -v
+.venv/bin/python -m FinalProject.analysis.run_analysis
+.venv/bin/python -m FinalProject.analysis.r3_analysis
+```
 
 ## Cấu trúc thư mục
+
+```text
+FinalProject/            # Báo cáo cuối kỳ
+├── _main.tex            # File chính (preamble, bìa, mục lục)
+├── _content.tex         # Thứ tự ghép nội dung
+├── role_1.tex … role_3.tex
+├── analysis/            # Mã Python sinh số liệu, bảng, hình — xem README trong đó
+├── tables/              # Bảng do Python sinh, không sửa tay
+├── figures/             # Hình
+└── build/               # PDF và file tạm (không commit)
+Subbmittion/             # Các checkpoint giữa kỳ (LaTeX)
+CP_Assigment/            # Bài checkpoint đã nộp
+Lecture/                 # Bài giảng, rubric
+```
+
+## Checkpoint giữa kỳ (Subbmittion/)
 
 ```text
 Subbmittion/
@@ -19,7 +53,7 @@ Subbmittion/
 └── new_checkpoint.sh        # Tạo bộ khung cho checkpoint mới
 ```
 
-Các thư mục `build/` bên trong từng checkpoint là nơi lưu PDF và file tạm. Không sửa các file `.aux`, `.bbl`, `.bcf`, `.log`, `.glo`, `.gls` hoặc `.synctex.gz` trong đó. Thư mục `build/` rỗng ở cấp workspace không có vai trò và đã được xóa.
+Các thư mục `build/` bên trong từng checkpoint là nơi lưu PDF và file tạm. Không sửa các file `.aux`, `.bbl`, `.bcf`, `.log`, `.glo`, `.gls` hoặc `.synctex.gz` trong đó.
 
 ## Cài đặt lần đầu
 
@@ -84,7 +118,7 @@ Các thư mục `build/` bên trong từng checkpoint là nơi lưu PDF và file
 
 Cài [MacTeX](https://tug.org/mactex/) rồi cài extension LaTeX Workshop từ Extensions trong VS Code. Nếu terminal không nhận các lệnh TeX, xem hướng dẫn PATH trong [hướng dẫn cài LaTeX Workshop](https://github.com/James-Yu/LaTeX-Workshop/wiki/Install).
 
-## Mở và biên dịch báo cáo
+## Mở và biên dịch checkpoint
 
 1. Clone repository và mở thư mục gốc trong VS Code:
 

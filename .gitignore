@@ -6,3 +6,4 @@ FinalProject/build/*
 *.synctex.gz
 *.toc
 __pycache__/
+.venv/
