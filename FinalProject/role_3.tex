@@ -68,7 +68,7 @@ với $a_{tj}$ bằng 1 nếu ca $j$ làm ở giờ $t$, bằng 0,5 nếu đó l
 \subsection{Quy trình TO-BE}
 \label{r3:process}
 \noindent
-\textbf{TO-BE chỉ đổi một thứ: khách trả tiền trước khi bơm} (Hình~\ref{r3:bpmn}). Khách tạo đơn trên ứng dụng, nhân viên chỉ bơm sau khi máy POS báo đã nhận tiền, hóa đơn điện tử gửi thẳng về ứng dụng. Nhờ vậy luồng chính không còn đếm tiền, thối tiền hay giao hóa đơn giấy, những bước làm xe đứng lâu ở trụ. Khách không có mã đơn hợp lệ, do chưa cài ứng dụng, quên tạo đơn hay mã hết hạn, vẫn được phục vụ như AS-IS ở Hình~\ref{r1:bpmn}; nhánh này giữ nguyên thời gian ở trụ.
+\textbf{TO-BE chỉ đổi một thứ: khách trả tiền trước khi bơm} (Hình~\ref{r3:bpmn}). Khách tạo đơn trên ứng dụng\highlight{ và trả tiền trong lúc xếp hàng}, nhân viên chỉ bơm sau khi máy POS báo đã nhận tiền, hóa đơn điện tử gửi thẳng về ứng dụng. Nhờ vậy luồng chính không còn đếm tiền, thối tiền hay giao hóa đơn giấy, những bước làm xe đứng lâu ở trụ. \highlight{Đầy bình trước khi bơm hết số tiền đã trả thì phần chênh được hoàn về ứng dụng.} Khách không có mã đơn hợp lệ, do chưa cài ứng dụng, quên tạo đơn hay mã hết hạn, \highlight{hoặc chưa trả xong khi tới trụ,} vẫn được phục vụ như AS-IS ở Hình~\ref{r1:bpmn}; nhánh này giữ nguyên thời gian ở trụ.
 
 \begin{figure}[!htbp]\centering
 \resizebox{\linewidth}{!}{%
@@ -77,12 +77,12 @@ với $a_{tj}$ bằng 1 nếu ca $j$ làm ở giờ $t$, bằng 0,5 nếu đó l
   mlab/.style={font=\scriptsize\itshape,fill=white,inner sep=1pt,text=blue!50!black},
   blab/.style={font=\scriptsize},
   gx/.style={diamond,draw,thick,fill=white,minimum width=9mm,minimum height=9mm,inner sep=0pt,font=\large},
-  call/.style={task,line width=1.6pt,minimum height=11mm,text depth=1.5mm},
+  call/.style={task,line width=1.6pt,minimum height=12mm,text depth=1.5mm,inner ysep=3mm},
   assoc/.style={densely dotted,thick,gray!60!black},
   bbox/.style={draw,thick,fill=gray!12}]
 % ---- Ky hieu BPMN dung rieng cho hinh nay ----
 % Dau + cua hoat dong thu gon / call activity
-\newcommand{\subm}[1]{\node[draw,thin,fill=white,inner sep=0pt,minimum size=2.4mm,font=\tiny] at ($(#1.south)+(0,0.2)$) {$+$};}
+\newcommand{\subm}[1]{\node[draw,thin,fill=white,inner sep=0pt,minimum size=2.4mm,font=\tiny] at ($(#1.south)+(0,0.16)$) {$+$};}
 % Su kien trung gian bat thong diep: \imsg{ten}{toa do}
 \newcommand{\imsg}[2]{\node[ev] (#1) at (#2) {};\draw (#1.center) circle (0.24);
   \draw ($(#1.center)+(-0.13,-0.085)$) rectangle ($(#1.center)+(0.13,0.085)$);
@@ -98,7 +98,11 @@ với $a_{tj}$ bằng 1 nếu ca $j$ làm ở giờ $t$, bằng 0,5 nếu đó l
 % Chu thich van ban (text annotation): \anno{ten}{toa do}{noi dung}
 \newcommand{\anno}[3]{\node[tmark,anchor=west,align=left,inner sep=2pt] (#1) at (#2) {#3};
   \draw[gray!60!black] ([xshift=1.5mm]#1.north west) -| (#1.south west) -- ++(1.5mm,0);}
-\def\W{27.5}
+% Su kien bat dau bang thong diep: \smsg{ten}{toa do}
+\newcommand{\smsg}[2]{\node[ev] (#1) at (#2) {};
+  \draw ($(#1.center)+(-0.13,-0.085)$) rectangle ($(#1.center)+(0.13,0.085)$);
+  \draw ($(#1.center)+(-0.13,0.085)$) -- ($(#1.center)+(0,-0.01)$) -- ($(#1.center)+(0.13,0.085)$);}
+\def\W{31.5}
 % ---- Pool Khach hang ----
 \draw[thick] (0,0) rectangle (\W,-3.0);
 \draw[thick] (0.6,0) -- (0.6,-3.0);
@@ -112,110 +116,128 @@ với $a_{tj}$ bằng 1 nếu ca $j$ làm ở giờ $t$, bằng 0,5 nếu đó l
 \node[rotate=90,font=\scriptsize] at (0.9,-5.0) {Nhân viên bơm};
 \node[rotate=90,font=\scriptsize] at (0.9,-7.95) {POS / HĐĐT};
 % ---- Pool hop den ----
-\draw[bbox] (0,-9.9) rectangle (22.0,-10.7);
-\node[font=\scriptsize\bfseries] at (11.0,-10.3) {Ngân hàng / ví điện tử};
-\draw[bbox] (22.5,-9.9) rectangle (\W,-10.7);
-\node[font=\scriptsize\bfseries] at (25.0,-10.3) {Cơ quan thuế (hệ thống HĐĐT)};
-% ---- Quy trinh khach hang ----
-\node[ev] (cs) at (1.5,-1.9) {};
+\draw[bbox] (0,-9.9) rectangle (25.8,-10.7);
+\node[font=\scriptsize\bfseries] at (13.3,-10.3) {Ngân hàng / ví điện tử};
+\draw[bbox] (26.6,-9.9) rectangle (\W,-10.7);
+\node[font=\scriptsize\bfseries] at (29.05,-10.3) {Cơ quan thuế (hệ thống HĐĐT)};
+% ---- Quy trinh khach hang: tra tien trong luc xep hang ----
+\node[ev] (cs) at (1.3,-1.9) {};
 \node[blab,below=0mm of cs] {xe đến};
-\node[gx] (ga) at (2.7,-1.9) {$\times$};
+\node[gx] (ga) at (2.3,-1.9) {$\times$};
 \node[blab,above=0.3mm of ga] {Dùng ứng dụng?};
-\node[task] (c1) at (4.8,-1.9) {Tạo đơn trên\\ứng dụng};
-\node[gx] (gm) at (6.6,-1.9) {$\times$};
-\node[gx] (cg) at (7.9,-1.9) {$\times$};
+\node[task] (c1) at (4.45,-1.9) {Tạo đơn nháp\\trên ứng dụng};
+\node[gx] (gm) at (6.25,-1.9) {$\times$};
+\node[gx] (cg) at (7.4,-1.9) {$\times$};
 \node[blab,below=0.3mm of cg] {$\ge$20 xe chờ?};
-\node[evend] (cb) at (9.0,-0.8) {};
-\node[blab,anchor=west] at (9.35,-0.8) {bỏ đi; đơn nháp tự hủy};
-\node[task] (c2) at (10.2,-1.9) {Xếp hàng\\chờ tới lượt};
-\imsg{mc}{11.9,-1.9}
+\node[evend] (cb) at (9.2,-0.75) {};
+\node[blab,anchor=west] at (9.55,-0.75) {bỏ đi; đơn nháp tự hủy};
+\node[task] (c2) at (9.8,-1.9) {Xếp hàng\\chờ tới lượt};
+\node[gx] (gq) at (11.6,-1.9) {$\times$};
+\node[blab,above=0.3mm of gq] {Có đơn nháp?};
+\node[task] (c4) at (13.6,-1.9) {Trả tiền trên ứng\\dụng lúc chờ};
+\node[gx] (gm4) at (15.3,-1.9) {$\times$};
+\imsg{mc}{16.4,-1.9}
 \node[blab,above=0.3mm of mc] {được mời vào trụ};
-\node[task] (c3) at (13.6,-1.9) {Vào trụ, đưa mã\\đơn (nếu có)};
-\node[gx] (gc) at (15.6,-1.9) {$\times$};
-\node[blab,below=0.3mm of gc] {Có mã đơn hợp lệ?};
-\node[task] (c4) at (18.0,-1.9) {Xác nhận trả tiền\\trên ứng dụng};
-\node[call] (cx) at (20.6,-0.8) {Báo loại xăng, trả tiền,\\nhận hóa đơn tại trụ (AS-IS)};
+\node[task] (c3) at (19,-1.9) {Vào trụ,\\đưa mã đơn};
+\node[gx] (gc) at (20.9,-1.9) {$\times$};
+\node[blab,below=0.3mm of gc] {Đơn đã trả?};
+\node[call] (cx) at (24.2,-0.8) {Báo loại xăng, trả tiền,\\nhận hóa đơn tại trụ (AS-IS)};
 \subm{cx}
-\node[task] (c5) at (24.0,-1.9) {Nhận HĐĐT\\trên ứng dụng};
-\node[gx] (gm2) at (25.9,-1.9) {$\times$};
-\node[evend] (ce) at (26.9,-1.9) {};
+\node[task] (c5) at (28.2,-1.9) {Nhận HĐĐT, tiền\\hoàn (nếu có)};
+\node[gx] (gm2) at (30,-1.9) {$\times$};
+\node[evend] (ce) at (31.05,-1.9) {};
 \draw[flow] (cs) -- (ga);
 \draw[flow] (ga) -- node[above,blab]{có} (c1);
-\draw[flow] (ga.south) -- ++(0,-0.35) -| node[pos=0.12,above,blab]{không} (gm.south);
+\draw[flow] (ga.south) -- ++(0,-0.25) -| node[pos=0.07,above,blab]{không} (gm.south);
 \draw[flow] (c1) -- (gm);
 \draw[flow] (gm) -- (cg);
 \draw[flow] (cg.north) |- node[pos=0.3,left,blab]{có} (cb);
 \draw[flow] (cg.east) -- node[above,blab]{không} (c2);
-\draw[flow] (c2) -- (mc);
+\draw[flow] (c2) -- (gq);
+\draw[flow] (gq) -- node[above,blab,pos=0.35]{có} (c4);
+\draw[flow] (gq.south) -- ++(0,-0.3) -| node[pos=0.07,above,blab]{không} (gm4.south);
+\draw[flow] (c4) -- (gm4);
+\draw[flow] (gm4) -- (mc);
 \draw[flow] (mc) -- (c3);
 \draw[flow] (c3) -- (gc);
-\draw[flow] (gc.east) -- node[above,blab]{có} (c4);
+\draw[flow] (gc.east) -- node[above,blab,pos=0.6]{có} (c5);
 \draw[flow] (gc.north) |- node[pos=0.3,left,blab]{không} (cx.west);
-\draw[flow] (c4) -- (c5);
 \draw[flow] (c5) -- (gm2);
 \draw[flow] (cx.east) -| (gm2.north);
 \draw[flow] (gm2) -- (ce);
 % ---- Lan nhan vien bom ----
-\node[ev] (ss) at (8.4,-4.3) {};
+\node[ev] (ss) at (14.4,-4.3) {};
 \node[blab,below=0mm of ss] {trụ rảnh};
-\node[task] (s1) at (11.0,-4.3) {Mời xe kế tiếp\\vào trụ};
-\node[task] (s2) at (13.6,-4.3) {Hỏi và quét\\mã đơn trên POS};
-\node[gx] (gs) at (15.6,-4.3) {$\times$};
-\node[blab,anchor=north east] at ($(gs.south)+(-0.1,0)$) {Mã đơn hợp lệ?};
-\node[call] (sx) at (13.0,-5.85) {Phục vụ như AS-IS\\(Hình~\ref{r1:bpmn})};
+\node[task] (s1) at (16.4,-4.3) {Mời xe kế tiếp\\vào trụ};
+\node[task] (s2) at (19,-4.3) {Quét mã đơn,\\xem trạng thái};
+\node[gx] (gs) at (20.9,-4.3) {$\times$};
+\node[blab,anchor=north east] at ($(gs.south)+(-0.1,-0.05)$) {Đơn đã trả?};
+\node[task] (s4) at (22.8,-4.3) {Bơm theo đơn\\đã trả};
+\node[gx] (gf) at (24.7,-4.3) {$\times$};
+\node[blab,anchor=north east] at ($(gf.south)+(-0.1,-0.05)$) {Đầy bình sớm?};
+\node[call] (sx) at (18.1,-5.85) {Phục vụ như AS-IS\\(Hình~\ref{r1:bpmn})};
 \subm{sx}
-\node[evend] (sxe) at (10.4,-5.85) {};
+\node[evend] (sxe) at (15.5,-5.85) {};
 \node[blab,left=0.5mm of sxe] {xe rời trụ};
-\node[task] (s3) at (20.2,-5.6) {Thu tiền mặt / QR\\tại trụ};
-\node[gx] (gm3) at (22.3,-5.6) {$\times$};
-\node[task] (s4) at (22.3,-4.3) {Bơm đúng số tiền\\đã đặt};
 \draw[flow] (ss) -- (s1);
 \draw[flow] (s1) -- (s2);
 \draw[flow] (s2) -- (gs);
+\draw[flow] (gs.east) -- node[above,blab]{có} (s4);
 \draw[flow] (gs.south) |- node[pos=0.75,below,blab]{không} (sx.east);
 \draw[flow] (sx) -- (sxe);
-\draw[flow] (s3) -- (gm3);
-\draw[flow] (gm3) -- (s4);
-% ---- Lan POS / HDDT ----
-\node[task] (p1) at (18.0,-8.1) {Gửi lệnh thu\\ngân hàng};
-\gevent{eg}{20.2,-8.1}
-\itimer{tm}{20.2,-7.0}
-\node[blab,anchor=west] at ($(tm.east)+(0.05,0)$) {quá hạn};
-\imsg{mb}{21.3,-8.1}
-\node[blab,anchor=north west] at (mb.south east) {nhận báo có};
-\node[task] (p2) at (24.4,-8.1) {Xuất HĐĐT,\\gửi về ứng dụng};
-\node[evend] (pe) at (26.8,-8.1) {};
-\node[blab,anchor=south] at (pe.north) {xong};
-\draw[flow] (gs.east) -- node[above,blab]{có} ++(0.7,0) |- (p1.west);
+\draw[flow] (s4) -- (gf);
+% ---- Lan POS / HDDT: thu tien luc khach con xep hang ----
+\smsg{pst}{13.6,-8.1}
+\node[blab,below=0.3mm of pst] {nhận xác nhận trả};
+\node[task] (p1) at (15.4,-8.1) {Gửi lệnh thu\\ngân hàng};
+\gevent{eg}{17.2,-8.1}
+\itimer{tm}{17.2,-7.1}
+\node[blab,anchor=east] at ($(tm.west)+(-0.05,0)$) {quá hạn};
+\node[evend] (pte) at (18.4,-7.1) {};
+\node[blab,anchor=west] at ($(pte.east)+(0.05,0)$) {đơn chưa trả};
+\imsg{mb}{18.3,-8.1}
+\node[evend] (pdone) at (19.4,-8.1) {};
+\node[blab,anchor=west] at ($(pdone.east)+(0.05,0)$) {đơn đã trả};
+\draw[flow] (pst) -- (p1);
 \draw[flow] (p1) -- (eg);
 \draw[flow] (eg) -- (tm);
 \draw[flow] (eg) -- (mb);
-\draw[flow] (tm) -- (s3);
-\draw[flow] (mb.east) -| (gm3.south);
-\draw[flow] (s4.east) -| (p2.north);
+\draw[flow] (tm) -- (pte);
+\draw[flow] (mb) -- (pdone);
+% ---- Lan POS / HDDT: hoan chenh lech va hoa don ----
+\node[task] (p3) at (24.7,-8.1) {Hoàn phần chênh\\về ứng dụng};
+\node[gx] (gm5) at (26.6,-8.1) {$\times$};
+\node[task] (p2) at (28.6,-8.1) {Xuất HĐĐT,\\gửi về ứng dụng};
+\node[evend] (pe) at (30.6,-8.1) {};
+\node[blab,anchor=south] at (pe.north) {xong};
+\draw[flow] (gf.south) -- node[pos=0.15,right,blab]{có} (p3.north);
+\draw[flow] (gf.east) -| node[pos=0.1,above,blab]{không} (gm5.north);
+\draw[flow] (p3) -- (gm5);
+\draw[flow] (gm5) -- (p2);
 \draw[flow] (p2) -- (pe);
 % ---- Luong thong diep ----
-\draw[mf] (11.9,-3.85) -- node[mlab,pos=0.3]{lời mời} (11.9,-2.2);
-\draw[mf] (13.6,-2.35) -- node[mlab,pos=0.4]{mã đơn} (13.6,-3.85);
-\draw[mf] (18.3,-2.35) -- node[mlab,pos=0.2]{xác nhận trả} (18.3,-7.65);
-\draw[mf] (17.6,-8.55) -- node[mlab]{lệnh thu} (17.6,-9.9);
-\draw[mf] (21.3,-9.9) -- node[mlab]{báo có} (21.3,-8.4);
-\draw[mf] (24.85,-7.65) -- node[mlab,pos=0.85]{hóa đơn} (24.85,-2.35);
-\draw[mf] (23.9,-8.55) -- node[mlab]{dữ liệu HĐ} (23.9,-9.9);
+\draw[mf] (16.4,-3.85) -- node[mlab,pos=0.3]{lời mời} (16.4,-2.2);
+\draw[mf] (19,-2.35) -- node[mlab,pos=0.4]{mã đơn} (19,-3.85);
+\draw[mf] (13.6,-2.35) -- node[mlab,pos=0.165]{xác nhận trả} (13.6,-7.8);
+\draw[mf] (15.4,-8.55) -- node[mlab]{lệnh thu} (15.4,-9.9);
+\draw[mf] (18.3,-9.9) -- node[mlab]{báo có} (18.3,-8.4);
+\draw[mf] (28.1,-7.65) -- node[mlab,pos=0.85]{hóa đơn} (28.1,-2.35);
+\draw[mf] (29.1,-8.55) -- node[mlab]{dữ liệu HĐ} (29.1,-9.9);
 % ---- Chu thich ----
-\anno{ai}{9.2,-2.65}{$a_i$: vào hàng}
-\anno{bi}{9.9,-5.0}{$b_i$: bắt đầu phục vụ}
-\anno{di}{25.9,-2.65}{$d_i$: rời trụ}
+\anno{ai}{8.8,-2.65}{$a_i$: vào hàng}
+\anno{bi}{15.1,-5.0}{$b_i$: bắt đầu phục vụ}
+\anno{di}{25.4,-2.65}{$d_i$: rời trụ}
 \anno{n1}{1.4,-4.1}{\textbf{A1:} số người đứng trụ theo\\lịch ca (Hình~\ref{r3:shifts-fig})}
-\anno{n2}{1.4,-5.5}{\textbf{$S$ giảm (giả định 20\%) với khách}\\\textbf{trả trước:} không đếm tiền, thối\\tiền, giao hóa đơn giấy}
-\node[tmark,anchor=north west,align=left,inner sep=2pt] (n3) at (1.4,-6.7) {\textbf{Ngoại lệ:} đã thu tiền mà không bơm\\được (vòi hỏng, hết xăng) thì hủy đơn,\\hoàn tiền; cuối ngày đối soát};
+\node[tmark,anchor=north west,align=left,inner sep=2pt] (n2) at (1.4,-5.0) {\textbf{$S$ giảm (giả định 20\%) với đơn đã}\\\textbf{trả:} khách trả lúc chờ, ở trụ chỉ\\quét mã rồi bơm};
+\draw[gray!60!black] ([xshift=1.5mm]n2.north west) -| (n2.south west) -- ++(1.5mm,0);
+\node[tmark,anchor=north west,align=left,inner sep=2pt] (n3) at (1.4,-6.7) {\textbf{Ngoại lệ:} đã trả mà không bơm được\\(vòi hỏng, hết xăng) thì hoàn tiền; tiền\\bị trừ mà vẫn phục vụ như AS-IS thì\\hoàn khi đối soát cuối ngày};
 \draw[gray!60!black] ([xshift=1.5mm]n3.north west) -| (n3.south west) -- ++(1.5mm,0);
-\node[tmark,anchor=north west,align=left,inner sep=2pt] (n4) at (8.0,-6.7) {\textbf{Không có mã đơn:} chưa cài ứng dụng,\\quên tạo đơn, mã hết hạn $\rightarrow$ phục vụ\\như AS-IS, $S$ không giảm};
+\node[tmark,anchor=north west,align=left,inner sep=2pt] (n4) at (7.2,-6.7) {\textbf{Đơn chưa trả:} không có ứng dụng,\\chưa kịp trả, chưa có báo có $\rightarrow$\\phục vụ như AS-IS, $S$ không giảm};
 \draw[gray!60!black] ([xshift=1.5mm]n4.north west) -| (n4.south west) -- ++(1.5mm,0);
 \draw[assoc] (n1.east) -- (ss.west);
-\draw[assoc] (n4.north -| sx.south) -- (sx.south);
+\draw[assoc] (n4.north east) -- (sx.south);
 \end{tikzpicture}}
-\caption{Quy trình TO-BE của A2: khách có mã đơn trả tiền trước khi bơm, hóa đơn tự gửi về ứng dụng; khách không có mã đơn được phục vụ như AS-IS. Ô viền đậm có dấu $+$ là hoạt động gọi lại quy trình ở Hình~\ref{r1:bpmn} (call activity). Ký pháp như Hình~\ref{r1:bpmn}}
+\caption{Quy trình TO-BE của A2: khách có mã đơn trả tiền trước khi bơm\highlight{, trong lúc xếp hàng}, hóa đơn \highlight{và tiền hoàn (nếu đầy bình sớm)} tự gửi về ứng dụng; khách không có mã đơn \highlight{hoặc chưa trả xong} được phục vụ như AS-IS. Ô viền đậm có dấu $+$ là hoạt động gọi lại quy trình ở Hình~\ref{r1:bpmn} (call activity). Ký pháp như Hình~\ref{r1:bpmn}}
 \label{r3:bpmn}
 % \source{nhóm vẽ bằng TikZ theo cùng ký pháp với hình AS-IS; Claude (Anthropic) hỗ trợ dựng mã hình; người viết role 3 kiểm tra ký pháp và luồng}
 \end{figure}
@@ -233,15 +255,15 @@ Thành phần & AS-IS & TO-BE & Người phụ trách \\
 \midrule
 Số người đứng trụ & 6 người ở mọi giờ, hai ca cố định & Theo lịch ca ở Hình~\ref{r3:shifts-fig}; lập lại khi lượng xe đổi rõ & Cửa hàng trưởng \\
 Đặt yêu cầu & Khách nói loại xăng và số tiền tại trụ & Khách tạo đơn trên ứng dụng trước khi vào trụ & Khách \\
-Thanh toán & Sau khi bơm, bằng tiền mặt hoặc QR & Trước khi bơm, qua ví hoặc ngân hàng; tiền mặt chỉ dùng khi lỗi & POS, nhân viên bơm \\
+Thanh toán & Sau khi bơm, bằng tiền mặt hoặc QR & \highlight{Trong lúc xếp hàng}, qua ví hoặc ngân hàng; \highlight{chưa trả xong thì trả tại trụ như AS-IS} & POS, nhân viên bơm \\
 Hóa đơn & Nhân viên giao tại trụ & Tự gửi về ứng dụng & POS / HĐĐT \\
 Khách không có mã đơn & --- & Phục vụ như AS-IS, $S$ không giảm & Nhân viên bơm \\
-Xử lý lỗi & QR lỗi thì thu lại tiền mặt & Báo có lỗi thì thu như AS-IS; đã thu mà không bơm được thì hoàn tiền & Nhân viên; cửa hàng trưởng đối soát \\
+Xử lý lỗi & QR lỗi thì thu lại tiền mặt & Báo có lỗi \highlight{hoặc chưa có} thì thu như AS-IS; đã thu mà không bơm được \highlight{hoặc đầy bình sớm} thì hoàn tiền & Nhân viên; cửa hàng trưởng đối soát \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Thay đổi lớn nhất là vai trò, không phải công nghệ} (Bảng~\ref{r3:changes}). Khách tự đặt yêu cầu và trả tiền, nhân viên chỉ còn việc bơm, cửa hàng trưởng nhận thêm việc lập lịch ca và đối soát tiền đã thu với lượng xăng đã bơm. Đơn chỉ là đơn nháp, chưa thu tiền cho tới khi xe vào trụ, nên khách bỏ hàng thì đơn tự hủy. Đổi lại, cửa hàng trả thêm chi phí ứng dụng và thanh toán, giả định 250 nghìn đồng mỗi ngày, chưa kể đào tạo.
+\textbf{Thay đổi lớn nhất là vai trò, không phải công nghệ} (Bảng~\ref{r3:changes}). Khách tự đặt yêu cầu và trả tiền, nhân viên chỉ còn việc bơm, cửa hàng trưởng nhận thêm việc lập lịch ca và đối soát tiền đã thu với lượng xăng đã bơm. Đơn chỉ là đơn nháp, chưa thu tiền cho tới khi \highlight{khách đã vào hàng chờ}, nên khách \highlight{thấy hàng dài mà bỏ đi} thì đơn tự hủy. Đổi lại, cửa hàng trả thêm chi phí ứng dụng và thanh toán, giả định 250 nghìn đồng mỗi ngày, chưa kể đào tạo.
 \FloatBarrier
 
 \section{So sánh ba phương án và kiểm tra độ bền}

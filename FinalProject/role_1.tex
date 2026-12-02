@@ -44,6 +44,8 @@ Nguyên nhân giả định & (1) số nhân viên cố định trong khi lượ
 \noindent
 Từ vấn đề trên, câu hỏi chính của báo cáo là: nếu cửa hàng thay đổi số nhân viên theo từng giờ thay vì giữ cố định, tỷ lệ xe chờ quá 5 phút và tỷ lệ khách bỏ đi trong giờ cao điểm, nhất là khung 17:00--19:00, có giảm xuống mức chấp nhận được không? Nếu chưa đủ, có cần cải tiến thêm khâu thanh toán không? Để trả lời, nhóm so sánh ba phương án trên cùng một lượng xe đến được mô phỏng: A0 giữ nguyên cách làm hiện tại; A1 thay đổi số nhân viên theo từng giờ; A2 làm như A1 và cho khách trả tiền trước bằng QR hoặc ứng dụng để xe đứng ở trụ ngắn hơn. Quy trình hiện tại gọi là AS-IS, quy trình sau cải tiến gọi là TO-BE.
 
+\highlight{Với A2, nhóm giả định khách có thể tạo đơn trước trên ứng dụng, nhưng chỉ trả tiền sau khi đã vào hàng chờ tại cửa hàng. Khách thấy từ 20 xe chờ trở lên thì bỏ đi như AS-IS và đơn chưa trả tự hủy, nên không có trường hợp đã trả tiền mà không đến hay bỏ về. Khách trả xong trong lúc chờ; tới trụ, nhân viên chỉ quét mã rồi bơm, nên thời gian ở trụ không còn pha thanh toán. Nếu bình đã đầy mà chưa bơm hết số tiền đã trả thì phần chênh được hoàn về ứng dụng. Nếu tới trụ mà ngân hàng chưa báo có thì nhân viên thu tại trụ như AS-IS; khoản tiền đã bị trừ mà không có báo có được hoàn khi đối soát cuối ngày. Trả trước không làm thay đổi lượng xe đến, và mô hình không xét khách rời hàng sau khi đã trả. Nếu khách chưa kịp trả, chẳng hạn khi không phải chờ, thì vẫn trả tại trụ và thời gian ở trụ giảm ít hơn; trường hợp này được kiểm tra ở Mục~\ref{r3:limits}.}
+
 Nhóm dùng ba ngưỡng để xác định mức chấp nhận được: thời gian chờ trung bình không quá 2 phút, tỷ lệ chờ quá 5 phút không quá 5\% và tỷ lệ bỏ đi không quá 1\%. Đây là ngưỡng do nhóm đặt, nên cần thống nhất lại với cửa hàng nếu áp dụng thật. Mỗi phương án được đánh giá trên cả ngày và riêng khung 17:00--19:00, nơi vấn đề rõ nhất, kèm theo giờ công và chi phí. Phương án được chọn là phương án đạt các ngưỡng với chi phí hợp lý và xếp được thành lịch ca thực tế.
 
 \subsection{Phạm vi và ranh giới}
@@ -142,20 +144,20 @@ Các thành phần này tác động đến hàng chờ theo một chuỗi khá 
   hub/.style={actor,fill=blue!6,very thick,minimum width=38mm,minimum height=14mm},
   xch/.style={{Stealth[length=2mm]}-{Stealth[length=2mm]},thick},
   inf/.style={-{Stealth[length=2mm]},thick,dashed},
-  lab/.style={font=\tiny,align=left,inner sep=1.5pt}]
+  lab/.style={font=\scriptsize,align=left,inner sep=1.5pt}]
 % ranh gioi he thong
-\draw[dashed,thick,gray!60!black,rounded corners=4pt] (-0.5,0.75) rectangle (10.3,-7.35);
+\draw[dashed,thick,gray!60!black,rounded corners=4pt] (-0.5,0.75) rectangle (10.3,-6.95);
 \node[font=\scriptsize,text=gray!40!black,anchor=north west] at (-0.4,0.7)
   {Ranh giới hệ thống: một cửa hàng, 06:00--22:00};
 % ben trong
-\node[hub] (s) at (5,-3.3) {\textbf{Điểm phục vụ}\\8 vòi, cột bơm, POS/QR\\\rCN};
+\node[hub] (s) at (5,-3.1) {\textbf{Điểm phục vụ}\\8 vòi, cột bơm, POS/QR\\\rCN};
 \node[actor] (c) at (1.6,-0.6) {\textbf{Khách xe máy / ô tô}\\\rTC\,\rDL\,\rNL};
-\node[actor] (e) at (1.6,-6.2) {\textbf{Nhân viên bơm}\\\rNL\,\rQT};
-\node[actor] (m) at (8.3,-6.2) {\textbf{Cửa hàng trưởng}\\\rQT\,\rDL};
+\node[actor] (e) at (1.6,-5.8) {\textbf{Nhân viên bơm}\\\rNL\,\rQT};
+\node[actor] (m) at (8.3,-5.8) {\textbf{Cửa hàng trưởng}\\\rQT\,\rDL};
 % ben ngoai
-\node[actor] (b) at (15.6,-0.6) {\textbf{Doanh nghiệp đầu mối}\\\rTC\,\rQT};
-\node[actor] (p) at (15.6,-3.3) {\textbf{Ngân hàng / ví điện tử}\\\rCN\,\rDL};
-\node[actor] (t) at (15.6,-6.2) {\textbf{Cơ quan thuế,}\\\textbf{Sở Công Thương}\\\rQT\,\rDL};
+\node[actor] (b) at (14.0,-0.6) {\textbf{Doanh nghiệp đầu mối}\\\rTC\,\rQT};
+\node[actor] (p) at (14.0,-3.1) {\textbf{Ngân hàng / ví điện tử}\\\rCN\,\rDL};
+\node[actor] (t) at (14.0,-5.0) {\textbf{Cơ quan thuế,}\\\textbf{Sở Công Thương}\\\rQT\,\rDL};
 % canh ben trong
 \draw[xch] (c) -- node[lab,anchor=south west,xshift=1mm]
   {trả tiền, tự mở nắp, quét QR\\nhận xăng, hóa đơn} (s);
@@ -164,23 +166,23 @@ Các thành phần này tác động đến hàng chờ theo một chuỗi khá 
 \draw[inf] (c) -- node[lab,align=right,anchor=east,xshift=-0.5mm]
   {yêu cầu:\\loại xăng,\\số tiền} (e);
 \draw[inf] (m) -- node[lab,below=0.5mm]{lịch ca} (e);
-\draw[inf] (s) -- node[lab,anchor=west,pos=0.6,xshift=2.5mm]
-  {giao dịch, doanh thu\\theo giờ} (m);
+\draw[inf] (s) -- (m);
+\node[lab,anchor=south west] at (7.95,-5.1) {giao dịch, doanh\\thu theo giờ};
 % canh ra ngoai
-\draw[xch] (s) -- node[lab,sloped,above=1pt,pos=0.74]{cấp xăng, giá bán lẻ}
-                  node[lab,sloped,below=1pt,pos=0.74]{trả tiền hàng} (b);
-\draw[xch] (s) -- node[lab,above,pos=0.74]{thanh toán QR, báo có}
-                  node[lab,below,pos=0.74]{phí giao dịch} (p);
-\draw[inf,{Stealth[length=2mm]}-{Stealth[length=2mm]}] (s)
-   -- node[lab,sloped,above=1pt,pos=0.74]{quy định hóa đơn}
-      node[lab,sloped,below=1pt,pos=0.74]{dữ liệu HĐĐT} (t);
+\draw[xch] (s) -- node[lab,sloped,above=1pt,pos=0.81,align=center]{cấp xăng,\\giá bán lẻ}
+                  node[lab,sloped,below=1pt,pos=0.81]{trả tiền hàng} (b);
+\draw[xch] (s) -- node[lab,above,pos=0.81,align=center]{thanh toán QR,\\báo có}
+                  node[lab,below,pos=0.81]{phí giao dịch} (p);
+\draw[inf,{Stealth[length=2mm]}-{Stealth[length=2mm]}] ([yshift=-3mm]s.east)
+   -- node[lab,sloped,above=1pt,pos=0.77,align=center]{quy định\\hóa đơn}
+      node[lab,sloped,below=1pt,pos=0.795]{dữ liệu HĐĐT} (t.west);
 % chu giai
-\node[anchor=west,font=\scriptsize] at (-0.5,-7.85)
+\node[anchor=west,font=\scriptsize] at (-0.5,-7.45)
   {\textbf{Loại nguồn lực:}\enspace \rNL\ nhân lực\enspace \rCN\ công nghệ, hạ tầng\enspace \rDL\ dữ liệu, thông tin\enspace \rQT\ quy tắc, tri thức\enspace \rTC\ tài chính, hàng hóa};
-\draw[xch] (-0.4,-8.35) -- (0.5,-8.35) node[right,font=\scriptsize]{trao đổi nguồn lực};
-\draw[inf] (3.6,-8.35) -- (4.5,-8.35) node[right,font=\scriptsize]{thông tin, điều phối};
-\draw[dashed,thick,gray!60!black,rounded corners=2pt] (7.8,-8.22) rectangle (8.6,-8.48);
-\node[right,font=\scriptsize] at (8.6,-8.35) {ranh giới hệ thống};
+\draw[xch] (-0.4,-7.95) -- (0.5,-7.95) node[right,font=\scriptsize]{trao đổi nguồn lực};
+\draw[inf] (3.6,-7.95) -- (4.5,-7.95) node[right,font=\scriptsize]{thông tin, điều phối};
+\draw[dashed,thick,gray!60!black,rounded corners=2pt] (7.8,-7.82) rectangle (8.6,-8.08);
+\node[right,font=\scriptsize] at (8.6,-7.95) {ranh giới hệ thống};
 \end{tikzpicture}}
 \caption{Bản đồ nguồn lực: ai góp gì vào điểm phục vụ, trong và ngoài ranh giới hệ thống}
 \label{r1:resource-map}
