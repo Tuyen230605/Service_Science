@@ -1,14 +1,69 @@
-# Service Science — Nhóm 8 (INT3501)
+# Giảm hàng chờ giờ cao điểm tại cửa hàng xăng dầu nội thành Hà Nội
 
-Đề tài cuối kỳ: **Giảm hàng chờ giờ cao điểm tại cửa hàng xăng dầu nội thành Hà Nội**.
+Dự án cuối kỳ môn Khoa học Dịch vụ (INT3501), Nhóm 8.
 
-## Báo cáo cuối kỳ
+Đề tài hỏi một câu đơn giản: chỉ đổi số nhân viên bơm theo từng giờ, không thêm giờ công, thì hàng chờ giờ cao điểm có đạt ngưỡng chấp nhận không. Câu trả lời của nhóm là có. Cửa hàng không thiếu người, mà người có mặt sai giờ.
 
-- Bản PDF: [FinalProject/Nhom08_…_BaoCao.pdf](<FinalProject/Nhom08_GIẢM HÀNG CHỜ GIỜ CAO ĐIỂM TẠI CỬA HÀNG XĂNG DẦU NỘI THÀNH HÀ NỘI_BaoCao.pdf>)
-- Mã LaTeX và cách biên dịch: [FinalProject/README.md](FinalProject/README.md)
-- Chạy lại thực nghiệm (mô phỏng, bảng, hình): [FinalProject/analysis/README.md](FinalProject/analysis/README.md)
+Mọi lượt xe, thời gian chờ và thời gian phục vụ dưới đây là dữ liệu mô phỏng. Quy mô nhu cầu được hiệu chỉnh từ số liệu công bố của Hà Nội. Các tham số còn lại là giả định, nêu rõ trong báo cáo.
 
-Bản tóm tắt cách chạy lại, từ thư mục gốc repo:
+## Sản phẩm nộp
+
+| Sản phẩm | File |
+|---|---|
+| Báo cáo | [Nhom08_…_BaoCao.pdf](<FinalProject/Nhom08_GIẢM HÀNG CHỜ GIỜ CAO ĐIỂM TẠI CỬA HÀNG XĂNG DẦU NỘI THÀNH HÀ NỘI_BaoCao.pdf>) |
+| Slide thuyết trình (16 trang) | [Giảm hàng chờ giờ cao điểm.pdf](<FinalProject/Giảm hàng chờ giờ cao điểm.pdf>) |
+<!-- | Sơ đồ BPMN AS-IS, 300 dpi | [bpmn_asis_300dpi.png](FinalProject/figures/bpmn_asis_300dpi.png) | -->
+<!-- | Sơ đồ BPMN TO-BE, 300 dpi | [bpmn_tobe_300dpi.png](FinalProject/figures/bpmn_tobe_300dpi.png) | -->
+
+## Kết quả chính
+
+Lịch ca theo giờ (A1) đưa giờ 17–19 về dưới ngưỡng mà không tốn thêm giờ công. Lịch hiện tại (A0) có 6,2% xe chờ quá 5 phút trong giờ 17–19, vượt ngưỡng 5%. A1 hạ con số này xuống 0,5% với cùng 96 giờ trả lương mỗi ngày. A2 thêm trả tiền trước qua ứng dụng, nên cần ít người hơn, còn 80 giờ.
+
+| Chỉ số | Ngưỡng | A0 · hiện tại | A1 · lịch theo giờ | A2 · trả trước |
+|---|---|---|---|---|
+| Giờ trả lương mỗi ngày (giờ) | – | 96 | 96 | 80 |
+| Chi phí nhân lực và công nghệ (triệu đồng/ngày) | – | 5,6 | 5,6 | 4,9 |
+| Thời gian chờ trung bình, cả ngày (phút) | ≤ 2 | 0,6 | 0,4 | 0,4 |
+| Xe chờ quá 5 phút, giờ 17–19 (%) | ≤ 5 | 6,2 | 0,5 | 0,1 |
+| Khách bỏ đi, giờ 17–19 (%) | ≤ 1 | 2,3 | 0,2 | 0,1 |
+
+Nguồn: mô phỏng 20 ngày, bảng so sánh ở Mục 8 của báo cáo. Ngưỡng do nhóm đặt. Chi phí công nghệ của A2 là giả định 250.000 đồng mỗi ngày.
+
+## Quy trình hiện tại (AS-IS)
+
+![BPMN AS-IS](FinalProject/figures/bpmn_asis_300dpi.png)
+
+Sơ đồ AS-IS chỉ ra chỗ khách phải chờ và chỗ quy trình hay lỗi. Khách chờ ở hàng xe trước trụ, và bỏ đi khi hàng có từ 20 xe. Khi khách trả bằng QR mà ngân hàng không báo có kịp, nhân viên phải thu lại bằng tiền mặt. Ba mốc $a_i$, $b_i$, $d_i$ trên sơ đồ là các thời điểm cần ghi lại để đo thời gian chờ và thời gian phục vụ (Hình 2 trong báo cáo).
+
+## Nhu cầu và điểm nghẽn
+
+![Lượt xe theo giờ so với Google Maps](FinalProject/figures/r2_gmaps.png)
+
+Lượt xe trong ngày lên xuống gấp đôi, còn cửa hàng giữ 6 nhân viên ở mọi giờ. Giờ đông nhất là 18–19, gấp đôi giờ vắng nhất. Nhóm đối chiếu giả định của mô hình (cột xanh nhạt) với biểu đồ "Giờ đông khách" của hai trạm trên Google Maps. Hai trạm thật xác nhận đỉnh chiều, nhưng không có đỉnh sáng như giả định. Vì chỉ có hai trạm, báo cáo vẫn dùng giả định làm đường cơ sở và dùng số Google Maps để kiểm lại (Mục 6.1).
+
+![Hệ số tải theo giờ của lịch hiện tại](FinalProject/figures/r2_asis_load.png)
+
+Với 6 người cố định, ba khung giờ cao điểm gần như không còn ai rảnh. Hệ số tải là tỷ lệ thời gian nhân viên bận, càng gần 1 thì hàng càng dài nhanh. Giờ 18–19 có hệ số tải gần 1, và theo công thức hàng đợi thì 64% xe phải chờ quá 5 phút. Trong khi đó, giờ trưa còn dư người (Mục 6.3).
+
+## Giải pháp: số người theo giờ và lịch ca
+
+![Số kênh mỗi giờ của ba phương án](FinalProject/figures/readme/r3_staffing.png)
+
+A1 dời người từ giờ vắng sang giờ đông. Mỗi giờ, mô hình chọn số người ít nhất vẫn đạt cả ba ngưỡng chờ. Kết quả là 7 người ở giờ cao điểm và 4–5 người ở giờ vắng, thay cho 6 người suốt ngày (Mục 7.1).
+
+![Lịch ca của A1 và giờ trả lương](FinalProject/figures/readme/r3_shifts.png)
+
+Số người theo giờ sau đó được ghép thành ca làm thật. Mỗi ca dài 8 tiếng có 30 phút nghỉ, hoặc là ca ngắn 4 tiếng. Bài toán ghép ca chọn lịch có ít giờ trả lương nhất. Với A1, lịch tối ưu cần 96 giờ, bằng đúng lịch hiện tại (Mục 7.2).
+
+## Quy trình mới (TO-BE)
+
+![BPMN TO-BE](FinalProject/figures/bpmn_tobe_300dpi.png)
+
+Ở A2, khách có mã đơn trả tiền trước khi bơm, nên không còn bước đếm và thối tiền ở trụ. Hóa đơn điện tử tự gửi về ứng dụng. Khách không có mã đơn vẫn được phục vụ như AS-IS. Mô hình giả định thời gian ở trụ giảm 20%, nên lợi ích thật phụ thuộc vào tỷ lệ khách chịu trả trước (Hình 8, Mục 7.3).
+
+## Chạy lại thực nghiệm
+
+Chạy từ thư mục gốc repo:
 
 ```bash
 python3 -m venv .venv
@@ -18,137 +73,31 @@ python3 -m venv .venv
 .venv/bin/python -m FinalProject.analysis.r3_analysis
 ```
 
+Chi tiết từng bước, đầu ra, tham số và mức lặp lại của kết quả nằm trong [FinalProject/analysis/README.md](FinalProject/analysis/README.md).
+
+## Biên dịch báo cáo
+
+```bash
+cd FinalProject
+mkdir -p build
+tectonic --keep-logs --outdir build _main.tex
+```
+
+PDF ra ở `FinalProject/build/_main.pdf`. Muốn cập nhật bản nộp thì chép file này đè lên file báo cáo ở trên. Quy ước viết và giới hạn của mô hình nằm trong [FinalProject/README.md](FinalProject/README.md).
+
 ## Cấu trúc thư mục
 
 ```text
-FinalProject/            # Báo cáo cuối kỳ
-├── _main.tex            # File chính (preamble, bìa, mục lục)
-├── _content.tex         # Thứ tự ghép nội dung
-├── role_1.tex … role_3.tex
-├── analysis/            # Mã Python sinh số liệu, bảng, hình — xem README trong đó
-├── tables/              # Bảng do Python sinh, không sửa tay
-├── figures/             # Hình
-└── build/               # PDF và file tạm (không commit)
-Subbmittion/             # Các checkpoint giữa kỳ (LaTeX)
-CP_Assigment/            # Bài checkpoint đã nộp
-Lecture/                 # Bài giảng, rubric
+FinalProject/
+├── _main.tex             # File chính: preamble, bìa, mục lục
+├── _content.tex          # Thứ tự ghép ba phần
+├── role_1.tex            # Mục 1–4: vấn đề, hệ thống dịch vụ, AS-IS
+├── role_2.tex            # Mục 5–6: dữ liệu, mô phỏng, kiểm chứng, nguyên nhân
+├── role_3.tex            # Mục 7–9: giải pháp, TO-BE, so sánh, đề xuất
+├── reference.bib         # Tài liệu tham khảo
+├── nguon_kiem_chung.md   # Ghi chú kiểm chứng từng nguồn
+├── analysis/             # Mã Python sinh số liệu, bảng, hình
+├── tables/               # Bảng do Python sinh, không sửa tay
+├── figures/              # Hình của báo cáo; figures/readme/ là bản PNG cho README
+└── build/                # PDF và file tạm, không commit
 ```
-
-## Checkpoint giữa kỳ (Subbmittion/)
-
-```text
-Subbmittion/
-├── _common/                 # Preamble và cấu hình build dùng chung
-├── _template/               # Mẫu tạo checkpoint mới
-├── CheckPoint1/
-│   ├── checkpoint1.tex      # File chính, ghép toàn bộ báo cáo
-│   ├── cover.tex            # Trang bìa
-│   ├── sections/            # Nội dung chia theo từng phần
-│   ├── figures/             # Hình của Checkpoint 1
-│   ├── glossary.tex         # Thuật ngữ
-│   ├── references.bib       # Tài liệu tham khảo
-│   └── build/               # PDF và file trung gian do LaTeX tạo
-├── CheckPoint2/             # Bộ khung cho checkpoint tiếp theo
-├── Archive/                 # Bản nháp cũ, không được ghép vào báo cáo
-└── new_checkpoint.sh        # Tạo bộ khung cho checkpoint mới
-```
-
-Các thư mục `build/` bên trong từng checkpoint là nơi lưu PDF và file tạm. Không sửa các file `.aux`, `.bbl`, `.bcf`, `.log`, `.glo`, `.gls` hoặc `.synctex.gz` trong đó.
-
-## Cài đặt lần đầu
-
-### Ubuntu / Debian
-
-1. Cài [Visual Studio Code](https://code.visualstudio.com/docs/setup/linux) bằng gói `.deb` chính thức.
-2. Cài extension LaTeX Workshop trong VS Code: mở **Extensions** (`Ctrl+Shift+X`), tìm `LaTeX Workshop` của James Yu và chọn **Install**. Có thể cài bằng Terminal nếu lệnh `code` đã có trong PATH:
-
-   ```bash
-   code --install-extension James-Yu.latex-workshop
-   ```
-
-3. Cài TeX Live và các công cụ mà báo cáo này dùng:
-
-   ```bash
-   sudo apt update
-   sudo apt install -y latexmk biber texlive-latex-extra texlive-lang-other texlive-fonts-recommended texlive-science
-   ```
-
-   Bộ này gồm trình biên dịch LaTeX, `latexmk`, `biber`, hỗ trợ tiếng Việt, thuật toán, glossary, TikZ và các gói dùng trong báo cáo.
-
-4. Kiểm tra các lệnh đã sẵn sàng:
-
-   ```bash
-   pdflatex --version
-   latexmk -v
-   biber --version
-   makeglossaries --version
-   ```
-
-### Windows
-
-1. Cài [Visual Studio Code cho Windows](https://code.visualstudio.com/docs/setup/windows). Chọn **User Installer** nếu chỉ cài cho tài khoản Windows hiện tại.
-2. Cài TeX Live:
-   - Tải `install-tl-windows.exe` từ [trang TeX Live chính thức](https://tug.org/texlive/windows.html).
-   - Chạy installer. Chọn cài đặt đầy đủ nếu máy còn đủ dung lượng; gói đầy đủ giúp có sẵn các thư viện mà báo cáo đang dùng. Quá trình tải và cài có thể mất thời gian.
-   - Để thư mục cài đặt mặc định và bật tùy chọn thêm TeX Live vào `PATH` nếu installer hỏi. TeX Live thường tự thêm thư mục lệnh vào PATH.
-   - Đóng rồi mở lại VS Code sau khi cài.
-
-   TeX Live cho Windows là lựa chọn dễ dùng nhất cho repository này. Nếu chọn MiKTeX thay thế, bật cài package còn thiếu khi được hỏi và cài thêm Perl; `latexmk` cần Perl để chạy trong LaTeX Workshop.
-
-3. Mở **Extensions** trong VS Code (`Ctrl+Shift+X`), tìm `LaTeX Workshop` của James Yu rồi chọn **Install**. Có thể dùng Terminal nếu lệnh `code` đã có trong PATH:
-
-   ```powershell
-   code --install-extension James-Yu.latex-workshop
-   ```
-
-4. Mở PowerShell mới và kiểm tra công cụ:
-
-   ```powershell
-   pdflatex --version
-   latexmk -v
-   biber --version
-   makeglossaries --version
-   ```
-
-   Nếu Windows báo không nhận ra lệnh, khởi động lại máy. Nếu vẫn vậy, thêm thư mục `bin\windows` bên trong thư mục TeX Live đã cài vào **Environment Variables → Path**, rồi mở lại VS Code.
-
-5. Clone repository, mở thư mục repository trong VS Code, mở `Subbmittion/CheckPoint1/checkpoint1.tex`, rồi chọn **LaTeX Workshop → Build LaTeX project**. PDF được tạo tại `Subbmittion/CheckPoint1/build/checkpoint1.pdf`.
-
-### macOS
-
-Cài [MacTeX](https://tug.org/mactex/) rồi cài extension LaTeX Workshop từ Extensions trong VS Code. Nếu terminal không nhận các lệnh TeX, xem hướng dẫn PATH trong [hướng dẫn cài LaTeX Workshop](https://github.com/James-Yu/LaTeX-Workshop/wiki/Install).
-
-## Mở và biên dịch checkpoint
-
-1. Clone repository và mở thư mục gốc trong VS Code:
-
-   ```bash
-   git clone https://github.com/Tuyen230605/Service_Science.git
-   cd Service_Science
-   code .
-   ```
-
-2. Mở file chính `Subbmittion/CheckPoint1/checkpoint1.tex`.
-3. Chọn biểu tượng **LaTeX Workshop** → **Build LaTeX project**.
-4. Chọn **View LaTeX PDF** để xem kết quả. PDF nằm ở `Subbmittion/CheckPoint1/build/checkpoint1.pdf`.
-
-Cấu hình `.vscode/settings.json` của repository đã chọn `latexmk` làm recipe mặc định và đưa file sinh ra vào `build/`. Các checkpoint dùng chung cấu hình LaTeX trong `Subbmittion/_common/`.
-
-## Viết nội dung
-
-- Sửa các file trong `CheckPoint1/sections/`; thứ tự ghép được ghi trong `checkpoint1.tex`.
-- Sửa `cover.tex` để thay thông tin trang bìa.
-- Đặt ảnh trong `figures/`, rồi dùng đường dẫn như `figures/framework_cp1.png`.
-- Thêm nguồn vào `references.bib`, sau đó trích dẫn bằng `\cite{khoa}`.
-- Khai báo thuật ngữ trong `glossary.tex`, rồi dùng `\gls{nhan}` trong nội dung.
-
-## Tạo checkpoint mới
-
-Từ Terminal chạy:
-
-```bash
-cd Subbmittion
-./new_checkpoint.sh 3
-```
-
-Thay `3` bằng số checkpoint cần tạo. Lệnh tạo `CheckPoint3/` theo cùng cấu trúc, với file chính `checkpoint3.tex`. Mở file đó trong VS Code và viết nội dung tại `CheckPoint3/sections/01-overview.tex`.

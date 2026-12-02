@@ -100,7 +100,7 @@ Tất cả nằm ở đầu `run_analysis.py`. Đổi ở đó rồi chạy lạ
 ## Kết quả có lặp lại được không
 
 - **`run_analysis.py`:** cùng seed thì bảng `.tex` và file `.csv` ra giống hệt bản đã commit (đã kiểm tra với bộ phiên bản ở trên). File `.png` có thể khác từng byte do khác bản matplotlib, nhưng nội dung hình không đổi.
-- **`r3_analysis.py`:** bài ghép ca có nhiều lịch cùng tối ưu (cùng số giờ trả lương). Bản scipy khác có thể chọn một lịch khác, nên vài chỉ số lệch nhỏ. Ví dụ với scipy 1.13.1, tỷ lệ xe phải chờ của A2 là 40,2% thay vì 40,7%. Số giờ trả lương (A0 104, A2 80) và kết luận không đổi.
+- **`r3_analysis.py`:** bài ghép ca có nhiều lịch cùng tối ưu (cùng số giờ trả lương). Bản scipy khác có thể chọn một lịch khác, nên vài chỉ số lệch nhỏ. Ví dụ với scipy 1.13.1, tỷ lệ xe phải chờ của A2 là 40,2% thay vì 40,7%. Giờ trả lương trong bảng so sánh (A0 96, A1 96, A2 80) và kết luận không đổi.
 
 ## Ngoài phạm vi thư mục này
 
