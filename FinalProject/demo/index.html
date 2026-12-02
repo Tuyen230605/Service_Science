@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo tính toán · Hàng chờ cửa hàng xăng dầu · Nhóm 8</title>
+<style>
+  :root {
+    --ink: #2b2b28; --muted: #6b6b63; --grid: #e1e0d9; --axis: #c3c2b7;
+    --bg: #f6f5f1; --card: #ffffff; --line: #e6e4dc;
+    --a0: #2a78d6; --a1: #eb6834; --a2: #1baf7a;
+    --bad: #c8392f; --good: #1b8a5a; --sel: #fff4d6;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { padding: 18px 28px 14px; border-bottom: 1px solid var(--line); background: var(--card); }
+  header h1 { margin: 0; font-size: 19px; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+  .layout { display: grid; grid-template-columns: 320px 1fr; min-height: calc(100vh - 70px); }
+  aside { background: var(--card); border-right: 1px solid var(--line); padding: 14px 18px 40px; overflow-y: auto; position: sticky; top: 0; height: 100vh; }
+  main { padding: 20px 28px 60px; min-width: 0; }
+  aside h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 20px 0 8px; }
+  .ctl { margin: 0 0 12px; }
+  .ctl .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .ctl label { font-size: 13px; }
+  .ctl .val { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 13px; white-space: nowrap; }
+  .ctl.changed .val { color: var(--a1); }
+  .ctl .hint { font-size: 11.5px; color: var(--muted); }
+  .ctl input[type=range] { width: 100%; margin: 4px 0 0; accent-color: var(--a0); }
+  .tag { font-size: 10px; padding: 0 5px; border-radius: 3px; background: #efeee8; color: var(--muted); margin-left: 4px; font-weight: 600; }
+  .tag.R { background: #e3eefb; color: var(--a0); }
+  button { font: inherit; font-size: 13px; padding: 5px 11px; border: 1px solid var(--axis); background: #fff; border-radius: 6px; cursor: pointer; color: var(--ink); }
+  button:hover { background: #f2f1ec; }
+  button.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button.primary:hover { background: #444; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-bottom: 18px; }
+  .card h2 { font-size: 16px; margin: 0 0 2px; }
+  .card .sub { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .step { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: var(--ink); border-radius: 4px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; border-top: 4px solid var(--c); }
+  .kpi h4 { margin: 0 0 6px; font-size: 14px; }
+  .kpi table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .kpi td { padding: 2px 0; }
+  .kpi td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .kpi tr.sep td { border-top: 1px solid var(--line); padding-top: 5px; }
+  .ok { color: var(--good); } .no { color: var(--bad); }
+  .chip { font-size: 10.5px; padding: 0 5px; border-radius: 8px; margin-left: 4px; font-weight: 700; }
+  .chip.ok { background: #e2f4ea; } .chip.no { background: #fbe4e1; }
+  .chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin-bottom: 10px; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 7px 11px; background: #fbfaf7; font-size: 12.5px; }
+  .box b { display: block; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .box .f { color: var(--muted); font-size: 11.5px; }
+  .arrow { align-self: center; color: var(--axis); font-size: 18px; }
+  svg { display: block; width: 100%; height: auto; user-select: none; touch-action: none; }
+  svg text { font-family: inherit; }
+  .drag { cursor: ns-resize; }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+  .toolbar .sp { flex: 1; }
+  .legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+  .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+  .tabs button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .grid2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+  .steps { font-size: 13px; }
+  .steps .s { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+  .steps .s:last-child { border-bottom: 0; }
+  .steps .lhs { color: var(--muted); font-size: 12px; }
+  .steps .eq { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+  .steps .res { font-weight: 700; }
+  table.t { border-collapse: collapse; width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+  table.t th { text-align: right; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--axis); padding: 4px 6px; }
+  table.t td { text-align: right; padding: 3px 6px; border-bottom: 1px solid var(--line); }
+  table.t th:first-child, table.t td:first-child { text-align: left; }
+  table.t tr.star td { background: #fdeee6; font-weight: 700; }
+  table.t tr.cur td { box-shadow: inset 0 2px 0 var(--a0), inset 0 -2px 0 var(--a0); }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .err { color: var(--bad); font-weight: 600; }
+  #status { font-size: 12px; color: var(--muted); }
+  @media (max-width: 1100px) { .layout { grid-template-columns: 1fr; } aside { position: static; height: auto; } .grid2, .kpis { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Giảm hàng chờ giờ cao điểm · Demo cách tính</h1>
+  <p>Kéo thanh trượt bên trái, kéo cột trên biểu đồ. Mọi con số tính lại ngay bằng đúng mã Python của báo cáo. Đây là dữ liệu mô phỏng với tham số giả định, không phải số đo thật. <span id="status"></span></p>
+</header>
+<div class="layout">
+  <aside id="controls"></aside>
+  <main>
+    <div class="kpis" id="kpis"></div>
+
+    <section class="card">
+      <h2><span class="step">Bước 1</span>Nhu cầu: từ số liệu Hà Nội đến số xe mỗi giờ</h2>
+      <p class="sub">Lượng xăng mỗi cửa hàng mỗi ngày chia cho lượng đổ mỗi lượt ra số lượt xe. Nhân với tỷ trọng từng giờ ra λ (xe/giờ).</p>
+      <div class="chain" id="chain"></div>
+      <svg id="shareChart" viewBox="0 0 860 250"></svg>
+      <div class="toolbar">
+        <span>Kéo cột lên xuống để đổi tỷ trọng giờ đó.</span>
+        <span id="shareSum"></span><span class="sp"></span>
+        <button id="normShare">Chuẩn hóa về 100%</button>
+        <button id="flatShare">Chia đều</button>
+        <button id="resetShare">Về mặc định</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">Bước 2</span>Số nhân viên bơm theo giờ</h2>
+      <p class="sub">Cột xanh là lịch A0: bấm để chọn giờ, kéo lên xuống để đổi số người. Cột cam và xanh lá là số người có mặt ở A1 và A2 sau khi ghép ca. Giờ đang chọn được giải chi tiết ở Bước 3.</p>
+      <svg id="staffChart" viewBox="0 0 860 300"></svg>
+      <div class="toolbar">
+        <div class="legend">
+          <span><i style="background:var(--a0)"></i>A0 · lịch hiện tại (kéo được)</span>
+          <span><i style="background:var(--a1)"></i>A1 · lịch theo giờ</span>
+          <span><i style="background:var(--a2)"></i>A2 · trả trước qua ứng dụng</span>
+          <span><i style="background:var(--bad)"></i>giờ A0 không đạt ngưỡng</span>
+        </div>
+        <span class="sp"></span>
+        <button id="a0six">A0 = 6 người mọi giờ</button>
+        <button id="a0copy">Chép lịch A1 sang A0</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">Bước 3</span>Công thức Erlang C (M/M/c) cho giờ <span id="selHour"></span></h2>
+      <p class="sub">Mỗi giờ coi như một hàng đợi M/M/c riêng. A1 và A2 chọn c nhỏ nhất vẫn đạt cả hai ngưỡng.</p>
+      <div class="tabs" id="tabs"></div>
+      <div class="grid2">
+        <div class="steps" id="steps"></div>
+        <div>
+          <div style="font-size:13px;font-weight:600;margin-bottom:4px">Thử từng giá trị c (dòng tô cam là c*, dòng viền xanh là c đang dùng)</div>
+          <table class="t" id="ctable"></table>
+          <p class="note">Công thức giả định hàng đợi đã ổn định và không ai bỏ đi. Thực tế đầu giờ hàng còn ngắn và khách bỏ đi khi hàng dài, nên ở giờ gần quá tải mô phỏng ở Bước 5 thường cho số thấp hơn công thức.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">Bước 4</span>Ghép số người theo giờ thành ca làm (quy hoạch nguyên)</h2>
+      <p class="sub">Ca 8 tiếng có 30 phút nghỉ (trong giờ nghỉ tính 0,5 kênh), hoặc ca 4 tiếng. Mục tiêu: ít giờ trả lương nhất mà mỗi giờ vẫn đủ c*.</p>
+      <div class="tabs" id="planTabs"></div>
+      <svg id="gantt" viewBox="0 0 860 300"></svg>
+      <p class="note" id="planNote"></p>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">Bước 5</span>Mô phỏng sự kiện rời rạc</h2>
+      <p class="sub">Xe đến ngẫu nhiên, thời gian phục vụ log-normal theo CV, khách bỏ đi khi hàng quá dài. Ba phương án dùng cùng một dòng xe đến.</p>
+      <div class="toolbar" style="margin-bottom:8px">
+        <button class="primary" id="runSim">Chạy mô phỏng</button>
+        <label><input type="checkbox" id="autoSim" checked> Tự chạy lại khi đổi tham số</label>
+        <span id="simInfo"></span><span class="sp"></span>
+        <div class="legend">
+          <span><i style="background:var(--a0)"></i>A0</span><span><i style="background:var(--a1)"></i>A1</span><span><i style="background:var(--a2)"></i>A2</span>
+          <span><i style="background:var(--bad);height:2px;vertical-align:3px"></i>ngưỡng</span>
+        </div>
+      </div>
+      <svg id="simChart" viewBox="0 0 860 260"></svg>
+      <table class="t" id="simTable" style="margin-top:10px"></table>
+    </section>
+  </main>
+</div>
+
+<script>
+const NAMES = ["A0", "A1", "A2"];
+const COLOR = { A0: "#2a78d6", A1: "#eb6834", A2: "#1baf7a" };
+const LABEL = { A0: "A0 · hiện tại", A1: "A1 · lịch theo giờ", A2: "A2 · trả trước" };
+const nf = (x, d = 1) => x == null || !isFinite(x) ? "∞" : x.toLocaleString("vi-VN", { minimumFractionDigits: d, maximumFractionDigits: d });
+const pct = (x, d = 1) => x == null ? "∞" : nf(100 * x, d) + "%";
+const money = x => x == null ? "–" : nf(x / 1e6, 2) + " tr.đ";
+const hl = h => `${String(6 + h).padStart(2, "0")}–${String(7 + h).padStart(2, "0")}`;
+
+const CONTROLS = [
+  ["Nhu cầu", [
+    ["hn_m3_month", "Xăng tiêu thụ Hà Nội", 50000, 200000, 1000, v => nf(v, 0) + " m³/tháng", "R", "Sở Công Thương Hà Nội"],
+    ["stores", "Số cửa hàng bán lẻ", 200, 800, 1, v => nf(v, 0), "R", "Sở Công Thương Hà Nội"],
+    ["moto_volume_share", "Phần sản lượng của xe máy", 0.4, 0.95, 0.01, v => pct(v, 0), "E", ""],
+    ["litres_car", "Lít mỗi lượt ô tô", 10, 60, 1, v => nf(v, 0) + " L", "E", ""],
+    ["litres_moto", "Lít mỗi lượt xe máy", 1, 5, 0.1, v => nf(v, 1) + " L", "E", ""],
+    ["demand_scale", "Hệ số nhu cầu", 0.5, 1.5, 0.05, v => "×" + nf(v, 2), "G", "Nhân đều λ mọi giờ"],
+  ]],
+  ["Thời gian phục vụ", [
+    ["service_car", "Ô tô ở trụ", 1, 8, 0.1, v => nf(v, 1) + " phút", "G", ""],
+    ["service_moto", "Xe máy ở trụ", 0.5, 4, 0.05, v => nf(v, 2) + " phút", "G", ""],
+    ["pay_share", "Phần thanh toán trong thời gian ở trụ", 0, 0.5, 0.01, v => pct(v, 0), "G", "A2 bỏ phần này"],
+    ["adoption", "Tỷ lệ khách trả trước (A2)", 0, 1, 0.05, v => pct(v, 0), "G", "Báo cáo giả định 100%"],
+  ]],
+  ["Ngưỡng chất lượng", [
+    ["target_wq", "Chờ trung bình tối đa", 0.5, 5, 0.1, v => nf(v, 1) + " phút", "G", ""],
+    ["target_t", "Mốc \"chờ quá lâu\" t", 1, 15, 0.5, v => nf(v, 1) + " phút", "G", ""],
+    ["target_tail", "Tỷ lệ chờ quá t tối đa", 0.01, 0.2, 0.01, v => pct(v, 0), "G", ""],
+    ["c_max", "Số vòi bơm (kênh tối đa)", 4, 12, 1, v => nf(v, 0), "G", ""],
+  ]],
+  ["Chi phí và ca", [
+    ["cost_hour", "Chi phí 1 giờ nhân viên", 30000, 120000, 1000, v => nf(v, 0) + " đ", "R", "10 tr/tháng × 1,215 ÷ 208 giờ"],
+    ["tech_day", "Chi phí ứng dụng A2", 0, 1000000, 10000, v => nf(v, 0) + " đ/ngày", "E", ""],
+    ["pt_max", "Số ca 4 tiếng tối đa", 0, 8, 1, v => nf(v, 0) + " ca", "G", ""],
+  ]],
+  ["Mô phỏng (Bước 5)", [
+    ["cv", "Độ biến thiên thời gian phục vụ (CV)", 0.2, 1.5, 0.05, v => nf(v, 2), "G", "CV = 1 là phân phối mũ"],
+    ["balk_queue", "Khách bỏ đi khi hàng có từ", 5, 40, 1, v => nf(v, 0) + " xe", "G", ""],
+    ["sim_days", "Số ngày mô phỏng", 5, 40, 1, v => nf(v, 0) + " ngày", "", "Báo cáo dùng 20 ngày"],
+    ["seed", "Seed ngẫu nhiên", 20260100, 20260140, 1, v => String(v), "", "Báo cáo dùng 20260117"],
+  ]],
+];
+
+let DEF = null, P = null, R = null, SIM = null;
+let selHour = 12, selScen = "A0", planScen = "A1";
+
+// ------------------------------------------------------------ controls
+function buildControls() {
+  const el = document.getElementById("controls");
+  let html = `<div class="toolbar" style="margin:4px 0 0"><button id="resetAll">Khôi phục toàn bộ mặc định</button></div>
+    <p style="font-size:11.5px;color:var(--muted)"><span class="tag R">R</span> số công bố · <span class="tag">E</span> ước tính · <span class="tag">G</span> giả định. Bấm đúp thanh trượt để về mặc định.</p>`;
+  for (const [grp, items] of CONTROLS) {
+    html += `<h3>${grp}</h3>`;
+    for (const [k, lab, mn, mx, st, , tag, hint] of items) {
+      html += `<div class="ctl" id="c_${k}"><div class="row"><label for="i_${k}">${lab}${tag ? `<span class="tag ${tag}">${tag}</span>` : ""}</label><span class="val" id="v_${k}"></span></div>
+        <input type="range" id="i_${k}" min="${mn}" max="${mx}" step="${st}">${hint ? `<div class="hint">${hint}</div>` : ""}</div>`;
+    }
+  }
+  el.innerHTML = html;
+  for (const [, items] of CONTROLS) for (const [k] of items) {
+    const inp = document.getElementById("i_" + k);
+    inp.addEventListener("input", () => { P[k] = +inp.value; syncControls(); changed(); });
+    inp.addEventListener("dblclick", () => { P[k] = DEF[k]; syncControls(); changed(); });
+  }
+  document.getElementById("resetAll").onclick = () => { P = structuredClone(DEF); syncControls(); changed(); };
+}
+function syncControls() {
+  for (const [, items] of CONTROLS) for (const [k, , , , , fmt] of items) {
+    document.getElementById("i_" + k).value = P[k];
+    document.getElementById("v_" + k).textContent = fmt(P[k]);
+    document.getElementById("c_" + k).classList.toggle("changed", Math.abs(P[k] - DEF[k]) > 1e-9);
+  }
+}
+
+// ------------------------------------------------------------ network
+let inflight = false, pending = false, simTimer = null, simSeq = 0;
+async function recalc() {
+  if (inflight) { pending = true; return; }
+  inflight = true;
+  try {
+    const r = await fetch("/api/calc", { method: "POST", body: JSON.stringify(P) });
+    const j = await r.json();
+    if (j.error) throw new Error(j.error);
+    R = j; render();
+    document.getElementById("status").textContent = "";
+  } catch (e) { document.getElementById("status").innerHTML = `<span class="err">Lỗi: ${e.message}</span>`; }
+  inflight = false;
+  if (pending) { pending = false; recalc(); }
+}
+async function runSim() {
+  const my = ++simSeq;
+  document.getElementById("simInfo").textContent = "Đang mô phỏng…";
+  try {
+    const r = await fetch("/api/simulate", { method: "POST", body: JSON.stringify(P) });
+    const j = await r.json();
+    if (j.error) throw new Error(j.error);
+    if (my !== simSeq) return;
+    SIM = j; if (R) { renderKpis(); renderSim(); }
+    document.getElementById("simInfo").textContent = `${j.days} ngày, seed ${j.seed}, chạy ${nf(j.elapsed, 1)} giây`;
+  } catch (e) { document.getElementById("simInfo").innerHTML = `<span class="err">Lỗi: ${e.message}</span>`; }
+}
+function changed() {
+  SIM = null; simSeq++;
+  recalc();
+  clearTimeout(simTimer);
+  if (document.getElementById("autoSim").checked) {
+    document.getElementById("simInfo").textContent = "Chờ bạn dừng kéo…";
+    simTimer = setTimeout(runSim, 450);
+  } else document.getElementById("simInfo").textContent = "Tham số đã đổi. Bấm Chạy mô phỏng.";
+}
+
+// ------------------------------------------------------------ svg helpers
+const S = (tag, attrs, inner = "") => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(" ")}>${inner}</${tag}>`;
+const PAD = { l: 48, r: 14, t: 22, b: 34 };
+function frame(W, Hh, ymax, yticks, yfmt) {
+  let s = "";
+  for (const t of yticks) {
+    const y = PAD.t + (Hh - PAD.t - PAD.b) * (1 - t / ymax);
+    s += S("line", { x1: PAD.l, x2: W - PAD.r, y1: y, y2: y, stroke: "#e1e0d9" });
+    s += S("text", { x: PAD.l - 6, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#6b6b63" }, yfmt(t));
+  }
+  const cw = (W - PAD.l - PAD.r) / 16;
+  for (let h = 0; h < 16; h++) {
+    s += S("text", { x: PAD.l + cw * (h + .5), y: Hh - PAD.b + 15, "text-anchor": "middle", "font-size": 10.5, fill: "#6b6b63" }, hl(h));
+  }
+  return { s, cw, ymax, y: v => PAD.t + (Hh - PAD.t - PAD.b) * (1 - v / ymax), x: h => PAD.l + cw * h, plotH: Hh - PAD.t - PAD.b };
+}
+function ticks(max, n = 5) {
+  const raw = max / n, mag = 10 ** Math.floor(Math.log10(raw));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const out = []; for (let t = 0; t <= max + 1e-9; t += step) out.push(+t.toFixed(10)); return out;
+}
+function peakBand(f) {
+  return S("rect", { x: f.x(11), y: PAD.t, width: f.cw * 2, height: f.plotH, fill: "#fbf3e4" }) +
+    S("text", { x: f.x(12), y: PAD.t - 6, "text-anchor": "middle", "font-size": 10.5, fill: "#a5803a" }, "cao điểm 17–19");
+}
+function makeDrag(svgId, onValue) {
+  const svg = document.getElementById(svgId);
+  let active = null;
+  const svgY = ev => {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse()).y;
+  };
+  svg.addEventListener("pointerdown", ev => {
+    const t = ev.target.closest("[data-drag]");
+    if (!t) return;
+    active = +t.dataset.h; svg.setPointerCapture(ev.pointerId); onValue(active, svgY(ev), true); ev.preventDefault();
+  });
+  svg.addEventListener("pointermove", ev => { if (active != null) onValue(active, svgY(ev), false); });
+  const end = () => { active = null; };
+  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+}
+
+// ------------------------------------------------------------ renderers
+function render() {
+  renderKpis(); renderChain(); renderShare(); renderStaff(); renderTabs(); renderSteps(); renderPlan(); renderSim();
+}
+
+function renderKpis() {
+  const p = R.params, sims = SIM && SIM.scen;
+  const chip = (v, lim) => v == null ? "" : `<span class="chip ${v <= lim + 1e-12 ? "ok" : "no"}">${v <= lim + 1e-12 ? "đạt" : "vượt"}</span>`;
+  document.getElementById("kpis").innerHTML = NAMES.map(n => {
+    const s = R.scen[n], sim = sims && sims[n];
+    return `<div class="kpi" style="--c:${COLOR[n]}"><h4>${LABEL[n]}</h4><table>
+      <tr><td>Giờ trả lương / ngày</td><td>${s.paid == null ? "–" : s.paid + " giờ"}</td></tr>
+      <tr><td>Chi phí nhân lực + công nghệ</td><td>${money(s.cost)}</td></tr>
+      <tr><td>Giờ không đạt ngưỡng · công thức</td><td class="${s.n_fail === 0 ? "ok" : "no"}">${s.n_fail} / 16</td></tr>
+      <tr><td>Chờ &gt; ${nf(p.target_t, 0)}′, 17–19 · công thức</td><td>${pct(s.P_gt_peak)}</td></tr>
+      <tr class="sep"><td>Chờ TB cả ngày · mô phỏng</td><td>${sim ? nf(sim.Wq, 2) + " phút" + chip(sim.Wq, p.target_wq) : "…"}</td></tr>
+      <tr><td>Chờ &gt; ${nf(p.target_t, 0)}′, 17–19 · mô phỏng</td><td>${sim ? pct(sim.peak_P) + chip(sim.peak_P, p.target_tail) : "…"}</td></tr>
+      <tr><td>Khách bỏ đi, 17–19 · mô phỏng</td><td>${sim ? pct(sim.peak_balk) + chip(sim.peak_balk, 0.01) : "…"}</td></tr>
+    </table></div>`;
+  }).join("");
+}
+
+function renderChain() {
+  const c = R.calib, p = R.params, sv = R.service;
+  const tot = R.lambda.reduce((a, b) => a + b, 0);
+  document.getElementById("chain").innerHTML = `
+    <div class="box"><span class="f">Lít / cửa hàng / ngày</span><b>${nf(c.litres_store_day, 0)} L</b><span class="f">${nf(p.hn_m3_month, 0)}×1000 ÷ ${nf(p.stores, 0)} ÷ ${p.days_per_month}</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><span class="f">Lượt ô tô / ngày</span><b>${nf(c.visits_car, 0)}</b><span class="f">${nf(c.litres_store_day, 0)} × ${pct(1 - p.moto_volume_share, 0)} ÷ ${nf(p.litres_car, 0)} L</span></div>
+    <div class="box"><span class="f">Lượt xe máy / ngày</span><b>${nf(c.visits_moto, 0)}</b><span class="f">${nf(c.litres_store_day, 0)} × ${pct(p.moto_volume_share, 0)} ÷ ${nf(p.litres_moto, 1)} L</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><span class="f">Tổng lượt / ngày</span><b>${nf(c.visits_day, 0)}</b><span class="f">ô tô ${pct(c.mix_car, 1)} · xe máy ${pct(c.mix_moto, 1)}</span></div>
+    <div class="arrow">→</div>
+    <div class="box"><span class="f">Thời gian ở trụ trung bình E[S]</span><b>${nf(sv.es_asis, 3)} phút</b><span class="f">${nf(c.mix_car, 3)}×${nf(sv.asis[1], 1)} + ${nf(c.mix_moto, 3)}×${nf(sv.asis[2], 2)}</span></div>
+    <div class="box"><span class="f">E[S] ở A2 (trả trước)</span><b>${nf(sv.es_tobe, 3)} phút</b><span class="f">bỏ ${pct(p.pay_share, 0)} thanh toán cho ${pct(p.adoption, 0)} khách</span></div>`;
+  document.getElementById("shareSum").innerHTML = `Tổng tỷ trọng: <b class="${Math.abs(c.share_sum - 1) < 0.0015 ? "" : "no"}">${pct(c.share_sum, 1)}</b> · ${nf(tot, 0)} xe trong 16 giờ`;
+}
+
+function shareMax() { return Math.max(0.12, Math.ceil(Math.max(...P.hourly_share) * 1.2 * 50) / 50); }
+let shareYmax = null;   // giu truc co dinh trong luc keo
+function renderShare() {
+  const W = 860, Hh = 250, sh = P.hourly_share;
+  const ymax = shareYmax || shareMax();
+  const f = frame(W, Hh, ymax, ticks(ymax, 4), t => pct(t, 0));
+  let s = peakBand(f) + f.s;
+  for (let h = 0; h < 16; h++) {
+    const x = f.x(h) + f.cw * .15, w = f.cw * .7, y = f.y(sh[h]);
+    const mod = Math.abs(sh[h] - DEF.hourly_share[h]) > 1e-9;
+    s += S("rect", { x: f.x(h), y: PAD.t, width: f.cw, height: f.plotH, fill: "transparent", "data-drag": 1, "data-h": h, class: "drag" });
+    s += S("rect", { x, y, width: w, height: f.y(0) - y, rx: 2, fill: mod ? "#eb6834" : "#9cc0ec", "pointer-events": "none" });
+    s += S("rect", { x: x - 2, y: y - 3, width: w + 4, height: 6, rx: 3, fill: "#2b2b28", "pointer-events": "none" });
+    s += S("text", { x: x + w / 2, y: y - 8, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "#2b2b28", "pointer-events": "none" }, R.lambda[h]);
+  }
+  s += S("text", { x: PAD.l, y: 11, "font-size": 11, fill: "#6b6b63" }, "Số trên cột: λ = tổng lượt/ngày × tỷ trọng × hệ số nhu cầu (xe/giờ)");
+  const svg = document.getElementById("shareChart"); svg.innerHTML = s; svg._f = f;
+}
+
+function renderStaff() {
+  const W = 860, Hh = 300, cmax = R.params.c_max, ymax = cmax + 1;
+  const f = frame(W, Hh, ymax, Array.from({ length: ymax + 1 }, (_, i) => i), t => t);
+  let s = peakBand(f);
+  s += S("rect", { x: f.x(selHour), y: PAD.t, width: f.cw, height: f.plotH, fill: "#fff1c9" });
+  s += f.s;
+  s += S("line", { x1: PAD.l, x2: W - PAD.r, y1: f.y(cmax), y2: f.y(cmax), stroke: "#6b6b63", "stroke-dasharray": "4 3" });
+  s += S("text", { x: W - PAD.r, y: f.y(cmax) - 4, "text-anchor": "end", "font-size": 10.5, fill: "#6b6b63" }, `${cmax} vòi = tối đa`);
+  for (let h = 0; h < 16; h++) {
+    const m0 = R.scen.A0.hours[h], c0 = R.scen.A0.servers[h];
+    const x = f.x(h) + f.cw * .12, w = f.cw * .42, y = f.y(c0);
+    s += S("rect", { x: f.x(h), y: PAD.t, width: f.cw, height: f.plotH, fill: "transparent", "data-drag": 1, "data-h": h, class: "drag" });
+    s += S("rect", { x, y, width: w, height: f.y(0) - y, rx: 2, fill: m0.feasible ? "#2a78d6" : "#c8392f", "pointer-events": "none" });
+    s += S("rect", { x: x - 2, y: y - 3, width: w + 4, height: 6, rx: 3, fill: "#2b2b28", "pointer-events": "none" });
+    s += S("text", { x: x + w / 2, y: y - 8, "text-anchor": "middle", "font-size": 11, "font-weight": 700, "pointer-events": "none" }, c0);
+    for (const [n, dx] of [["A1", .58], ["A2", .76]]) {
+      const c = R.scen[n].servers[h], yy = f.y(c);
+      s += S("rect", { x: f.x(h) + f.cw * dx, y: yy, width: f.cw * .15, height: f.y(0) - yy, fill: COLOR[n], opacity: .85, "pointer-events": "none" });
+    }
+    const rho = m0.rho;
+    s += S("text", { x: f.x(h) + f.cw / 2, y: Hh - 4, "text-anchor": "middle", "font-size": 10, fill: rho >= 1 ? "#c8392f" : rho > 0.9 ? "#b5651d" : "#6b6b63", "font-weight": rho > .9 ? 700 : 400 }, "ρ " + nf(rho, 2));
+  }
+  s += S("text", { x: PAD.l, y: 11, "font-size": 11, fill: "#6b6b63" }, "Số nhân viên (kênh). Dòng dưới cùng: hệ số tải ρ của A0");
+  const svg = document.getElementById("staffChart"); svg.innerHTML = s; svg._f = f;
+}
+
+function renderTabs() {
+  document.getElementById("selHour").textContent = hl(selHour);
+  document.getElementById("tabs").innerHTML = NAMES.map(n => `<button data-n="${n}" class="${n === selScen ? "on" : ""}">${LABEL[n]}</button>`).join("");
+  document.getElementById("planTabs").innerHTML = ["A1", "A2"].map(n => `<button data-n="${n}" class="${n === planScen ? "on" : ""}">${LABEL[n]}</button>`).join("");
+}
+
+function fact(n) { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; }
+
+function renderSteps() {
+  const n = selScen, h = selHour, sc = R.scen[n], m = sc.hours[h], p = R.params;
+  const lam = R.lambda[h], c = sc.servers[h], es = sc.mean_service, mu = sc.mu, a = m.a, rho = m.rho;
+  const svc = n === "A2" ? R.service.tobe : R.service.asis;
+  const tail = p.target_tail, tw = p.target_wq, tt = p.target_t;
+  const line = (lhs, eq, res) => `<div class="s"><div class="lhs">${lhs}</div><div class="eq">${eq}${res ? ` = <span class="res">${res}</span>` : ""}</div></div>`;
+  let out = "";
+  out += line("Số xe đến trong giờ (Bước 1)", "λ", `${lam} xe/giờ`);
+  out += line("Thời gian ở trụ trung bình", `E[S] = ${nf(R.calib.mix_car, 3)}×${nf(svc[1], 2)} + ${nf(R.calib.mix_moto, 3)}×${nf(svc[2], 2)}`, `${nf(es, 3)} phút`);
+  out += line("Tốc độ phục vụ của một nhân viên", `μ = 60 / ${nf(es, 3)}`, `${nf(mu, 2)} xe/giờ`);
+  out += line(`Số nhân viên có mặt (${n})`, "c", `${c}`);
+  out += line("Tải đề nghị: số người tối thiểu về lý thuyết", `a = λ/μ = ${lam} / ${nf(mu, 2)}`, nf(a, 3));
+  out += line("Hệ số tải: tỷ lệ thời gian nhân viên bận", `ρ = a/c = ${nf(a, 3)} / ${c}`, `${nf(rho, 3)} ${rho < 1 ? '<span class="ok">&lt; 1, ổn định</span>' : '<span class="no">≥ 1, hàng dài mãi</span>'}`);
+  if (rho < 1) {
+    let sum = 0; for (let k = 0; k < c; k++) sum += a ** k / fact(k);
+    const last = a ** c / (fact(c) * (1 - rho));
+    out += line("Xác suất cửa hàng không có xe nào", `P₀ = 1 / [Σ(n=0..${c - 1}) aⁿ/n! + a^c/(c!(1−ρ))] = 1 / [${nf(sum, 2)} + ${nf(last, 2)}]`, nf(m.P0, 5));
+    out += line("Xác suất xe đến phải chờ (Erlang C)", `C(c,a) = a^c/(c!(1−ρ)) × P₀ = ${nf(last, 2)} × ${nf(m.P0, 5)}`, pct(m.Pw, 1));
+    out += line("Số xe chờ trung bình", `L_q = C × ρ/(1−ρ) = ${nf(m.Pw, 3)} × ${nf(rho, 3)}/${nf(1 - rho, 3)}`, nf(m.Lq, 2) + " xe");
+    out += line("Thời gian chờ trung bình (định luật Little)", `W_q = L_q/λ × 60 = ${nf(m.Lq, 2)}/${lam} × 60`, `${nf(m.Wq, 2)} phút <span class="chip ${m.Wq <= tw + 1e-9 ? "ok" : "no"}">${m.Wq <= tw + 1e-9 ? "≤" : ">"} ${nf(tw, 1)}</span>`);
+    out += line(`Tỷ lệ xe chờ quá t = ${nf(tt, 1)} phút`, `P(W_q>t) = C × e^(−(cμ−λ)·t/60) = ${nf(m.Pw, 3)} × e^(−(${nf(c * mu, 1)}−${lam})×${nf(tt, 1)}/60)`, `${pct(m.P_gt_target, 1)} <span class="chip ${m.P_gt_target <= tail + 1e-12 ? "ok" : "no"}">${m.P_gt_target <= tail + 1e-12 ? "≤" : ">"} ${pct(tail, 0)}</span>`);
+  } else {
+    out += line("Kết luận", "Mỗi giờ xe đến nhiều hơn số xe nhân viên bơm kịp. Công thức không có lời giải hữu hạn: W_q = ∞, P(W_q>t) = 100%.", "");
+  }
+  out += `<div class="s"><b>${m.feasible ? '<span class="ok">Giờ này đạt cả hai ngưỡng.</span>' : '<span class="no">Giờ này không đạt ngưỡng.</span>'}</b></div>`;
+  document.getElementById("steps").innerHTML = out;
+
+  const tr = R.trace[n === "A2" ? "A2" : "A1"][h];
+  document.getElementById("ctable").innerHTML = `<tr><th>c</th><th>ρ</th><th>C(c,a)</th><th>W_q (phút)</th><th>P(W_q&gt;${nf(tt, 0)}′)</th><th>Đạt?</th></tr>` +
+    tr.rows.map(r => `<tr class="${r.c === tr.c_star ? "star" : ""} ${r.c === c ? "cur" : ""}"><td>${r.c}${r.c === tr.c_star ? " = c*" : ""}${r.c === c ? " ← " + n : ""}</td><td class="${r.rho >= 1 ? "no" : ""}">${nf(r.rho, 3)}</td><td>${pct(r.Pw, 1)}</td><td>${nf(r.Wq, 2)}</td><td>${pct(r.P_gt_target, 1)}</td><td class="${r.feasible ? "ok" : "no"}">${r.feasible ? "✓" : "✗"}</td></tr>`).join("") +
+    (tr.c_star == null ? `<tr><td colspan="6" class="no">Không c nào ≤ ${p.c_max} đạt ngưỡng. Mô hình lấy c = ${p.c_max}.</td></tr>` : "");
+}
+
+function renderPlan() {
+  const n = planScen, pl = R.plans[n], req = R.req[n];
+  const W = 860, rowH = 15, top = 26;
+  const nS = pl.shifts.length, Hh = top + Math.max(nS, 1) * (rowH + 3) + 66;
+  const svg = document.getElementById("gantt");
+  svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`);
+  const L = 150, cw = (W - L - PAD.r) / 16, x = h => L + cw * h;
+  let s = "";
+  for (let h = 0; h <= 16; h++) {
+    s += S("line", { x1: x(h), x2: x(h), y1: top - 6, y2: Hh - 46, stroke: "#eeede7" });
+    if (h < 16) s += S("text", { x: x(h) + cw / 2, y: top - 10, "text-anchor": "middle", "font-size": 10.5, fill: "#6b6b63" }, hl(h));
+  }
+  if (pl.error) s += S("text", { x: L, y: top + 12, fill: "#c8392f", "font-size": 13 }, "Không ghép được ca: " + pl.error);
+  pl.shifts.forEach((d, i) => {
+    const y = top + i * (rowH + 3);
+    const col = d.len === 8 ? COLOR[n] : "#9a9a90";
+    const hh = k => String(6 + k).padStart(2, "0");
+    s += S("text", { x: L - 8, y: y + 11, "text-anchor": "end", "font-size": 11, fill: "#2b2b28" }, `Ca ${d.len} tiếng · ${hh(d.start)}:00–${hh(d.start + d.len)}:00`);
+    s += S("rect", { x: x(d.start) + 1, y, width: cw * d.len - 2, height: rowH, rx: 3, fill: col, opacity: .85 });
+    if (d.brk != null) s += S("rect", { x: x(d.start + d.brk + .25), y: y + 2, width: cw * .5, height: rowH - 4, rx: 2, fill: "#fff" }) +
+      S("text", { x: x(d.start + d.brk + .5), y: y + 11, "text-anchor": "middle", "font-size": 9, fill: "#6b6b63" }, "nghỉ");
+  });
+  const yr = top + Math.max(nS, 1) * (rowH + 3) + 12;
+  s += S("text", { x: L - 8, y: yr + 13, "text-anchor": "end", "font-size": 11, "font-weight": 700 }, "Có mặt / cần c*");
+  for (let h = 0; h < 16; h++) {
+    const cov = pl.cover[h], ok = cov + 1e-9 >= req[h];
+    s += S("rect", { x: x(h) + 2, y: yr, width: cw - 4, height: 18, rx: 3, fill: ok ? "#eef6f1" : "#fbe4e1" });
+    s += S("text", { x: x(h) + cw / 2, y: yr + 13, "text-anchor": "middle", "font-size": 11 }, `${nf(cov, cov % 1 ? 1 : 0)} / ${req[h]}`);
+  }
+  s += S("text", { x: L - 8, y: yr + 40, "text-anchor": "end", "font-size": 11, fill: "#6b6b63" }, "Kênh dùng ở Bước 2");
+  for (let h = 0; h < 16; h++) s += S("text", { x: x(h) + cw / 2, y: yr + 40, "text-anchor": "middle", "font-size": 11, fill: COLOR[n], "font-weight": 700 }, R.scen[n].servers[h]);
+  svg.innerHTML = s;
+  const sumReq = req.reduce((a, b) => a + b, 0);
+  document.getElementById("planNote").innerHTML = pl.error ? "" :
+    `${LABEL[n]}: cần ${sumReq} kênh-giờ → lịch tối ưu ${pl.paid} giờ trả lương (${pl.n_ft} ca 8 tiếng + ${pl.n_pt} ca 4 tiếng), chi phí ${money(R.scen[n].cost)}/ngày. Phần dư so với c* là do ca có độ dài cố định. Giờ có người nghỉ 30 phút tính 0,5 kênh, nên số kênh dùng ở Bước 2 được làm tròn xuống.`;
+}
+
+function renderSim() {
+  const W = 860, Hh = 260, p = R.params;
+  const svg = document.getElementById("simChart"), tb = document.getElementById("simTable");
+  if (!SIM) {
+    svg.innerHTML = S("text", { x: W / 2, y: Hh / 2, "text-anchor": "middle", fill: "#6b6b63", "font-size": 13 }, "Chưa có kết quả mô phỏng cho bộ tham số này.");
+    tb.innerHTML = ""; return;
+  }
+  const vals = NAMES.flatMap(n => SIM.scen[n].by_hour.map(b => b ? b.P_gt : 0));
+  const ymax = Math.max(p.target_tail * 1.6, Math.max(...vals) * 1.15, 0.02);
+  const f = frame(W, Hh, ymax, ticks(ymax, 4), t => pct(t, 0));
+  let s = peakBand(f) + f.s;
+  const yT = f.y(p.target_tail);
+  s += S("line", { x1: PAD.l, x2: W - PAD.r, y1: yT, y2: yT, stroke: "#c8392f", "stroke-dasharray": "5 4" });
+  s += S("text", { x: PAD.l + 4, y: yT - 4, "font-size": 10.5, fill: "#c8392f" }, `ngưỡng ${pct(p.target_tail, 0)}`);
+  for (const n of NAMES) {
+    const pts = SIM.scen[n].by_hour.map((b, h) => [f.x(h) + f.cw / 2, f.y(b ? b.P_gt : 0)]);
+    s += S("polyline", { points: pts.map(q => q.join(",")).join(" "), fill: "none", stroke: COLOR[n], "stroke-width": 2.2 });
+    s += pts.map(([cx, cy]) => S("circle", { cx, cy, r: 3, fill: COLOR[n] })).join("");
+  }
+  s += S("text", { x: PAD.l, y: 11, "font-size": 11, fill: "#6b6b63" }, `Tỷ lệ xe chờ quá ${nf(p.target_t, 0)} phút theo giờ · mô phỏng`);
+  svg.innerHTML = s;
+  const row = (lab, lim, limTxt, fn, fmt) => `<tr><td>${lab}</td><td>${limTxt}</td>${NAMES.map(n => {
+    const v = fn(SIM.scen[n]), cls = lim == null ? "" : v <= lim + 1e-12 ? "ok" : "no";
+    return `<td class="${cls}">${fmt(v)}</td>`;
+  }).join("")}</tr>`;
+  tb.innerHTML = `<tr><th>Chỉ số (mô phỏng)</th><th>Ngưỡng</th>${NAMES.map(n => `<th style="color:${COLOR[n]}">${LABEL[n]}</th>`).join("")}</tr>` +
+    `<tr><td>Giờ trả lương mỗi ngày</td><td>–</td>${NAMES.map(n => `<td>${R.scen[n].paid ?? "–"}</td>`).join("")}</tr>` +
+    `<tr><td>Chi phí nhân lực và công nghệ / ngày</td><td>–</td>${NAMES.map(n => `<td>${money(R.scen[n].cost)}</td>`).join("")}</tr>` +
+    row("Thời gian chờ trung bình, cả ngày (phút)", p.target_wq, `≤ ${nf(p.target_wq, 1)}`, s => s.Wq, v => nf(v, 2)) +
+    row(`Xe chờ quá ${nf(p.target_t, 0)} phút, giờ 17–19`, p.target_tail, `≤ ${pct(p.target_tail, 0)}`, s => s.peak_P, v => pct(v, 1)) +
+    row("Khách bỏ đi, giờ 17–19", 0.01, "≤ 1%", s => s.peak_balk, v => pct(v, 1)) +
+    row("Xe phải chờ (dù ngắn), cả ngày", null, "–", s => s.P_wait, v => pct(v, 1)) +
+    row("Mức bận của nhân viên", null, "–", s => s.util, v => pct(v, 1));
+}
+
+// ------------------------------------------------------------ interactions
+function bindStatic() {
+  makeDrag("shareChart", (h, y, first) => {
+    const f = document.getElementById("shareChart")._f;
+    if (first) shareYmax = f.ymax;
+    let v = f.ymax * (1 - (y - PAD.t) / f.plotH);
+    v = Math.round(Math.min(0.3, Math.max(0.005, v)) * 1000) / 1000;
+    if (v !== P.hourly_share[h]) { P.hourly_share = P.hourly_share.slice(); P.hourly_share[h] = v; renderShare(); changed(); }
+  });
+  document.getElementById("shareChart").addEventListener("pointerup", () => { shareYmax = null; if (R) renderShare(); });
+  makeDrag("staffChart", (h, y, first) => {
+    const f = document.getElementById("staffChart")._f, cmax = P.c_max;
+    if (first) { if (selHour !== h) { selHour = h; renderStaff(); renderTabs(); renderSteps(); } return; }
+    let v = Math.round(f.ymax * (1 - (y - PAD.t) / f.plotH));
+    v = Math.min(cmax, Math.max(1, v));
+    if (v !== P.servers_a0[h]) { P.servers_a0 = P.servers_a0.slice(); P.servers_a0[h] = v; changed(); }
+  });
+  document.getElementById("tabs").onclick = e => { const b = e.target.closest("button"); if (b) { selScen = b.dataset.n; renderTabs(); renderSteps(); } };
+  document.getElementById("planTabs").onclick = e => { const b = e.target.closest("button"); if (b) { planScen = b.dataset.n; renderTabs(); renderPlan(); } };
+  document.getElementById("normShare").onclick = () => { const s = P.hourly_share.reduce((a, b) => a + b, 0); P.hourly_share = P.hourly_share.map(v => Math.round(v / s * 1e4) / 1e4); changed(); };
+  document.getElementById("flatShare").onclick = () => { P.hourly_share = Array(16).fill(0.0625); changed(); };
+  document.getElementById("resetShare").onclick = () => { P.hourly_share = DEF.hourly_share.slice(); changed(); };
+  document.getElementById("a0six").onclick = () => { P.servers_a0 = Array(16).fill(6); changed(); };
+  document.getElementById("a0copy").onclick = () => { P.servers_a0 = R.scen.A1.servers.slice(); changed(); };
+  document.getElementById("runSim").onclick = runSim;
+}
+
+(async function init() {
+  DEF = await (await fetch("/api/defaults")).json();
+  P = structuredClone(DEF);
+  buildControls(); syncControls(); bindStatic();
+  await recalc(); runSim();
+})();
+</script>
+</body>
+</html>
