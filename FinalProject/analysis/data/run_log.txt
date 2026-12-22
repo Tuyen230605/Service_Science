@@ -52,7 +52,7 @@ NHAN DU LIEU: Du lieu mo phong, quy mo hieu chinh tu so lieu cong bo
     A2 (E[S] TO-BE)  c* = [3, 5, 6, 5, 4, 4, 4, 4, 4, 4, 5, 6, 6, 5, 4, 3]  -> 72 gio-nhan vien/ngay
     Chi phi nhan luc/ngay: A0 5,568,000 | A1 5,104,000 | A2 4,176,000 (+ cong nghe 250,000)
 
-[5] So sanh ba phuong an (mo phong 20 ngay, CV = 0,8)
+[5] So sanh ba phuong an (mo phong 20 ngay, CV = 0.8)
     A0 – AS-IS           Wq=0.641 p90=2.368 P>5=1.68% bo=0.49% oto=0.588 xemay=0.642 rho=67.9% gio=96 | 17-19h: Wq=1.817 P>5=6.18% bo=2.26%
     A1 – Lịch theo giờ   Wq=0.453 p90=1.509 P>5=0.33% bo=0.04% oto=0.423 xemay=0.454 rho=74.4% gio=88 | 17-19h: Wq=0.558 P>5=0.50% bo=0.17%
     A2 – Số hóa + lịch   Wq=0.433 p90=1.394 P>5=0.48% bo=0.02% oto=0.407 xemay=0.433 rho=72.8% gio=72 | 17-19h: Wq=0.364 P>5=0.08% bo=0.07%

@@ -25,6 +25,7 @@ Chạy **từ thư mục gốc repo**, vì mã import theo dạng gói `FinalPro
 | 1 | `.venv/bin/python -m unittest FinalProject.analysis.test_simulate -v` | ~1 giây | Ba kiểm tra hồi quy cho việc đổi số kênh đúng ranh giới giờ |
 | 2 | `.venv/bin/python -m FinalProject.analysis.run_analysis` | ~1 phút | Phân tích chính, Mục 5–6 |
 | 3 | `.venv/bin/python -m FinalProject.analysis.r3_analysis` | ~40 giây | Ghép ca và đánh giá A0/A1/A2, Mục 7–9 |
+| 4 | `.venv/bin/python -m FinalProject.analysis.review_checks` | ~1 phút | Lặp lại 30 lần, tách hai nguyên nhân, A2 khi chỉ xe đã chờ mới trả trước (Bảng `r3_replications.tex`, Mục 8.1) |
 
 Chạy bước 3 sau bước 2, vì `r3_analysis.py` dùng lại tham số và hàm mô phỏng của `run_analysis.py`.
 
@@ -45,6 +46,7 @@ Sau khi chạy, biên dịch lại báo cáo để số mới vào PDF (xem [../
 | `r3_analysis.py` | Ghép lịch ca bằng quy hoạch nguyên (MILP), so sánh ba phương án, độ nhạy và sự cố |
 | `gmaps.py` | Đọc chiều cao cột từ ảnh chụp Google Maps |
 | `extension_analysis.py` | Phần mở rộng, không dùng trong báo cáo |
+| `review_checks.py` | Kiểm tra bổ sung sau rà soát: lặp lại 30 lần, tách nguyên nhân, A2 chỉ cho xe đã chờ |
 | `test_simulate.py` | Kiểm tra hồi quy cho `simulate.py` |
 
 ## Mỗi lệnh làm gì và ghi ra đâu

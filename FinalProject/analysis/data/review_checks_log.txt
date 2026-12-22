@@ -1,0 +1,9 @@
+[1-3] 30 lan lap x 20 ngay; trung binh +- nua khoang tin cay 95%
+    A0     Wq 0.54+-0.01 peak_P 3.54+-0.32 peak_balk 1.30+-0.14 peak_p90 3.90+-0.08 util 67.50+-0.14 | P>5 17-19 min-max 1.35-5.10 | bo di min-max 0.64-2.22 | so lan P>5 vuot 5%: 1/30 | so lan bo di vuot 1%: 25/30
+    A0p    Wq 0.11+-0.00 peak_P 0.04+-0.03 peak_balk 0.03+-0.02 peak_p90 1.05+-0.04 util 54.17+-0.11 | P>5 17-19 min-max 0.00-0.30 | bo di min-max 0.00-0.23 | so lan P>5 vuot 5%: 0/30 | so lan bo di vuot 1%: 0/30
+    A1     Wq 0.39+-0.01 peak_P 0.16+-0.08 peak_balk 0.07+-0.03 peak_p90 1.55+-0.07 util 71.41+-0.15 | P>5 17-19 min-max 0.00-0.82 | bo di min-max 0.00-0.37 | so lan P>5 vuot 5%: 0/30 | so lan bo di vuot 1%: 0/30
+    A2     Wq 0.34+-0.01 peak_P 0.05+-0.03 peak_balk 0.03+-0.02 peak_p90 1.05+-0.04 util 68.41+-0.14 | P>5 17-19 min-max 0.00-0.32 | bo di min-max 0.00-0.23 | so lan P>5 vuot 5%: 0/30 | so lan bo di vuot 1%: 0/30
+    A2w    Wq 0.61+-0.01 peak_P 0.08+-0.04 peak_balk 0.06+-0.03 peak_p90 1.72+-0.05 util 79.16+-0.14 | P>5 17-19 min-max 0.00-0.38 | bo di min-max 0.00-0.24 | so lan P>5 vuot 5%: 0/30 | so lan bo di vuot 1%: 0/30 | ty le xe tra truoc 37.7%
+    A2w50  Wq 0.93+-0.02 peak_P 0.68+-0.13 peak_balk 0.31+-0.06 peak_p90 2.60+-0.09 util 81.55+-0.15 | P>5 17-19 min-max 0.02-1.37 | bo di min-max 0.02-0.82 | so lan P>5 vuot 5%: 0/30 | so lan bo di vuot 1%: 0/30 | ty le xe tra truoc 22.9%
+
+Da ghi /Users/tuananhpham/tuananhpham/myStudy/year2627/scienceService/Service_Science/FinalProject/tables/r3_replications.tex

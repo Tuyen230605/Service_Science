@@ -8,15 +8,8 @@
 \label{r1:scope}
 \subsection{Bối cảnh và vấn đề}
 \noindent
-Bán lẻ xăng ở nội thành Hà Nội có đặc điểm là nhiều lượt khách nhưng mỗi lượt mua ít. Thành phố có 453 cửa hàng xăng dầu~\cite{sct2026} và khoảng 5,6 triệu xe máy chạy xăng~\cite{vnex2025}, trong khi bình xăng xe máy phổ biến chỉ chứa dưới 5 lít~\cite{tank}. Mỗi lượt chỉ bơm vài lít, nên nhiều khả năng một phần đáng kể thời gian xe đứng ở trụ dành cho việc mời xe, trả tiền và lấy hóa đơn. Từ 1/6/2025, theo Nghị định 70/2025/NĐ-CP, hệ thống cửa hàng của Petrolimex xuất hóa đơn điện tử theo từng lần bán~\cite{nd70}; nhóm giả định cửa hàng trong bài cũng làm như vậy, nên mỗi lượt có thêm một bước ở trụ.
-% 
-Khó khăn của cửa hàng là lượng xe đến không đều, trong khi lãi trên mỗi lít lại thấp. Theo Google Maps của hai cửa hàng ở Hà Nội, xe dồn mạnh nhất vào chiều tối (Phụ lục~\ref{r2:gmaps}). Khoản chiết khấu cửa hàng được hưởng trên mỗi lít có lúc thấp hơn nhiều so với mức cần để bù chi phí~\cite{chietkhau}, nên khó tăng người cho mọi giờ.
-
-Từ đó, vấn đề chính là \textbf{cửa hàng dùng một lịch nhân viên cố định cho lượng khách thay đổi theo giờ}. Vào giờ cao điểm, số nhân viên không theo kịp lượng xe, trong khi mỗi xe lại đứng ở trụ khá lâu để trả tiền và lấy hóa đơn. Khách vì thế phải chờ lâu, có người bỏ đi; còn giờ vắng khách thì thừa người. Bài toán đặt ra là bố trí số nhân viên theo từng giờ để giảm thời gian chờ và số khách bỏ đi mà không tăng chi phí nhân lực.
-%
-Nếu giải quyết được, khách chờ ít hơn và ít phải bỏ đi, cửa hàng giữ được lượt bán mà không phải thêm người cho mọi giờ, còn nhân viên được chia việc đều hơn giữa giờ đông và giờ vắng.
-% 
-Bảng~\ref{r1:problem} tóm tắt vấn đề theo người bị ảnh hưởng, nơi xảy ra, thời điểm, mức độ và hệ quả.
+\highlight{Bán xăng ở nội thành Hà Nội có nhiều lượt khách nhưng mỗi lượt mua ít. Thành phố có 453 cửa hàng xăng dầu~\cite{sct2026} và khoảng 5.6 triệu xe máy chạy xăng~\cite{vnex2025}, trong khi bình xăng xe máy phổ biến chứa dưới 5 lít~\cite{tank}. Vì mỗi lượt chỉ bơm vài lít, một phần đáng kể thời gian ở trụ nhiều khả năng dành cho việc mời xe, trả tiền và lấy hóa đơn. Từ 1/6/2025, Petrolimex xuất hóa đơn điện tử cho từng lần bán theo Nghị định 70/2025/NĐ-CP~\cite{nd70}; nhóm giả định cửa hàng trong bài cũng vậy.}
+\highlight{Khó khăn là lượng xe đến không đều, trong khi lãi trên mỗi lít lại thấp. Theo Google Maps của hai cửa hàng ở Hà Nội, xe dồn nhiều nhất vào chiều tối (Phụ lục~\ref{r2:gmaps}). Chiết khấu cửa hàng được hưởng có lúc thấp hơn nhiều so với mức cần để bù chi phí~\cite{chietkhau}, nên khó thêm người cho mọi giờ.}
 
 \begin{table}[!htbp]\centering\small
 \caption{Vấn đề dịch vụ của cửa hàng xăng nội thành}\label{r1:problem}
@@ -26,31 +19,34 @@ Bảng~\ref{r1:problem} tóm tắt vấn đề theo người bị ảnh hưởng
 \midrule
 Người được phục vụ & Khách đổ xăng tại cửa hàng, chủ yếu đi xe máy, một phần nhỏ đi ô tô \\
 \rowcolor{lightgray}
-Nơi xảy ra & Hàng chờ trước 8 trụ bơm (giả định), từ lúc xe vào hàng đến lúc được mời vào trụ \\
-Thời điểm & Dồn vào 17:00--22:00 ở hai trạm trên Google Maps (Phụ lục~\ref{r2:gmaps}); đỉnh sáng 08--09 của mô hình chỉ là giả định; khung 09:00--17:00 dư công suất (mô phỏng) \\
+Nơi xảy ra & Hàng chờ trước 8 trụ bơm, từ lúc xe vào hàng đến lúc được mời vào trụ \\
+Thời điểm & Cao điểm vào 17:00--22:00 ở hai trạm trên Google Maps; đỉnh sáng 08--09 của mô hình chỉ là giả định; khung 09:00--17:00 dư công suất (mô phỏng) \\
 \rowcolor{lightgray}
 Biểu hiện & Hàng có thể kéo dài; khách khó đoán thời gian chờ; một phần khách có thể bỏ đi \\
-Mức độ (mô phỏng) & Cả ngày mỗi xe chỉ chờ trung bình 0,64 phút, nhưng khung 17--19 giờ có 6,2\% xe chờ quá 5 phút và 2,3\% xe bỏ đi; giờ 18--19 các vòi gần như bận kín (Mục~\ref{r2:diagnosis}) \\
+Mức độ (mô phỏng) & \highlight{Cả ngày mỗi xe chỉ chờ trung bình khoảng 0.5 phút, nhưng khung 17--19 giờ có 3.5\% xe chờ quá 5 phút và 1.3\% xe bỏ đi (trung bình 30 lần chạy), vượt ngưỡng bỏ đi 1\%; giờ 18--19 các vòi gần như bận kín (Mục~\ref{r2:diagnosis})} \\
 \rowcolor{lightgray}
 Hệ quả & Khách mất thêm thời gian; cửa hàng có thể mất lượt bán; nhân viên dễ quá tải \\
-Nguyên nhân giả định & (1) số nhân viên cố định trong khi lượng xe đến dao động theo giờ; (2) mỗi xe đứng ở trụ lâu do thanh toán và hóa đơn \\
+Nguyên nhân giả định & (1) số nhân viên cố định trong khi lượng xe đến dao động theo giờ; (2) mỗi xe \highlight{dừng thêm} ở trụ \highlight{để} thanh toán và \highlight{lấy} hóa đơn \\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+Dựa theo giả định trên Bảng~\ref{r1:problem}, \highlight{vấn đề chính là \textbf{cửa hàng dùng một lịch nhân viên cố định cho lượng khách thay đổi theo giờ}. Giờ cao điểm thì thiếu người, trong khi mỗi xe còn phải dừng thêm ở trụ để trả tiền và lấy hóa đơn. Khách vì thế chờ lâu, có người bỏ đi; giờ vắng thì thừa người. Bài toán là bố trí số nhân viên theo từng giờ để giảm thời gian chờ và số khách bỏ đi mà không tăng chi phí nhân lực. Nếu làm được, khách chờ ít hơn, cửa hàng giữ được lượt bán và nhân viên được chia việc đều hơn. }
+
 
 
 
 \subsection{Câu hỏi phân tích và tiêu chí đánh giá}
 \noindent
-Từ vấn đề trên, câu hỏi chính của báo cáo là: nếu cửa hàng thay đổi số nhân viên theo từng giờ thay vì giữ cố định, tỷ lệ xe chờ quá 5 phút và tỷ lệ khách bỏ đi trong giờ cao điểm, nhất là khung 17:00--19:00, có giảm xuống mức chấp nhận được không? Nếu chưa đủ, có cần cải tiến thêm khâu thanh toán không? Để trả lời, nhóm so sánh ba phương án trên cùng một lượng xe đến được mô phỏng: A0 giữ nguyên cách làm hiện tại; A1 thay đổi số nhân viên theo từng giờ; A2 làm như A1 và cho khách trả tiền trước bằng QR hoặc ứng dụng để xe đứng ở trụ ngắn hơn. Quy trình hiện tại gọi là AS-IS, quy trình sau cải tiến gọi là TO-BE.
+\highlight{Câu hỏi chính là: nếu đổi số nhân viên theo từng giờ thay vì giữ cố định, tỷ lệ xe chờ quá 5 phút và tỷ lệ khách bỏ đi trong khung 17:00--19:00 có xuống mức chấp nhận được không? Nếu chưa đủ, có cần cải tiến thêm khâu thanh toán không? Nhóm so sánh ba phương án trên cùng một dòng xe mô phỏng: A0 giữ cách làm hiện tại; A1 đổi số nhân viên theo giờ; A2 làm như A1 và cho khách trả tiền trước qua ứng dụng để xe đứng ở trụ ngắn hơn. Quy trình hiện tại gọi là AS-IS, quy trình sau cải tiến gọi là TO-BE.}
 
-\highlight{Với A2, nhóm giả định khách có thể tạo đơn trước trên ứng dụng, nhưng chỉ trả tiền sau khi đã vào hàng chờ tại cửa hàng. Khách thấy từ 20 xe chờ trở lên thì bỏ đi như AS-IS và đơn chưa trả tự hủy, nên không có trường hợp đã trả tiền mà không đến hay bỏ về. Khách trả xong trong lúc chờ; tới trụ, nhân viên chỉ quét mã rồi bơm, nên thời gian ở trụ không còn pha thanh toán. Nếu bình đã đầy mà chưa bơm hết số tiền đã trả thì phần chênh được hoàn về ứng dụng. Nếu tới trụ mà ngân hàng chưa báo có thì nhân viên thu tại trụ như AS-IS; khoản tiền đã bị trừ mà không có báo có được hoàn khi đối soát cuối ngày. Trả trước không làm thay đổi lượng xe đến, và mô hình không xét khách rời hàng sau khi đã trả. Nếu khách chưa kịp trả, chẳng hạn khi không phải chờ, thì vẫn trả tại trụ và thời gian ở trụ giảm ít hơn; trường hợp này được kiểm tra ở Mục~\ref{r3:limits}.}
+\highlight{Với A2, khách tạo đơn trước trên ứng dụng nhưng chỉ trả tiền khi đã vào hàng chờ. Khách thấy từ 20 xe chờ trở lên thì vẫn bỏ đi, và đơn chưa trả tự hủy. Khách trả trong lúc chờ, nên tới trụ nhân viên chỉ quét mã rồi bơm. Khách chưa kịp trả thì trả tại trụ như cũ (Mục~\ref{r3:compare}). Cách hoàn tiền khi đầy bình sớm nêu ở Mục~\ref{r3:process}.}
 
-Nhóm dùng ba ngưỡng để xác định mức chấp nhận được: thời gian chờ trung bình không quá 2 phút, tỷ lệ chờ quá 5 phút không quá 5\% và tỷ lệ bỏ đi không quá 1\%. Đây là ngưỡng do nhóm đặt, nên cần thống nhất lại với cửa hàng nếu áp dụng thật. Mỗi phương án được đánh giá trên cả ngày và riêng khung 17:00--19:00, nơi vấn đề rõ nhất, kèm theo giờ công và chi phí. Phương án được chọn là phương án đạt các ngưỡng với chi phí hợp lý và xếp được thành lịch ca thực tế.
+\highlight{Nhóm đặt ba ngưỡng: thời gian chờ trung bình không quá 2 phút, tỷ lệ chờ quá 5 phút không quá 5\% và tỷ lệ bỏ đi không quá 1\%. Các ngưỡng này cần thống nhất lại với cửa hàng nếu áp dụng thật. Mỗi phương án được đánh giá trên cả ngày và riêng khung 17:00--19:00, kèm giờ trả lương và chi phí. Phương án được chọn phải đạt các ngưỡng, có chi phí hợp lý, dựa trên ít giả định chưa đo nhất và xếp được thành lịch ca thực tế.}
 
 \subsection{Phạm vi và ranh giới}
 \noindent
-Nhóm xét một cửa hàng giả định, vì số liệu thời gian chờ của một cửa hàng cụ thể hiện còn khó tiếp cận. Quy mô cửa hàng được ước tính từ các số liệu công bố ở trên, còn mọi kết quả về thời gian chờ đều là kết quả mô phỏng (Mục~\ref{r2:method}). Phân tích chỉ xoay quanh hàng chờ và cách bố trí nhân viên; các vấn đề như chọn vị trí cửa hàng hay chiến lược dài hạn nằm ngoài phạm vi.
+\highlight{Nhóm xét một cửa hàng giả định, vì khó có số liệu thời gian chờ của một cửa hàng cụ thể. Quy mô cửa hàng được ước tính từ số liệu công bố, còn mọi kết quả về thời gian chờ là kết quả mô phỏng (Mục~\ref{r2:method}). Bài chỉ xét hàng chờ và cách bố trí nhân viên, không xét chọn vị trí hay chiến lược dài hạn.}
 
 \begin{table}[htbp]\centering\small
 \caption{Phạm vi dịch vụ và phạm vi mô hình định lượng}\label{r1:boundary}
@@ -58,47 +54,33 @@ Nhóm xét một cửa hàng giả định, vì số liệu thời gian chờ c�
 \toprule
 \textbf{Thành phần} & \textbf{Mô tả} \\
 \midrule
-Khách hàng & Xe máy (97,3\% lượt) và ô tô (2,7\% lượt); tỷ lệ ước tính (Mục~\ref{r2:method}). \\
-Tác nhân bên trong & Nhân viên bơm, cửa hàng trưởng; 8 vòi bơm, cột bơm, máy tính tiền. \\
-Tác nhân bên ngoài & Doanh nghiệp đầu mối (đơn vị cấp xăng), ngân hàng/ví điện tử, cơ quan thuế; chỉ xét phần trao đổi với cửa hàng. \\
-Điểm bắt đầu & Xe vào cửa hàng và nhìn thấy hàng chờ tại các trụ bơm. \\
-Điểm kết thúc & Xe được bơm đủ, thanh toán xong, có hóa đơn điện tử và rời trụ. \\
-Phép đo & Ba mốc thời gian của mỗi xe: vào hàng (hoặc bỏ đi), bắt đầu được phục vụ, rời trụ; từ đó tính thời gian chờ và thời gian phục vụ (Mục~\ref{r1:system}). \\
-Ngoài mô hình & Chất lượng xăng, tồn kho, an toàn phòng cháy, dịch vụ phụ (rửa xe, cửa hàng tiện lợi). \\
+Khách hàng & Xe máy (97.3\% lượt) và ô tô (2.7\% lượt); tỷ lệ ước tính (Mục~\ref{r2:method}) \\
+Tác nhân bên trong & Nhân viên bơm, cửa hàng trưởng; 8 vòi bơm, cột bơm, máy tính tiền \\
+Tác nhân bên ngoài & Doanh nghiệp đầu mối (đơn vị cấp xăng), ngân hàng/ví điện tử, cơ quan thuế; chỉ xét phần trao đổi với cửa hàng \\
+Điểm bắt đầu & Xe vào cửa hàng và nhìn thấy hàng chờ tại các trụ bơm \\
+Điểm kết thúc & Xe được bơm đủ, thanh toán xong, có hóa đơn điện tử và rời trụ\\
+Phép đo & Ba mốc thời gian của mỗi xe: vào hàng (hoặc bỏ đi), bắt đầu được phục vụ, rời trụ; từ đó tính thời gian chờ và thời gian phục vụ (Mục~\ref{r1:system})\\
+Ngoài mô hình & Chất lượng xăng, tồn kho, an toàn phòng cháy, dịch vụ phụ khác \\
 \bottomrule
 \end{tabularx}
 \end{table}
-Ranh giới được xác định theo hai lớp (Bảng~\ref{r1:boundary}). Lớp ngoài là ranh giới dịch vụ, gồm các bên và hoạt động của cửa hàng từ lúc xe vào đến lúc rời trụ; đầu mối, ngân hàng và cơ quan thuế chỉ được xét ở phần trao đổi với cửa hàng. Lớp trong là ranh giới phép đo, tức phần mô hình thực sự tính: ba mốc thời gian của mỗi xe trong khung 06:00--22:00, với tối đa 8 vòi có nhân viên. Những yếu tố như kẹt xe trên đường, giờ đêm vắng khách, chất lượng xăng hay tồn kho ít liên quan đến bố trí nhân viên nên không đưa vào mô hình. Riêng tình huống hết hàng có thể làm hàng dài ra mà không do thiếu người, nên được tách riêng khi diễn giải kết quả.
+\highlight{Ranh giới có hai lớp (Bảng~\ref{r1:boundary}). Lớp ngoài là ranh giới dịch vụ, gồm các hoạt động từ lúc xe vào đến lúc rời trụ; đầu mối, ngân hàng và cơ quan thuế chỉ được xét ở phần trao đổi với cửa hàng. Lớp trong là phần mô hình thực sự tính: ba mốc thời gian của mỗi xe trong khung 06:00--22:00, với tối đa 8 vòi có nhân viên. Kẹt xe, giờ đêm, chất lượng xăng hay tồn kho ít liên quan đến bố trí nhân viên nên không đưa vào. Hết hàng cũng làm hàng dài ra mà không do thiếu người, nên khi đo thật cần loại các giờ đó ra.}
 
 
 \subsection{Môi trường bên ngoài}
 \label{r1:env}
 \noindent
-Nhóm dùng SWOT (Bảng~\ref{r1:swot}) và PESTEL (Bảng~\ref{r1:pestel}) để xem các yếu tố bên trong và bên ngoài tác động tới cửa hàng.
-Hai bảng cho thấy lượng xe về lâu dài chưa chắc chắn: có thể giảm khi hạn chế xe máy xăng mở rộng, cũng có thể tăng nếu cửa hàng lân cận ngừng bán. 
+\highlight{Bảng PESTEL (Bảng~\ref{r1:pestel}) cho thấy lượng xe về lâu dài chưa chắc chắn. Lượng xe có thể giảm khi hạn chế xe máy xăng mở rộng, cũng có thể tăng nếu cửa hàng lân cận ngừng bán.}
 
 \begin{table}[!htbp]\centering\small
-\caption{SWOT của cửa hàng xăng nội thành}\label{r1:swot}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
-\toprule
-\textbf{Điểm mạnh (S)} & \textbf{Điểm yếu (W)} \\
-Vị trí nội thành, nhiều lượt khách; có số lượt bán theo giờ nếu áp dụng hóa đơn điện tử theo từng lần bán~\cite{nd70} &
-Lịch nhân viên cố định; trả tiền và lấy hóa đơn tại trụ làm xe đứng lâu \\
-\midrule
-\textbf{Cơ hội (O)} & \textbf{Thách thức (T)} \\
-Thanh toán QR, trả trước qua ứng dụng; mạng lưới trạm sạc và đổi pin đang hình thành~\cite{vgx} &
-Lộ trình hạn chế xe máy xăng trong Vành~đai~1~\cite{ct20,lez2026}; chiết khấu thấp~\cite{chietkhau}; nguồn hàng có lúc gián đoạn~\cite{vtc2026} \\
-\bottomrule
-\end{tabularx}
-\vspace{1em}
 \caption{Yếu tố bên ngoài theo PESTEL và ảnh hưởng tới cửa hàng}\label{r1:pestel}
-\begin{tabularx}{\linewidth}{@{}p{24mm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{50mm}@{}}
+\begin{tabularx}{\linewidth}{@{}p{23mm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{51mm}@{}}
 \toprule
 \textbf{Yếu tố} & \textbf{Biểu hiện} & \textbf{Ảnh hưởng} \\
 \midrule
-Chính trị (P) & Chỉ thị 20/CT-TTg đặt lộ trình đến 1/7/2026 không còn xe máy chạy xăng trong Vành đai 1~\cite{ct20} & Lượng xe dài hạn có thể giảm \\
+Chính trị (P) & Chỉ thị 20/CT-TTg đặt lộ trình đến 1/7/2026 không còn xe máy chạy xăng trong Vành đai 1~\cite{ct20}\highlight{; đến mốc này mới thí điểm, chưa cấm hẳn~\cite{tt2028}} & Lượng xe dài hạn có thể giảm\highlight{, nhất là cửa hàng ở Vành đai 1} \\
 Kinh tế (E) & Giá bán điều chỉnh theo kỳ~\cite{moit2026}; chiết khấu cho cửa hàng có lúc rất thấp~\cite{chietkhau} & Khó tăng chi phí nhân lực \\
-Xã hội (S) & Khoảng 5,6 triệu xe máy chạy xăng~\cite{vnex2025} & Nhu cầu trước mắt vẫn lớn \\
+Xã hội (S) & Khoảng 5.6 triệu xe máy chạy xăng~\cite{vnex2025} & Nhu cầu trước mắt vẫn lớn \\
 Công nghệ (T) & QR, hóa đơn điện tử; trạm sạc và đổi pin~\cite{vgx} & Tạo điều kiện cho trả trước (A2) \\
 Môi trường (E) & Từ 1/7/2026, Hà Nội thí điểm vùng phát thải thấp theo khu vực và khung giờ, chưa cấm đồng loạt~\cite{lez2026,tt2028} & Thay đổi diễn ra từng bước \\
 Pháp lý (L) & NĐ~70/2025 đặt nền cho hóa đơn điện tử theo từng lần bán; Petrolimex áp dụng từ 1/6/2025~\cite{nd70} & Thêm một bước ở trụ, nhưng có dữ liệu theo giờ \\
@@ -106,7 +88,7 @@ Pháp lý (L) & NĐ~70/2025 đặt nền cho hóa đơn điện tử theo từng
 \end{tabularx}
 \end{table}
 
-Ngoài ra còn có cú sốc ngắn hạn, như ngày 7/3/2026 có 17 cửa hàng ở Hà Nội tạm dừng bán hoặc hết hàng~\cite{vtc2026}. Vì vậy, lịch nhân viên cần được lập lại khi lượng xe thay đổi; Mục~\ref{r3:demand} thử lịch đề xuất khi lượng xe đổi từ 80\% đến 140\%. Về dài hạn, nhóm đặt mục tiêu giữ chân khách bằng thời gian chờ ngắn và ổn định với chi phí nhân lực hợp lý, và xếp lịch theo giờ là một bước của mục tiêu đó.
+\highlight{Lượng xe cũng có thể đổi đột ngột, như ngày 7/3/2026 có 17 cửa hàng ở Hà Nội tạm dừng bán hoặc hết hàng~\cite{vtc2026}. Vì vậy lịch nhân viên cần được lập lại khi lượng xe thay đổi; Mục~\ref{r3:demand} thử lịch đề xuất khi lượng xe đổi từ 80\% đến 140\%.}
 
 \section{Mô hình hệ thống dịch vụ}
 \label{r1:system}
@@ -128,10 +110,16 @@ Kết quả & Xe được phục vụ, khách quay lại & $W_q$, tỷ lệ ch�
 \bottomrule
 \end{tabularx}
 \end{table}
+
 Để đưa các thành phần vào mô hình hàng đợi, báo cáo dùng một số biến. Mỗi xe $i$ có ba mốc thời gian: lúc vào hàng chờ $a_i$, lúc bắt đầu được phục vụ $b_i$ và lúc rời trụ $d_i$. Từ đó, thời gian chờ là $W_q=b_i-a_i$ và thời gian phục vụ là $S=d_i-b_i$, với $E[S]$ là thời gian phục vụ trung bình. Trong mỗi giờ $t$, $\lambda_t$ là số xe đến, còn $c_t$ là số vòi có nhân viên đứng, gọi là \emph{kênh phục vụ}. Hệ số tải $\rho$ cho biết các kênh đang bận đến mức nào; khi $\rho$ gần 1, hàng chờ thường dài ra rất nhanh.
 Bảng~\ref{r1:components} cho thấy mỗi thành phần biểu hiện thế nào ở cửa hàng và gắn với biến nào.
 Các thành phần này tác động đến hàng chờ theo một chuỗi khá rõ. Lịch ca quyết định mỗi giờ có bao nhiêu kênh $c_t$, còn máy POS, QR và hóa đơn ảnh hưởng nhiều đến thời gian phục vụ $E[S]$. 
 % Đặt hai yếu tố này cạnh lượng xe đến $\lambda_t$ sẽ cho ra thời gian chờ $W_q$ và tỷ lệ khách bỏ đi.
+
+\section{Bản đồ nguồn lực và cơ chế đồng tạo giá trị}
+\label{r1:resources}
+\noindent
+\highlight{Nhóm dùng logic hướng dịch vụ (S-D logic)~\cite{vargo2004} để đọc bản đồ nguồn lực. Theo cách nhìn này, giá trị hình thành khi nhiều bên cùng góp nguồn lực, gọi là \emph{đồng tạo giá trị}. Trong cửa hàng (Hình~\ref{r1:resource-map}), khách góp tiền, thời gian và một phần thao tác; nhân viên góp giờ công; cửa hàng trưởng xếp lịch ca. Bên ngoài, đầu mối cung cấp xăng và giá bán, ngân hàng lo thanh toán qua điện thoại, cơ quan thuế đặt quy định về hóa đơn.}
 
 \begin{figure}[!hbpt]\centering
 \setlength{\fboxsep}{1pt}%
@@ -187,12 +175,8 @@ Các thành phần này tác động đến hàng chờ theo một chuỗi khá 
 \caption{Bản đồ nguồn lực: ai góp gì vào điểm phục vụ, trong và ngoài ranh giới hệ thống}
 \label{r1:resource-map}
 \end{figure}
-\section{Bản đồ nguồn lực và cơ chế đồng tạo giá trị}
-\label{r1:resources}
-\noindent
-Nhóm dùng logic hướng dịch vụ (S-D logic)~\cite{vargo2004} để đọc bản đồ nguồn lực. Theo cách nhìn này, giá trị không do riêng cửa hàng tạo ra mà hình thành khi nhiều bên cùng góp nguồn lực, gọi là \emph{đồng tạo giá trị}. Hình~\ref{r1:resource-map} thể hiện điều đó. Bên trong ranh giới cửa hàng, khách góp tiền, thời gian và một phần thao tác; nhân viên góp giờ công; cửa hàng trưởng sắp xếp lịch ca. Bên ngoài, doanh nghiệp đầu mối cung cấp xăng và giá bán, ngân hàng lo phần thanh toán qua điện thoại, còn cơ quan thuế đặt ra quy định về hóa đơn.
 
-Giá trị chỉ được tạo ra trọn vẹn khi nguồn lực của các bên khớp nhau trong từng giờ; khi chưa khớp, khách thường là người chịu thiệt vì phải chờ. Ở cửa hàng này có hai chỗ dễ lệch. Thứ nhất, lịch ca có thể không theo kịp lượng xe giờ tan tầm, tức $c_t$ thấp so với $\lambda_t$. Thứ hai, việc trả tiền và xuất hóa đơn có thể kéo dài $E[S]$. Đáng chú ý là cửa hàng đã có sẵn dữ liệu để xử lý chỗ lệch thứ nhất: hóa đơn điện tử theo từng lần bán~\cite{nd70} cho biết số lượt bán theo từng giờ, và A1 dùng chính dữ liệu này để xếp lịch. Bảng~\ref{r1:stakeholders} tóm tắt mỗi bên góp gì, nhận gì và chịu rủi ro gì.
+\highlight{Giá trị chỉ trọn vẹn khi nguồn lực của các bên khớp nhau trong từng giờ; khi lệch, khách là người chịu thiệt vì phải chờ. Ở cửa hàng này có hai chỗ dễ lệch. Thứ nhất, lịch ca có thể không theo kịp lượng xe giờ tan tầm, tức $c_t$ thấp so với $\lambda_t$. Thứ hai, việc trả tiền và xuất hóa đơn kéo dài $E[S]$. Hóa đơn điện tử từng lần bán~\cite{nd70} cho biết số lượt bán theo giờ, nên có thể dùng để xếp lịch cho A1; tuy vậy hóa đơn không ghi xe đã bỏ đi, nên số lượt giờ đông sẽ thấp hơn nhu cầu thật. Bảng~\ref{r1:stakeholders} tóm tắt mỗi bên góp gì, nhận gì và chịu rủi ro gì.}
 \begin{table}[!hbpt]
 \centering
 \footnotesize
@@ -220,7 +204,7 @@ Cơ quan thuế & Quy định hóa đơn điện tử & Giao dịch minh bạch 
 \section{Quy trình hiện tại}
 \label{r1:asis}
 \noindent
-Hình~\ref{r1:bpmn} mô tả quy trình phục vụ hiện tại, từ lúc xe vào cửa hàng đến lúc xe nhận hóa đơn và rời trụ. Sơ đồ tách riêng phần việc của khách, nhân viên bơm, máy POS, ngân hàng và cơ quan thuế. Quy trình này dựa theo cách bán lẻ phổ biến ở nội thành~\cite{nd70}; thứ tự các bước, nhánh lỗi QR và ngưỡng bỏ đi đều là giả định. Ngưỡng 20 xe là cách đơn giản hóa vì mỗi người chịu chờ một mức khác nhau; thử với 10 và 30 xe thì thứ tự các phương án không đổi (Mục~\ref{r3:evaluation}). Các mốc này đo được bằng biểu mẫu ở Bảng~\ref{r2:form} nếu có cửa hàng hợp tác; nhóm chưa đo.
+\highlight{Hình~\ref{r1:bpmn} mô tả quy trình phục vụ hiện tại, từ lúc xe vào cửa hàng đến lúc nhận hóa đơn và rời trụ. Sơ đồ tách riêng phần việc của khách, nhân viên bơm, máy POS, ngân hàng và cơ quan thuế. Quy trình dựa theo cách bán lẻ phổ biến ở nội thành, có thêm bước xuất hóa đơn điện tử từng lần~\cite{nd70}; thứ tự các bước, nhánh lỗi QR và ngưỡng bỏ đi là giả định. Ngưỡng 20 xe là cách đơn giản hóa, vì mỗi người chịu chờ một mức khác nhau; thử với 10 và 30 xe thì thứ tự các phương án không đổi (Mục~\ref{r3:evaluation}). Các mốc thời gian có thể đo bằng biểu mẫu ở Bảng~\ref{r2:form} nếu có cửa hàng hợp tác.}
 
 \begin{figure}[!hbpt]\centering
 \resizebox{\linewidth}{!}{%
@@ -280,7 +264,7 @@ Hình~\ref{r1:bpmn} mô tả quy trình phục vụ hiện tại, từ lúc xe v
 \imsg{mc}{10.0,-1.5}
 \node[blab,above=0.3mm of mc] {được mời vào trụ};
 \node[task,minimum width=26mm] (c3) at (11.9,-1.5) {Vào trụ, báo loại\\xăng và số tiền};
-\node[task] (c4) at (17.4,-1.5) {Thanh toán\\(tiền mặt / QR)};
+\node[task] (c4) at (17.4,-1.5) {Thanh toán (tiền\\mặt / QR; QR lỗi\\thì trả tiền mặt)};
 \node[task] (c5) at (21.4,-1.5) {Nhận hóa đơn,\\rời trụ};
 \node[evend] (ce) at (23.3,-1.5) {};
 \draw[flow] (cs) -- (c1);
@@ -318,10 +302,11 @@ Hình~\ref{r1:bpmn} mô tả quy trình phục vụ hiện tại, từ lúc xe v
 \node[blab,anchor=east] at ($(mb.west)+(-0.05,0)$) {nhận báo có};
 \node[gx] (mg2) at (17.8,-6.9) {$\times$};
 \node[task] (p2) at (19.6,-6.9) {Xuất hóa đơn\\điện tử từng lần};
+\draw[mf] (16.45,-2.0) -- node[mlab,pos=0.06]{trả QR} (16.45,-9.1);
 \draw[flow] (sg) -- node[pos=0.3,right,blab]{QR} (eg);
 \draw[flow] (eg) -- (tm);
 \draw[flow] (eg) -- (mb);
-\draw[flow] (tm) -- node[pos=0.25,right,blab,align=left]{QR lỗi: thu lại\\tiền mặt} (mg1);
+\draw[flow] (tm) -- node[pos=0.25,right,blab,align=left,fill=white,inner sep=1pt]{QR lỗi: thu lại\\tiền mặt} (mg1);
 \draw[flow] (mb.east) -| (mg2.south);
 \draw[flow] (s3) -- (mg2);
 \draw[flow] (mg2) -- (p2);
@@ -347,9 +332,6 @@ Hình~\ref{r1:bpmn} mô tả quy trình phục vụ hiện tại, từ lúc xe v
 % \source{nhóm vẽ bằng TikZ theo ký pháp BPMN (sự kiện, bước công việc, điểm rẽ nhánh, pool/làn, luồng thông điệp); Claude Code hỗ trợ dựng mã hình; nhóm kiểm tra ký pháp và luồng}
 \end{figure}
 
-Theo sơ đồ, một lượt phục vụ diễn ra như sau. Khi xe vào cửa hàng, nếu đã có từ 20 xe đang chờ, tức khoảng 2,5--3 xe mỗi vòi, khách được giả định là bỏ đi; nếu ở lại, khách xếp hàng chờ đến lượt. Khi có trụ rảnh, nhân viên mời xe vào, nghe khách báo loại xăng và số tiền, rồi bơm xăng. Sau đó khách trả tiền mặt hoặc quét QR. Với QR, máy POS phải chờ ngân hàng báo tiền đã vào tài khoản; nếu lỗi hoặc chờ quá lâu, nhân viên chuyển sang thu tiền mặt trong khi xe vẫn đứng ở trụ. Cuối cùng, máy POS xuất hóa đơn điện tử gửi cơ quan thuế, khách nhận hóa đơn và rời trụ.
+\highlight{Theo sơ đồ, một lượt phục vụ diễn ra như sau. Nếu đã có từ 20 xe chờ, tức khoảng 3.3 xe mỗi kênh khi có 6 người, khách được giả định là bỏ đi; nếu không, khách xếp hàng đến lượt. Khi có trụ rảnh, nhân viên mời xe vào, nghe khách báo loại xăng và số tiền, rồi bơm. Sau đó khách trả tiền mặt hoặc quét QR. Với QR, máy POS phải chờ ngân hàng báo có; nếu lỗi hoặc quá lâu, nhân viên thu tiền mặt trong khi xe vẫn đứng ở trụ. Cuối cùng, máy POS xuất hóa đơn điện tử, khách nhận hóa đơn và rời trụ.}
 
-Ba mốc $a_i$, $b_i$, $d_i$ được ghi ngay trên sơ đồ, nên thấy rõ $W_q$ nằm ở bước xếp hàng, còn $S$ gồm mọi bước tại trụ. Từ đó, có thể thấy hàng chờ nhiều khả năng dài ra vì hai lý do.
-Thứ nhất, ở bước xếp hàng, vào giờ đông, số nhân viên có thể không đủ so với lượng xe. Thứ hai, ở thời gian xe đứng ở trụ, khoảng này gồm cả trả tiền và lấy hóa đơn chứ không chỉ có bơm. Các phưong pháp A1 và A2 lần lượt xử lý các vấn đề nêu trên bằng cách đổi số nhân viên theo giờ, và cho phép khách trả tiền trước. 
-% Mục~\ref{r2:diagnosis} sẽ kiểm tra 
-Từ đây, ba giả thuyết sẽ cần được kiểm tra: lịch ca cố định không theo kịp lượng xe thay đổi theo giờ, khách bỏ đi khi hàng dài, và thời gian phục vụ kéo dài do khâu thanh toán.
+\highlight{Ba mốc $a_i$, $b_i$, $d_i$ trên sơ đồ cho thấy $W_q$ nằm ở bước xếp hàng, còn $S$ gồm mọi bước tại trụ. Từ đó có hai lý do khiến hàng chờ dài ra. Thứ nhất, giờ đông có thể thiếu người, nên xe dồn lại ở bước xếp hàng. Thứ hai, thời gian ở trụ gồm cả trả tiền và lấy hóa đơn chứ không chỉ bơm. A1 xử lý lý do thứ nhất bằng cách đổi số nhân viên theo giờ, còn A2 xử lý thêm lý do thứ hai bằng trả tiền trước. Mục~\ref{r2:diagnosis} kiểm tra cả hai lý do bằng mô phỏng.}

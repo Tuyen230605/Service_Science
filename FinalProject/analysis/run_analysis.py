@@ -222,7 +222,7 @@ def per_hour_table(servers, mean_service, lam=None):
 def phase_check(servers=None, days=None, seed=SEED):
     """Kiem tra gia dinh: thoi gian o tru lay mau MOT LAN hay TACH HAI PHA?
 
-    Ket qua chinh cua bao cao lay mau mot lan cho ca thoi gian o tru (CV = 0,8).
+    Ket qua chinh cua bao cao lay mau mot lan cho ca thoi gian o tru (CV = 0.8).
     Neu tach pha bom va pha thanh toan, moi pha lay mau rieng voi cung CV, thi
     tong hai pha it dao dong hon -> kiem tra xem ket luan ve hang doi co doi khong.
     """
@@ -353,8 +353,8 @@ _DEC = re.compile(r"(?<=\d)\.(?=\d)")
 
 
 def vn_decimal(s: str) -> str:
-    """Dau thap phan kieu Viet Nam trong bang LaTeX: 0.64 -> 0{,}64 (CSV/log giu dau cham)."""
-    return _DEC.sub("{,}", s)
+    """Nhom thong nhat: dau cham thap phan (0.64), dau phay hang nghin (1,000); giu nguyen chuoi."""
+    return s
 
 
 def fmt(x, nd=2):
@@ -580,13 +580,13 @@ def chart_validation(plt, val_rows, conv):
     wd = 0.36
     a1.bar(xs - wd / 2, [r["Wq_analytic"] for r in ok], wd, color=C_BLUE, label="Công thức M/M/c")
     a1.bar(xs + wd / 2, [r["Wq_sim"] for r in ok], wd, color=C_ORANGE, label="Mô phỏng")
-    a1.set_xticks(xs, [f"$\\rho$={r['rho']:.2f}".replace(".", ",") for r in ok], fontsize=7.5)
+    a1.set_xticks(xs, [f"$\\rho$={r['rho']:.2f}" for r in ok], fontsize=7.5)
     a1.set_ylabel("$W_q$ (phút)")
     a1.set_title("(a) Theo mức tải", fontsize=9)
     _legend_below(a1, 2)
     hrs = np.arange(1, HOURS + 1)
     for cv, col, mk in zip(conv, (C_ORANGE, C_AQUA), ("o", "s")):
-        rho = f"{cv['rho']:.2f}".replace(".", ",")
+        rho = f"{cv['rho']:.2f}"
         a2.plot(hrs, cv["by_hour"], color=col, marker=mk, markersize=3.5,
                 label=f"Mô phỏng, $\\rho$ = {rho}")
         a2.axhline(cv["Wq_analytic"], color=col, linestyle="--", linewidth=1.1)
@@ -613,7 +613,7 @@ def chart_asis_load(plt, rows_a0):
             ax.annotate(f"{r['P_gt']*100:.0f}%", (x, r["rho"]), textcoords="offset points",
                         xytext=(0, 3), ha="center", fontsize=7.5, color=C_INK)
     ax.set_ylim(0, 1.12)
-    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ",")))
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.1f}"))
     ax.set_ylabel("Hệ số tải $\\rho$")
     ax.set_xlabel("Khung giờ")
     from matplotlib.patches import Patch
@@ -680,9 +680,9 @@ def main():
     write_tex_table(os.path.join(TABLES, "tab_phase.tex"),
                     ["Cách lấy mẫu thời gian ở trụ", "$E[S]$ (phút)", "CV",
                      "$W_q$ cả ngày (phút)", "$W_q$ giờ 17--19 (phút)",
-                     "$P(W_q{>}5)$ giờ 17--19", "Tỷ lệ bỏ đi giờ 17--19"],
+                     "$P(W_q{>}5)$ giờ 17--19 (\\%)", "Tỷ lệ bỏ đi giờ 17--19 (\\%)"],
                     [[r["label"], r["mean"], r["cv"], r["Wq"], r["peak_Wq"],
-                      r["peak_P"], r["balk"]] for r in ph], align="l" + "r" * 6)
+                      100 * r["peak_P"], 100 * r["balk"]] for r in ph], align="l" + "r" * 6)
 
     conv = convergence_check()
     say("\n[2b] Kiem tra hoi tu (CV = 1; ngay 16 gio x 200 ngay; mach dai 3000 gio, bo 100 gio dau)")
@@ -732,7 +732,7 @@ def main():
     s_a0, _ = scenario("A0 – AS-IS", SERVERS_ASIS, SERVICE_ASIS)
     s_a1, _ = scenario("A1 – Lịch theo giờ", servers_a1, SERVICE_ASIS)
     s_a2, _ = scenario("A2 – Số hóa + lịch", servers_a2, SERVICE_TOBE)
-    say("\n[5] So sanh ba phuong an (mo phong 20 ngay, CV = 0,8)")
+    say("\n[5] So sanh ba phuong an (mo phong 20 ngay, CV = 0.8)")
     for s in (s_a0, s_a1, s_a2):
         say(f"    {s['name']:<20} Wq={s['Wq_mean']:.3f} p90={s['Wq_p90']:.3f} "
             f"P>5={s['P_wait_gt_target']*100:.2f}% bo={s['balk_rate']*100:.2f}% oto={s['Wq_mean_P1']:.3f} "

@@ -10,10 +10,7 @@
 \subsection{Dữ liệu và giả định}
 \label{r2:data}
 \noindent
-Nhóm chưa có dữ liệu giao dịch của một cửa hàng thật, nên lượt xe đến trong báo cáo là \textbf{dữ liệu mô phỏng}. Tuy vậy, quy mô cửa hàng được ước tính từ số liệu công bố chứ không đặt tùy ý. Hà Nội bán khoảng 110,000~m$^3$ xăng mỗi tháng qua 453 cửa hàng~\cite{sct2026}, tức trung bình khoảng 8,100 lít mỗi cửa hàng mỗi ngày. Chia lượng xăng này theo số lít mỗi lần đổ, một cửa hàng đại diện có khoảng 2,495 lượt xe mỗi ngày.
-Cách tính chi tiết nằm ở Phụ lục~\ref{r2:app-params}. Để kiểm tra cách chia lượt xe theo giờ, nhóm dùng thêm dữ liệu Google Maps của hai cửa hàng tại Hà Nội (Phụ lục~\ref{r2:gmaps}).
-
-Bảng~\ref{r2:assumptions} liệt kê mọi tham số đầu vào và ghi rõ mỗi tham số lấy từ đâu. Nhãn E là ước tính suy ra từ số liệu công bố, nhãn G là giả định của nhóm và cần đo lại. Điều đáng chú ý là chỉ ba tham số có nhãn E, còn chín tham số còn lại đều là G. Nói cách khác, quy mô cửa hàng có căn cứ, nhưng nhịp xe đến theo giờ và tốc độ phục vụ vẫn là giả định. Nhịp xe đến theo giờ đã được đối chiếu với Google Maps, còn tốc độ phục vụ chưa có cách kiểm tra.
+\highlight{Nhóm chưa có dữ liệu giao dịch của cửa hàng thật, nên lượt xe đến trong bài là \textbf{dữ liệu mô phỏng}. Tuy vậy, quy mô cửa hàng được ước tính từ số liệu công bố. Hà Nội bán khoảng 110,000~m$^3$ xăng mỗi tháng qua 453 cửa hàng~\cite{sct2026}, tức khoảng 8,100 lít mỗi cửa hàng mỗi ngày. Chia lượng này theo số lít mỗi lần đổ và tỷ trọng xe máy giả định, một cửa hàng đại diện có khoảng 2,495 lượt xe mỗi ngày (Phụ lục~\ref{r2:app-params}). Nhóm dùng thêm dữ liệu Google Maps của hai cửa hàng để kiểm tra cách chia lượt xe theo giờ (Phụ lục~\ref{r2:gmaps}).}
 
 \begin{table}[!hbpt]
 \centering
@@ -23,72 +20,58 @@ Bảng~\ref{r2:assumptions} liệt kê mọi tham số đầu vào và ghi rõ m
 \toprule
 \textbf{Tham số} & \textbf{Giá trị} & \textbf{Loại} & \textbf{Cách đo lại} \\
 \midrule
-Lượng xăng bán / cửa hàng & 8,094 lít/ngày & E & Sản lượng bán của cửa hàng \\
-Lượt xe / ngày & 2,495 (xe máy 97,3\%) & E & Đếm hóa đơn điện tử \\
-Lượt xe theo giờ $\lambda_t$ & 112--225 xe/giờ & G & Đã đối chiếu Google Maps; giờ trên hóa đơn \\
-$E[S]$ xe máy / ô tô & 1,5 / 4,0 phút & G & Bấm giờ tại trụ \\
-\quad trong đó pha thanh toán & 0,3 / 0,8 phút (20\%) & G & Mốc $e_i$ ở biểu mẫu Bảng~\ref{r2:form} \\
-Độ dao động của $S$ & CV = 0,8 & G & Bấm giờ tại trụ \\
+Lượng xăng bán / cửa hàng & \highlight{8,094} lít/ngày & E & Sản lượng bán của cửa hàng \\
+Lượt xe / ngày & \highlight{2,495} (xe máy 97.3\%) & E & Đếm hóa đơn điện tử \\
+Lượt xe theo giờ $\lambda_t$ & 112--225 xe/giờ & G & \highlight{Lệch với} Google Maps; giờ trên hóa đơn \\
+$E[S]$ xe máy / ô tô & 1.5 / 4.0 phút & G & Bấm giờ tại trụ \\
+\quad trong đó pha thanh toán & 0.3 / 0.8 phút (20\%) & G & Mốc $e_i$ ở biểu mẫu Bảng~\ref{r2:form} \\
+Độ dao động của $S$ & CV = 0.8 & G & Bấm giờ tại trụ \\
 Số vòi / nhân viên & 8 vòi; 6 người mỗi giờ & G & Hỏi cửa hàng \\
 Ngưỡng bỏ đi & 20 xe đang chờ & G & Đếm xe bỏ đi \\
 Mức giảm $E[S]$ khi trả trước & bỏ hẳn pha thanh toán & G & Thử tại cửa hàng \\
-Chi phí nhân viên & 58,000 đồng/giờ & E & Bảng lương thật \\
-Lãi gộp bán lẻ & 1,500 đồng/lít & G & Số liệu cửa hàng \\
-Chi phí số hóa & 250,000 đồng/ngày & G & Báo giá \\
+Chi phí nhân viên & \highlight{58,000} đồng/giờ & E & Bảng lương thật \\
+Lãi gộp bán lẻ & \highlight{1,500} đồng/lít & G & Số liệu cửa hàng \\
+Chi phí số hóa & \highlight{250,000} đồng/ngày & G & Báo giá \\
 Mục tiêu dịch vụ & $E[W_q]\le2$ phút; $P(W_q{>}5)\le5\%$; bỏ đi $\le1\%$ & G & Nhóm đặt \\
 \bottomrule
 \end{tabularx}
 % \source{nhóm tổng hợp; căn cứ và nguồn của từng dòng ở Bảng~\ref{r2:assumptions-detail}, Phụ lục~\ref{r2:app-params}}
 \end{table}
 
-Trong các giả định, thời gian phục vụ trung bình $E[S]$ ảnh hưởng mạnh nhất, vì nó quyết định mỗi nhân viên phục vụ được bao nhiêu xe trong một giờ.
-Nghiên cứu duy nhất nhóm tìm được có số đo là một trạm ven quốc lộ ở
-Indonesia, với 3,89 phút cho một xe máy~\cite{batui}. Trạm này chỉ có 2 làn xe
-máy và khoảng 28 xe mỗi giờ, nên con số trên không dùng được cho cửa hàng nội
-thành. Với 8 vòi và 225 xe trong giờ cao điểm, mỗi xe
-phải được phục vụ dưới 2,13 phút thì hàng chờ mới không dài ra mãi. Nếu mỗi
-xe mất 3,89 phút, cửa hàng cần ít nhất 15 nhân viên bơm cùng lúc, quá xa so
-với quy mô thực tế. Vì vậy nhóm chọn 1,5 phút cho xe máy, 4 phút cho ô tô, và
-coi đây là giá trị cần bấm giờ lại đầu tiên.
-% 
-Một quan sát khác là ô tô chiếm ít lượt nhưng giữ trụ lâu. Ô tô chỉ chiếm
-2,7\% số lượt, nhưng mỗi xe đứng ở trụ lâu gấp 2,7 lần xe máy, nên chiếm
-khoảng 7\% tổng thời gian bơm. Tỷ lệ này nhỏ, nên mô hình cho hai loại xe dùng
-chung một hàng chờ, với thời gian phục vụ bình quân 1,57 phút.
+\highlight{Bảng~\ref{r2:assumptions} ghi mọi tham số đầu vào và nguồn của từng tham số. Nhãn E là ước tính từ số liệu công bố, có thể kèm vài giả định nhỏ (Phụ lục~\ref{r2:app-params}); nhãn G là giả định của nhóm, cần đo lại. Chỉ ba tham số có nhãn E, còn lại là G. Nói cách khác, quy mô cửa hàng có căn cứ, nhưng nhịp xe đến theo giờ và tốc độ phục vụ vẫn là giả định. Nhịp xe đến đã được so với Google Maps và lệch khá rõ (Mục~\ref{r2:diagnosis}); tốc độ phục vụ thì chưa có cách kiểm tra. Trong các giả định, thời gian phục vụ trung bình $E[S]$ ảnh hưởng mạnh nhất, vì nó quyết định mỗi nhân viên phục vụ được bao nhiêu xe một giờ.}
 
-\textbf{Thời gian xe đứng ở trụ được tách thành hai pha để khoanh vùng khâu thanh toán.} Pha bơm gồm mở nắp, đưa vòi, bơm, đóng nắp; pha thanh toán gồm quét mã hoặc đếm tiền, trả lại tiền và xuất hóa đơn điện tử từng lần bán theo Nghị định 70/2025~\cite{nd70}. Nhóm giả định pha thanh toán chiếm 20\% thời gian ở trụ, tức 0,3 phút với xe máy và 0,8 phút với ô tô. Cách tách này làm rõ phương án A2: trả trước qua ứng dụng không làm bơm nhanh hơn, nó chỉ bỏ pha thanh toán ra khỏi thời gian xe chiếm trụ. Vì vậy mức giảm 20\% của A2 không còn là một tỷ lệ đặt riêng mà bằng đúng độ dài pha thanh toán, và kiểm tra được bằng mốc $e_i$ trong biểu mẫu bấm giờ ở Bảng~\ref{r2:form}: $e_i$ là lúc nhân viên ngắt vòi, nên khoảng $e_i$ đến $d_i$ chính là pha này.
+\highlight{Số đo duy nhất nhóm tìm được là 3.89 phút cho một xe máy ở một trạm ven quốc lộ tại Indonesia~\cite{batui}. Trạm này chỉ có 2 làn xe máy và khoảng 28 xe mỗi giờ, nên con số trên không hợp với cửa hàng nội thành. Với 8 vòi và 225 xe giờ cao điểm, mỗi xe phải được phục vụ dưới 2.13 phút thì hàng chờ mới không dài ra mãi; nếu mất 3.89 phút, cửa hàng cần ít nhất 15 người bơm cùng lúc. Vì vậy nhóm chọn 1.5 phút cho xe máy và 4 phút cho ô tô, gần mức cao nhất mà 6 người còn kịp phục vụ giờ đông (dưới 1.6 phút mỗi xe).}
+\highlight{Ô tô chiếm ít lượt nhưng giữ trụ lâu. Ô tô chỉ chiếm 2.7\% số lượt nhưng đứng ở trụ lâu gấp 2.7 lần xe máy, nên chiếm khoảng 7\% tổng thời gian bơm. Tỷ lệ này nhỏ, nên mô hình cho hai loại xe dùng chung một hàng chờ, với thời gian phục vụ bình quân 1.57 phút.}
+
+\highlight{Thời gian ở trụ được tách thành hai pha để thấy rõ khâu thanh toán. Pha bơm gồm mở nắp, đưa vòi, bơm và đóng nắp; pha thanh toán gồm quét mã hoặc đếm tiền, thối tiền và xuất hóa đơn điện tử~\cite{nd70}. Nhóm giả định pha thanh toán chiếm 20\% thời gian ở trụ, tức 0.3 phút với xe máy và 0.8 phút với ô tô. Trả trước không làm bơm nhanh hơn, mà chỉ bỏ pha thanh toán khỏi thời gian ở trụ. Vì vậy mức giảm 20\% của A2 vẫn là giả định, nhưng gắn với một khâu cụ thể và đo được: mốc $e_i$ trong biểu mẫu ở Bảng~\ref{r2:form} là lúc ngắt vòi, nên khoảng từ $e_i$ đến $d_i$ chính là pha thanh toán.}
 
 \subsection{Phương pháp phân tích}
 \noindent
-Nhóm dùng hai công cụ bổ sung cho nhau: công thức hàng đợi M/M/c và mô phỏng. Ba chỉ số chính là thời gian chờ trung bình $W_q$, tỷ lệ xe chờ quá 5 phút $P(W_q{>}5)$ và tỷ lệ xe bỏ đi vì hàng quá dài. Công thức M/M/c cho phép tính nhanh thời gian chờ của từng giờ khi biết $\lambda_t$, $c_t$ và $E[S]$. Công thức này giả định xe đến ngẫu nhiên theo phân phối Poisson, thời gian phục vụ theo phân phối mũ, và hàng chờ đã ở trạng thái ổn định, tức không còn dài thêm hay ngắn đi theo thời gian. 
-% Các công thức được trình bày ở Phụ lục~\ref{r2:app-formula}. 
-Nhóm dùng công thức này (xem Phụ lục~\ref{r2:app-formula}) để tìm những giờ thiếu nhân viên và chọn số kênh sơ bộ.
+\highlight{Nhóm dùng hai công cụ bổ sung cho nhau: công thức hàng đợi M/M/c và mô phỏng. Ba chỉ số chính là thời gian chờ trung bình $W_q$, tỷ lệ xe chờ quá 5 phút $P(W_q{>}5)$ và tỷ lệ xe bỏ đi. Công thức M/M/c tính nhanh thời gian chờ của từng giờ khi biết $\lambda_t$, $c_t$ và $E[S]$ (Phụ lục~\ref{r2:app-formula}). Công thức giả định xe đến ngẫu nhiên và độc lập (phân phối Poisson), thời gian phục vụ theo phân phối mũ, và hàng chờ đã ổn định, tức không còn dài thêm hay ngắn đi. Nhóm dùng công thức này để tìm giờ thiếu người và chọn số kênh sơ bộ.}
 
-Mô phỏng dùng để kiểm tra những điều công thức không mô tả được. Chương trình sinh từng xe đến theo giờ, gán loại xe và thời gian phục vụ, rồi phục vụ theo thứ tự xe đến trước được bơm trước. Khác với công thức, mô phỏng có hai loại xe và cho xe bỏ đi khi đã có 20 xe chờ. Số nhân viên trong mô phỏng cũng được đổi theo từng giờ. Thời gian phục vụ có hệ số biến thiên CV (độ lệch chuẩn chia cho trung bình) bằng 0,8, tức ít dao động hơn phân phối mũ (CV = 1). 
+\highlight{Mô phỏng dùng để kiểm tra những điều công thức không mô tả được. Chương trình sinh từng xe đến theo giờ, gán loại xe và thời gian phục vụ, rồi phục vụ theo thứ tự đến trước bơm trước. Khác với công thức, mô phỏng có hai loại xe, cho xe bỏ đi khi đã có 20 xe chờ, và đổi số nhân viên theo giờ. Độ dao động của thời gian phục vụ đo bằng hệ số biến thiên CV, tức độ lệch chuẩn chia cho trung bình. CV bằng 0.8 cho từng loại xe (gộp hai loại là 0.86), thấp hơn mức 1 của phân phối mũ.}
 % Mỗi phương án được chạy 20 ngày; mã nguồn và nhật ký chạy nằm trong thư mục \texttt{analysis/}~\cite{analysis}.
 
 \section{Kiểm chứng và phân tích hiện trạng}
 \label{r2:diagnosis}
 \subsection{Nhu cầu theo giờ}
 \noindent
-Lượt xe trong ngày lên xuống gấp đôi, còn cửa hàng giữ 6 nhân viên ở mọi giờ.
-Nhóm quan sát thấy được \textbf{có sự chênh lệch về nhu cầu sử dụng nhiên liệu theo thời gian}. Giờ đông nhất là 18--19 giờ với 225 xe, gấp đôi giờ vắng nhất. Ba giờ cao điểm 08--09, 17--18 và 18--19 chiếm 3/16 thời gian mở cửa nhưng nhận 26\% tổng lượt xe (Hình~\ref{r2:arrivals}).
-Để kiểm giả định G, nhóm dùng biểu đồ ``giờ đông khách'' của Google Maps. Kết quả cho thấy rằng \textbf{hai trạm (Mỹ Đình và ATS Mipecorp) có đỉnh chiều, nhưng không có đỉnh sáng.} 
+\highlight{Theo giả định G, lượt xe trong ngày lên xuống gấp đôi, còn cửa hàng giữ 6 nhân viên ở mọi giờ. Giờ đông nhất là 18--19 giờ với 225 xe, gấp đôi giờ vắng nhất. Ba giờ cao điểm 08--09, 17--18 và 18--19 chỉ chiếm 3/16 thời gian mở cửa nhưng nhận 26\% lượt xe (Hình~\ref{r2:arrivals}).}
 
 \begin{figure}[!htbp]\centering
 \includegraphics[width=0.78\linewidth]{figures/r2_gmaps.png}
-\caption{Lượt xe theo giờ: giả định G so với hai trạm đo từ Google Maps, cùng tổng 2,495 lượt/ngày}\label{r2:arrivals}
+\caption{Lượt xe theo giờ: giả định G so với hai trạm đo từ Google Maps, cùng tổng \highlight{2,495} lượt/ngày}\label{r2:arrivals}
 % \source{\texttt{analysis/run\_analysis.py}, \texttt{analysis/gmaps.py}; ảnh Google Maps~\cite{gmaps2026}; số liệu ở Bảng~\ref{r2:gmaps-share}, Phụ lục~\ref{r2:app-tables}}
 \end{figure}
 
-Biểu đồ ``giờ đông khách'' của Google Maps cho biết mỗi giờ một địa điểm đông bằng bao nhiêu phần so với giờ đông nhất tuần của chính nó~\cite{gmapshelp}. Nhóm chụp đủ 7 ngày của trạm Mỹ Đình (Lê Quang Đạo) và trạm ATS Mipecorp (Phạm Hùng), đo chiều cao từng cột rồi quy thành lượt xe theo giờ, giữ nguyên tổng 2,495 lượt mỗi ngày~\cite{gmaps2026}; cách đo và giới hạn ở Phụ lục~\ref{r2:app-plan}. Kết quả xác nhận đỉnh chiều nhưng không có đỉnh sáng: giờ 07--09 chỉ 133--159 xe, thấp hơn giả định 187--212 xe. Đỉnh chiều đến muộn và kéo dài hơn, với trạm Mỹ Đình giữ 214--219 xe từ 18 đến 21 giờ và còn 206 xe lúc 21--22 giờ so với 112 xe của giả định, còn trạm ATS Mipecorp đạt 242 xe lúc 18--19 giờ, tức giờ đông nhất ở hầu hết các ngày của cả hai trạm. Riêng 20--21 giờ tối thứ Tư, trạm Mỹ Đình đông gấp 1,5--1,9 lần các ngày khác, nhóm chưa rõ vì sao. Vì chỉ có hai trạm, phần sau vẫn lấy giả định G làm đường cơ sở và dùng phân bố Google Maps để kiểm lại ở Phụ lục~\ref{r2:gmaps}.
+\highlight{Để kiểm tra giả định G, nhóm dùng biểu đồ ``giờ đông khách'' của Google Maps, cho biết mỗi giờ đông bằng bao nhiêu phần so với giờ đông nhất tuần~\cite{gmapshelp}. Nhóm chụp đủ 7 ngày của hai trạm Mỹ Đình (Lê Quang Đạo) và ATS Mipecorp (Phạm Hùng), đo chiều cao từng cột rồi quy thành lượt xe, giữ nguyên tổng 2,495 lượt mỗi ngày~\cite{gmaps2026} (Phụ lục~\ref{r2:app-plan}). Kết quả là \textbf{hai trạm có đỉnh chiều nhưng không có đỉnh sáng}. Giờ 07--09 chỉ có 133--159 xe, thấp hơn giả định 187--212 xe. Đỉnh chiều đến muộn và kéo dài hơn: trạm Mỹ Đình giữ 214--219 xe từ 18 đến 21 giờ và còn 206 xe lúc 21--22 giờ, so với 112 xe của giả định; trạm ATS Mipecorp đạt 242 xe lúc 18--19 giờ. Riêng 20--21 giờ tối thứ Tư, trạm Mỹ Đình đông gấp 1.5--1.9 lần các ngày khác, có thể vì khách đổ trước kỳ điều chỉnh giá chiều thứ Năm~\cite{moit2026,moit2026b}.}
 
-\subsection{Độ tin cậy của công thức M/M/c}
+\highlight{Nhóm vẫn dùng giả định G cho một cửa hàng minh họa có hai đỉnh đi làm và tan tầm. Vì cửa hàng thật có thể lệch nhiều so với G, các con số ở Mục~\ref{r3:tobe}--\ref{r3:evaluation} chỉ dùng để so các phương án; lịch thật phải lập từ dữ liệu của từng nơi (Phụ lục~\ref{r2:gmaps}, Mục~\ref{r3:conclusion}).}
+
+\subsection{Độ tin cậy của công thức M/M/c \highlight{và cách lấy mẫu}}
 \label{r2:validation-sub}
 \noindent
-Công thức M/M/c và mô phỏng cho cùng kết quả khi tải vừa, nhưng lệch xa khi tải gần đầy. Với $\rho$ từ 0,73 đến 0,84, hai cách tính chênh nhau không quá 7,5\%. Ở $\rho=0{,}98$, công thức cho 12,17 phút còn mô phỏng chỉ 7,61 phút, thấp hơn 37,5\% (Hình~\ref{r2:validation}a). Bộ mô phỏng có 50,144 lượt xe trong 20 ngày và thời gian phục vụ trung bình 1,568 phút, khớp với tham số đã đặt (Bảng~\ref{r2:lambda}).
-% điều đó chỉ cho thấy mã chạy đúng thiết kế, chưa nói gì về thực tế. 
-Để so sánh công bằng, mô phỏng ở đây dùng đúng giả định của công thức: một loại xe, thời gian phục vụ phân phối mũ và không có xe bỏ đi.
+\highlight{Công thức M/M/c và mô phỏng cho kết quả gần nhau khi tải vừa, nhưng lệch xa khi tải gần đầy. Với $\rho$ từ 0.73 đến 0.84, hai cách chênh nhau không quá 7.5\%. Ở $\rho=0.98$, công thức cho 12.17 phút còn mô phỏng chỉ 7.61 phút (Hình~\ref{r2:validation}a). Để so sánh công bằng, mô phỏng ở đây dùng đúng giả định của công thức: một loại xe, thời gian phục vụ phân phối mũ và không có xe bỏ đi. Bộ mô phỏng chính có 50,144 lượt xe trong 20 ngày, với thời gian phục vụ trung bình 1.568 phút, khớp với tham số đã đặt (Bảng~\ref{r2:lambda}).}
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.86\linewidth]{figures/r2_validation.png}
@@ -96,22 +79,21 @@ Công thức M/M/c và mô phỏng cho cùng kết quả khi tải vừa, nhưng
 % \source{\texttt{analysis/run\_analysis.py}; mô phỏng 40 ngày mỗi cấu hình ở (a), 200 ngày ở (b); số liệu ở Bảng~\ref{r2:validation-table}}
 \end{figure}
 
-\textbf{Mô phỏng không sai: công thức giả định hàng chờ đã ổn định, mà một ngày 16 giờ thì không đủ để tới mức đó.} Mỗi ngày mở cửa với sân trống. Ở $\rho=0{,}81$, thời gian chờ đạt mức công thức ngay từ giờ thứ hai. Ở $\rho=0{,}98$, nó tăng từ 2,0 phút ở giờ đầu lên 9,1 phút ở giờ thứ 16 mà vẫn chưa tới (Hình~\ref{r2:validation}b). Chạy liên tục 3,000 giờ thì trung bình ba lần chạy là 12,32 phút, gần đúng 12,17 phút của công thức.
-% 
-Thời điểm ``đỉnh nhu cầu" thật chỉ dài một đến hai giờ, nên hàng chờ còn ít thời gian hơn nữa. Ở tải gần đầy, công thức báo chờ nhiều hơn mô phỏng. Điều đó đồng thời cho thấy rằng, giờ nào công thức bảo đạt hai ngưỡng chờ thì mô phỏng cũng đạt, nên cách chọn số kênh ở Mục~\ref{r3:tobe} không thể thiếu người vì chờ lâu, chỉ có thể thừa một người ở giờ ranh giới. Tỷ lệ bỏ đi không có trong công thức, nên mọi tỷ lệ đều lấy từ mô phỏng.
+\highlight{\textbf{Chênh lệch này không do mô phỏng sai, mà vì công thức giả định hàng chờ đã ổn định, trong khi một ngày 16 giờ chưa đủ để tới mức đó.} Mỗi ngày bắt đầu với sân trống. Ở $\rho=0.81$, thời gian chờ đạt mức của công thức ngay từ giờ thứ hai. Ở $\rho=0.98$, nó tăng từ 2.0 phút ở giờ đầu lên 9.1 phút ở giờ thứ 16 mà vẫn chưa tới (Hình~\ref{r2:validation}b). Chạy liên tục 3,000 giờ thì trung bình ba lần chạy là 12.32 phút, gần đúng với công thức.}
+
+\highlight{Vì vậy, ở tải gần đầy, công thức báo chờ nhiều hơn mô phỏng. Trong giả định G, đỉnh nhu cầu chỉ dài một đến hai giờ, nên khoảng chênh còn lớn hơn; với đỉnh dài bốn giờ như ở trạm Mỹ Đình, khoảng chênh sẽ nhỏ hơn. Hệ quả là giờ nào công thức cho đạt ngưỡng chờ thì mô phỏng cũng đạt, nên cách chọn số kênh ở Mục~\ref{r3:tobe} nhiều khả năng không thiếu người, chỉ có thể thừa một người ở giờ ranh giới. Công thức không tính được tỷ lệ bỏ đi, nên tỷ lệ này luôn lấy từ mô phỏng.}
 
 
 \begin{table}[htbp]\centering\small
 \caption{Kiểm tra giả định dạng phân phối: lấy một mẫu cho cả thời gian ở trụ, hay tách pha bơm và pha thanh toán; cùng lịch 6 người, 20 ngày mô phỏng}\label{r2:phase}
 \resizebox{\linewidth}{!}{\input{tables/tab_phase.tex}}
 \end{table}
-\textbf{Giả định cuối cùng cần kiểm tra là dạng phân phối của thời gian ở trụ, và cách lấy mẫu của nhóm là cách bất lợi hơn.} Kết quả chính lấy một mẫu cho cả thời gian ở trụ với CV = 0,8. Nếu tách hai pha bơm và thanh toán rồi lấy mẫu riêng từng pha, tổng hai pha ít dao động hơn (CV còn 0,72) nên hàng chờ ngắn hơn: giờ 17--19 còn 3,38\% xe chờ quá 5 phút và 1,32\% xe bỏ đi, so với 6,18\% và 2,26\% của cách lấy mẫu một pha (Bảng~\ref{r2:phase}). Hai cách cho cùng $E[S]$ nên chênh lệch này đến từ độ dao động, không phải từ tốc độ phục vụ. Quan trọng hơn, kết luận không đổi: ở cả hai cách, lịch hiện tại vẫn vượt ngưỡng bỏ đi 1\%.
+\highlight{\textbf{Cách lấy mẫu thời gian ở trụ của nhóm là cách bất lợi hơn.} Kết quả chính lấy một mẫu cho cả thời gian ở trụ. Nếu lấy mẫu riêng pha bơm và pha thanh toán rồi cộng lại, tổng ít dao động hơn (CV còn 0.72) nên hàng chờ ngắn hơn: giờ 17--19 còn 3.38\% xe chờ quá 5 phút và 1.32\% xe bỏ đi, so với 6.18\% và 2.26\% (Bảng~\ref{r2:phase}). Hai cách có cùng $E[S]$, nên chênh lệch chỉ đến từ độ dao động. Ở cả hai cách, lịch hiện tại vẫn vượt ngưỡng bỏ đi 1\%.}
 
 
 \subsection{Điểm nghẽn của lịch hiện tại}
 \noindent
-\textbf{Lịch 6 người cố định thừa người gần như cả ngày, nhưng thiếu đúng ba giờ đông nhất.} Trong 16 giờ mở cửa, 13 giờ đạt mục tiêu, và từ 09:00 đến 17:00 hệ số tải chỉ 0,54--0,71 (Hình~\ref{r2:asis-load}). Giờ 18--19 có $\rho=0{,}98$; theo công thức khoảng 64\% xe phải chờ quá 5 phút.
-Kết quả cho thấy rằng, tổng giờ công không phải vấn đề, cách chia mới là vấn đề. 
+\highlight{\textbf{Lịch 6 người cố định thừa người gần như cả ngày, nhưng thiếu đúng ba giờ đông nhất.} Trong 16 giờ mở cửa, 13 giờ đạt mục tiêu, và từ 09:00 đến 17:00 hệ số tải chỉ 0.54--0.71 (Hình~\ref{r2:asis-load}). Giờ 18--19 có $\rho=0.98$; công thức cho khoảng 64\% xe chờ quá 5 phút, còn mô phỏng chỉ khoảng 7\% vì một giờ chưa đủ để hàng chờ ổn định (Bảng~\ref{r3:channels}). Vậy vấn đề không nằm ở tổng giờ công mà ở cách chia giờ công.}
 
 \begin{figure}[htbp]\centering
 \includegraphics[width=0.7\linewidth]{figures/r2_asis_load.png}
@@ -119,20 +101,21 @@ Kết quả cho thấy rằng, tổng giờ công không phải vấn đề, cá
 % \source{\texttt{analysis/run\_analysis.py}; số liệu đầy đủ ở Bảng~\ref{r2:hourly}, Phụ lục~\ref{r2:app-tables}}
 \end{figure}
 
-Nếu mỗi giờ chỉ xếp số người ít nhất mà vẫn đạt mục tiêu, lịch hiện tại thừa 11 giờ công ở giờ vắng và thiếu 3 giờ công ở ba giờ cao điểm. Khi $\rho$ vượt 0,9, gần như không còn ai rảnh để đỡ lúc xe dồn đến, nên thời gian chờ tăng rất nhanh.
-% 
-Trung bình cả ngày che mất chỗ hỏng này. Cả ngày, mỗi xe chỉ chờ 0,64 phút và nhân viên bận 67,9\% thời gian. Nhưng riêng khung 17--19 giờ, 6,2\% xe chờ quá 5 phút và 2,3\% xe bỏ đi, vượt cả hai mục tiêu 5\% và 1\%. 
-Quan sát vì vậy phải xét từng giờ, không theo trung bình ngày.
+\highlight{Nếu mỗi giờ chỉ xếp số người ít nhất mà vẫn đạt mục tiêu, lịch hiện tại thừa 11 kênh-giờ ở giờ vắng và thiếu 3 kênh-giờ ở ba giờ cao điểm. Khi $\rho$ vượt 0.9, gần như không còn ai rảnh để đỡ lúc xe dồn đến, nên thời gian chờ tăng rất nhanh.}
 
-Quan sát trên đứng vững khi thay giả định G bằng phân bố thật của hai trạm. Chạy lại mô hình với cùng tổng lượt xe và cùng $E[S]$, lịch 6 người cố định vẫn thiếu người vào buổi tối: không đạt ở 4 giờ tại trạm Mỹ Đình và 3 giờ tại trạm ATS Mipecorp. Nhưng lịch theo giờ phải tính riêng cho từng nơi, vì lịch lập theo giả định G lại không dùng được cho hai trạm đó. Chi tiết ở Phụ lục~\ref{r2:gmaps}.
+\highlight{Trung bình cả ngày che mất chỗ hỏng này. Cả ngày, mỗi xe chỉ chờ 0.64 phút và nhân viên bận 67.9\% thời gian. Nhưng riêng khung 17--19 giờ có 6.2\% xe chờ quá 5 phút và 2.3\% xe bỏ đi. Chạy lại 30 lần, trung bình là 3.5\% và 1.3\% (Bảng~\ref{r3:reps}), nên chỉ tỷ lệ bỏ đi vượt ngưỡng chắc chắn. Vì vậy cần đánh giá theo từng giờ, không theo trung bình ngày.}
+
+\highlight{Kết luận trên vẫn đúng khi thay giả định G bằng phân bố đo từ Google Maps của hai trạm. Với cùng tổng lượt xe và cùng $E[S]$, lịch 6 người vẫn thiếu người buổi tối: không đạt ở 4 giờ tại trạm Mỹ Đình và 3 giờ tại trạm ATS Mipecorp. Tuy vậy, lịch theo giờ phải tính riêng cho từng nơi, vì lịch lập theo giả định G không dùng được cho hai trạm này (Phụ lục~\ref{r2:gmaps}).}
 
 \subsection{Nguyên nhân và giới hạn của quan sát}
 \noindent
-Hàng chờ giờ cao điểm có hai nguyên nhân tách rời được. \textbf{Nguyên nhân thứ nhất là số nhân viên giữ cố định trong khi lượt xe thay đổi theo giờ. Thứ hai là khách trả tiền ngay tại trụ, làm xe đứng lâu hơn mức cần để bơm.} Mỗi nguyên nhân ứng với một phương án ở Mục~\ref{r3:tobe}: A1 đổi số người theo giờ mà giữ nguyên thời gian phục vụ, còn A2 giả định trả trước rút ngắn thời gian này 20\%; con số 20\% đó chưa được chứng minh.
-% 
-Ngoài hai nguyên nhân trên, mô hình chưa xét lối ra vào chật, vòi hỏng, hết một loại xăng hay tốc độ làm việc khác nhau giữa các nhân viên. Những yếu tố này cần số liệu thật mới kết luận được.
+\highlight{Hàng chờ giờ cao điểm có hai nguyên nhân. \textbf{Thứ nhất, số nhân viên giữ cố định trong khi lượt xe thay đổi theo giờ. Thứ hai, khách trả tiền ngay tại trụ, làm xe đứng lâu hơn mức cần để bơm.} A1 xử lý nguyên nhân thứ nhất bằng cách đổi số người theo giờ. A2 xử lý thêm nguyên nhân thứ hai, với giả định trả trước rút ngắn thời gian ở trụ 20\%.}
 
-Dữ liệu Google Maps cũng có ba giới hạn. Biểu đồ chỉ cho độ đông tương đối, không cho số xe, và có thể tính cả người ghé cửa hàng tiện lợi hay đi ngang qua. Hai trạm mở 24 giờ còn mô hình chỉ xét 06--22 giờ, khung giờ chiếm 79\% và 88\% độ đông cả ngày. Quan trọng nhất, Google Maps không cho biết thời gian phục vụ $E[S]$, giả định ảnh hưởng mạnh nhất mà nhóm chưa kiểm được.
+\highlight{Cả hai nguyên nhân đều góp phần gây quá tải. Chỉ đổi lịch theo giờ, hoặc chỉ bỏ pha thanh toán mà giữ 6 người, đều đưa tỷ lệ bỏ đi giờ 17--19 từ 1.3\% xuống khoảng 0.1\% (Bảng~\ref{r3:reps}). Riêng nguyên nhân thứ hai vẫn dựa trên mức 20\% chưa đo.}
+
+\highlight{Mô hình chưa xét lối ra vào chật, vòi hỏng, hết một loại xăng hay tốc độ làm việc khác nhau giữa các nhân viên. Các yếu tố này cần số liệu thật mới đánh giá được.}
+
+\highlight{Dữ liệu Google Maps có ba giới hạn. Biểu đồ chỉ cho độ đông tương đối, không cho số xe, và có thể tính cả người ghé cửa hàng tiện lợi. Hai trạm mở 24 giờ, còn mô hình chỉ xét 06--22 giờ, khung giờ chiếm 79\% và 88\% độ đông cả ngày. Quan trọng nhất, Google Maps không cho biết thời gian phục vụ $E[S]$, giả định ảnh hưởng mạnh nhất.}
 
 \newcommand{\RoleTwoSupplement}{%
 

@@ -38,8 +38,8 @@ MARKERS = {"A0": "o", "A1": "s", "A2": "^"}
 
 
 def vn(x, nd=1):
-    """So kieu Viet Nam: 0.25 -> '0,3' (nd=1)."""
-    return f"{x:.{nd}f}".replace(".", ",")
+    """Dau cham thap phan: 0.25 -> '0.3' (nd=1)."""
+    return f"{x:.{nd}f}"
 
 
 # ------------------------------------------------------------ GHEP LICH CA ---
@@ -282,8 +282,8 @@ def write_comparison(path, comp, paid, tech):
 
 
 def write_sens_other(path, other):
-    rows = [("Cơ sở: CV 0,8; ngưỡng 20 xe", ("CV", 0.8)), ("CV của $S$ = 0,5", ("CV", 0.5)),
-            ("CV của $S$ = 1,2", ("CV", 1.2)), ("Ngưỡng bỏ đi = 10 xe", ("nguong", 10)),
+    rows = [("Cơ sở: CV 0.8; ngưỡng 20 xe", ("CV", 0.8)), ("CV của $S$ = 0.5", ("CV", 0.5)),
+            ("CV của $S$ = 1.2", ("CV", 1.2)), ("Ngưỡng bỏ đi = 10 xe", ("nguong", 10)),
             ("Ngưỡng bỏ đi = 30 xe", ("nguong", 30))]
     with open(path, "w", encoding="utf-8") as f:
         f.write("% Sinh tu analysis/r3_analysis.py; khong sua tay.\n")
@@ -344,11 +344,11 @@ def main():
             f"P(Wq>5)={r['P_gt']*100:.1f}% | mo phong Wq={r['Wq_sim']:.2f} phut, "
             f"P(Wq>5)={r['P_sim']*100:.1f}%, bo di={r['balk_sim']*100:.1f}%")
     ra.write_tex_table(os.path.join(ra.TABLES, "r3_channels.tex"),
-                       ["Số quầy mở $c$", "$\\rho$", "$W_q$ công thức (phút)",
-                        "$P(W_q{>}5)$ công thức", "$W_q$ mô phỏng (phút)",
-                        "$P(W_q{>}5)$ mô phỏng", "Tỷ lệ bỏ đi mô phỏng"],
-                       [[r["c"], r["rho"], r["Wq"], r["P_gt"], r["Wq_sim"], r["P_sim"],
-                         r["balk_sim"]] for r in ch], align="c" + "r" * 6)
+                       ["Số kênh mở $c$", "$\\rho$", "$W_q$ công thức (phút)",
+                        "$P(W_q{>}5)$ công thức (\\%)", "$W_q$ mô phỏng (phút)",
+                        "$P(W_q{>}5)$ mô phỏng (\\%)", "Tỷ lệ bỏ đi mô phỏng (\\%)"],
+                       [[r["c"], r["rho"], r["Wq"], 100 * r["P_gt"], r["Wq_sim"], 100 * r["P_sim"],
+                         100 * r["balk_sim"]] for r in ch], align="c" + "r" * 6)
 
     # --- ghep ca: toi uu va quy tac thu cong (hai ca co dinh 06-14, 14-22, chi ca 8 tieng)
     plans, manual = {}, {}

@@ -22,7 +22,9 @@
 \usetikzlibrary{calc,positioning,arrows.meta,shapes.geometric,fit,backgrounds}
 \usepackage[font=small,labelfont=bf,justification=centering]{caption}
 \usepackage[numbers,sort&compress]{natbib}
-\usepackage[hidelinks,unicode]{hyperref}
+\usepackage[colorlinks=true,unicode]{hyperref}
+% Mau lien ket: tham chieu muc/hinh/bang va URL mau xanh duong, trich dan mau xanh la; tranh mau tim cua \highlight
+\hypersetup{linkcolor=blue!70!black,citecolor=green!45!black,urlcolor=blue!70!black}
 \usepackage{xurl}
 \definecolor{lightgray}{gray}{0.95} % Định nghĩa màu xám nhẹ (0.95 gần trắng)
 % \usepackage[backend=biber,style=numeric-comp,sorting=none]{biblatex}
@@ -46,7 +48,7 @@
 \renewcommand{\refname}{Tài liệu tham khảo}
 \renewcommand{\appendixname}{Phụ lục}
 \newcolumntype{Y}{X} % can deu hai ben; can trai thi dung >{\raggedright\arraybackslash}X
-\hypersetup{pdftitle={Giảm hàng chờ giờ cao điểm tại cửa hàng xăng dầu nội thành Hà Nội},pdfauthor={Nhóm 8 -- INT3501}}
+\hypersetup{pdftitle={Mô hình hóa hàng chờ giờ cao điểm và bố trí nhân viên theo giờ tại cửa hàng xăng dầu nội thành Hà Nội},pdfauthor={Nhóm 8 -- INT3501}}
 
 % De hien TODO trong ban lam viec; doi thanh \draftfalse khi cac TODO da xu ly.
 % Tat hien thi KHONG thay the viec hoan thanh cong viec.
@@ -100,7 +102,7 @@
 {\large\bfseries BÁO CÁO CUỐI KỲ}\\[6mm]
 {\Large\bfseries KHOA HỌC DỊCH VỤ}\\[8mm]
 % \fontsize{20}{24}\selectfont
-{\large\bfseries GIẢM HÀNG CHỜ GIỜ CAO ĐIỂM\\TẠI CỬA HÀNG XĂNG DẦU NỘI THÀNH HÀ NỘI}
+{\large\bfseries \highlight{MÔ HÌNH HÓA} HÀNG CHỜ GIỜ CAO ĐIỂM \highlight{VÀ BỐ TRÍ} \highlight{NHÂN VIÊN THEO GIỜ} TẠI CỬA HÀNG XĂNG DẦU NỘI THÀNH HÀ NỘI}
 % Phân tích hàng đợi và đề xuất cải tiến phục vụ\\
 % tại cửa hàng xăng dầu nội thành Hà Nội
 % }
@@ -120,7 +122,7 @@ Giảng viên môn học: & \multicolumn{2}{l}{TS. Nguyễn Thị Cẩm Vân} \\
 \end{titlepage}
 \pagenumbering{roman}
 \hypersetup{pageanchor=true}
-\tableofcontents
+{\hypersetup{linkcolor=black}\tableofcontents}
 \clearpage
 
 \pagenumbering{arabic}
